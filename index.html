@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>לומדים לקראת בחינה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: dark AI-tech theme, glowing violet/blue/turquoise accents, glass cards, framed hero image */
+:root {
+  --bg: #0a0620;
+  --bg2: #150b3a;
+  --violet: #7a4dff;
+  --blue: #3f6bff;
+  --teal: #25e5d3;
+  --ink: #eef2ff;
+  --muted: #aeb8e0;
+  --glass: rgba(255,255,255,.06);
+  --line: rgba(160,170,255,.22);
+  --font-display: "Rubik", "Heebo", Arial, sans-serif;
+  --font-body: "Heebo", "Rubik", Arial, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; font-family: var(--font-body); color: var(--ink); line-height: 1.6; min-height: 100vh;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(900px 500px at 85% -5%, rgba(122,77,255,.35), transparent 60%),
+    radial-gradient(800px 500px at 5% 15%, rgba(37,229,211,.16), transparent 60%),
+    radial-gradient(900px 600px at 50% 110%, rgba(63,107,255,.25), transparent 60%),
+    linear-gradient(180deg, var(--bg2), var(--bg) 70%);
+  background-attachment: fixed;
+}
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.2; text-wrap: balance; margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; border-radius: 8px; }
+.wrap { width: min(1120px, 100% - 32px); margin-inline: auto; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Nav */
+.nav { position: sticky; top: 0; z-index: 20; background: rgba(10,6,32,.72); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+.nav-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 0; }
+.brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 800; font-size: 1.2rem; color: #fff; text-decoration: none; }
+.brand svg { width: 38px; height: 38px; filter: drop-shadow(0 0 8px rgba(37,229,211,.55)); }
+.menu { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
+.menu button {
+  font: 500 1rem var(--font-display); color: var(--muted); background: transparent; border: 1px solid transparent; cursor: pointer;
+  padding: 8px 16px; border-radius: 999px; transition: color .2s, background .2s, border-color .2s, box-shadow .2s;
+}
+.menu button:hover { color: #fff; border-color: var(--teal); box-shadow: 0 0 16px rgba(37,229,211,.35); }
+.menu button[aria-current="page"] { color: #fff; background: linear-gradient(135deg, var(--violet), var(--blue)); }
+.burger { display: none; font: 700 1rem var(--font-display); background: linear-gradient(135deg, var(--violet), var(--blue)); color: #fff; border: 0; border-radius: 12px; padding: 8px 14px; cursor: pointer; }
+
+/* Hero */
+.hero { padding: 30px 0 8px; }
+.frame {
+  position: relative; border-radius: 26px; overflow: hidden; background: #fff; border: 1px solid var(--line);
+  box-shadow: 0 0 0 3px rgba(122,77,255,.35), 0 0 60px rgba(63,107,255,.45), 0 0 120px rgba(37,229,211,.18);
+}
+.frame img { display: block; width: 100%; height: auto; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin: 34px 0 6px; }
+.btn {
+  font: 700 1.1rem var(--font-display); border: 0; border-radius: 14px; padding: 14px 30px; cursor: pointer; text-decoration: none; display: inline-block;
+  transition: transform .2s, box-shadow .2s;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn-sun { background: linear-gradient(135deg, var(--violet), var(--blue) 55%, var(--teal)); color: #fff; box-shadow: 0 8px 28px rgba(95,90,255,.5); }
+.btn-sun:hover { box-shadow: 0 12px 36px rgba(37,229,211,.45); }
+.tagline { text-align: center; font-size: 1.2rem; color: var(--muted); max-width: 640px; margin: 24px auto 0; }
+
+/* Sections */
+section { padding: 52px 0 8px; }
+.sec-title { display: flex; align-items: center; gap: 14px; font-size: clamp(1.6rem, 4vw, 2.2rem); color: #fff; margin-bottom: 8px; }
+.sec-title::after { content: ""; flex: 1; height: 2px; border-radius: 2px; background: linear-gradient(270deg, var(--teal), var(--violet), transparent); }
+.sec-sub { margin: 0 0 26px; font-size: 1.05rem; color: var(--muted); }
+
+/* Topic cards */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 340px)); gap: 20px; }
+.card {
+  --c: var(--violet);
+  text-align: right; font: inherit; color: var(--ink); background: var(--glass); border: 1px solid var(--line); border-radius: 22px; padding: 24px;
+  cursor: pointer; backdrop-filter: blur(8px); transition: transform .25s, box-shadow .25s, border-color .25s;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.card:hover { transform: translateY(-6px); border-color: var(--c); box-shadow: 0 0 34px color-mix(in srgb, var(--c) 55%, transparent); }
+.card .ico { width: 56px; height: 56px; border-radius: 16px; background: var(--c); display: grid; place-items: center; box-shadow: 0 0 22px color-mix(in srgb, var(--c) 60%, transparent); }
+.card .ico svg { width: 30px; height: 30px; stroke: #fff; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.card h3 { font-size: 1.35rem; color: #fff; }
+.card p { margin: 0; font-size: 1rem; color: var(--muted); }
+.card .go { margin-top: auto; font: 500 .95rem var(--font-display); color: var(--teal); }
+
+footer { margin-top: 64px; border-top: 1px solid var(--line); background: rgba(10,6,32,.6); color: var(--muted); padding: 26px 0; text-align: center; }
+footer p { margin: 4px 0; }
+footer strong { color: #fff; }
+
+.toast {
+  position: fixed; bottom: 22px; left: 50%; transform: translate(-50%, 120px); background: #1b1050; color: #fff;
+  padding: 14px 22px; border-radius: 14px; border: 1px solid var(--teal); box-shadow: 0 0 28px rgba(37,229,211,.35);
+  font-weight: 500; z-index: 50; transition: transform .35s cubic-bezier(.3,1.4,.5,1); max-width: calc(100% - 32px); text-align: center;
+}
+.toast.show { transform: translate(-50%, 0); }
+
+
+/* Motion */
+.bg-net { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+@keyframes viewIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.enter { animation: viewIn .5s cubic-bezier(.2,.8,.3,1); }
+@keyframes rise { from { opacity: 0; transform: translateY(22px) scale(.985); } to { opacity: 1; transform: none; } }
+#view-home .frame { animation: rise .8s cubic-bezier(.2,.8,.3,1) both, glow 6s ease-in-out 1s infinite alternate; }
+#view-home .tagline { animation: rise .7s .25s cubic-bezier(.2,.8,.3,1) both; }
+#view-home .cta-row { animation: rise .7s .4s cubic-bezier(.2,.8,.3,1) both; }
+@keyframes glow {
+  from { box-shadow: 0 0 0 3px rgba(122,77,255,.35), 0 0 60px rgba(63,107,255,.45), 0 0 120px rgba(37,229,211,.18); }
+  to   { box-shadow: 0 0 0 3px rgba(37,229,211,.4), 0 0 70px rgba(122,77,255,.5), 0 0 130px rgba(63,107,255,.3); }
+}
+@keyframes floaty { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-3px) rotate(-4deg); } }
+.brand svg { animation: floaty 4s ease-in-out infinite; }
+.card .ico { transition: transform .3s cubic-bezier(.3,1.6,.5,1); }
+.card:hover .ico { transform: rotate(-8deg) scale(1.12); }
+.btn-sun { background-size: 160% 100%; transition: transform .2s, box-shadow .2s, background-position .6s; }
+.btn-sun:hover { background-position: 100% 0; }
+
+.rv { opacity: 0; translate: 0 22px; transition: opacity .6s ease, translate .6s cubic-bezier(.2,.8,.3,1), transform .25s, box-shadow .25s, border-color .25s; }
+.rv.in { opacity: 1; translate: 0 0; }
+
+@keyframes drop { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
+.solution:not([hidden]) { animation: drop .4s cubic-bezier(.2,.8,.3,1); }
+pre.code .ln { display: block; }
+@keyframes line { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: none; } }
+.solution:not([hidden]) pre.code .ln { animation: line .35s both; animation-delay: calc(.12s + var(--n) * 45ms); }
+
+.replay { align-self: flex-start; margin: 0 0 14px; font: 700 .95rem var(--font-display); color: var(--teal); background: rgba(37,229,211,.08); border: 1px solid rgba(37,229,211,.5); border-radius: 999px; padding: 6px 16px; cursor: pointer; transition: all .2s; }
+.replay:hover { background: rgba(37,229,211,.2); box-shadow: 0 0 18px rgba(37,229,211,.35); }
+.trace { align-items: stretch; }
+.trace > .step, .trace > .link { align-self: center; }
+.link i { background-size: 100% 300%; animation: pop .45s both, flow 1.4s linear infinite; animation-delay: calc(var(--i) * .22s), 0s; background-image: linear-gradient(var(--violet), var(--teal), var(--violet), var(--teal)); }
+@keyframes flow { to { background-position: 0 -200%; } }
+.step.end { animation: pop .45s both, pulse 2.4s ease-in-out 1.6s infinite; animation-delay: calc(var(--i) * .22s), 0s; }
+@keyframes pulse { 50% { box-shadow: 0 0 38px rgba(37,229,211,.6); } }
+@media (max-width: 860px) {
+  .burger { display: block; }
+  .menu { display: none; position: absolute; top: 100%; inset-inline: 0; background: rgba(10,6,32,.96); flex-direction: column; padding: 12px 16px 16px; border-bottom: 1px solid var(--line); }
+  .menu.open { display: flex; }
+  .menu button { width: 100%; text-align: right; }
+  .frame { border-radius: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; animation: none !important; }
+}
+
+/* Views */
+.view[hidden] { display: none; }
+.crumb { display: inline-flex; align-items: center; gap: 6px; margin: 26px 0 0; font: 500 1rem var(--font-display); color: var(--teal); background: none; border: 0; cursor: pointer; padding: 6px 2px; }
+.crumb:hover { text-decoration: underline; }
+.page-head { padding: 14px 0 6px; }
+.page-head h2 { font-size: clamp(2rem, 5vw, 3rem); background: linear-gradient(90deg, #fff, var(--teal)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.page-head p { color: var(--muted); font-size: 1.1rem; margin: 8px 0 0; }
+
+.tabs { display: flex; gap: 10px; margin: 26px 0 22px; flex-wrap: wrap; }
+.tab { font: 700 1rem var(--font-display); color: var(--muted); background: var(--glass); border: 1px solid var(--line); border-radius: 999px; padding: 10px 22px; cursor: pointer; transition: all .2s; }
+.tab:hover { color: #fff; border-color: var(--teal); }
+.tab[aria-selected="true"] { color: #fff; background: linear-gradient(135deg, var(--violet), var(--blue)); border-color: transparent; box-shadow: 0 0 24px rgba(95,90,255,.5); }
+.soon { background: var(--glass); border: 1px dashed var(--line); border-radius: 20px; padding: 36px 24px; text-align: center; color: var(--muted); font-size: 1.1rem; }
+
+.ex { background: var(--glass); border: 1px solid var(--line); border-radius: 24px; padding: clamp(18px, 3vw, 32px); backdrop-filter: blur(8px); }
+.mini { margin: 20px 0 8px; font: 700 1.05rem var(--font-display); color: var(--teal); }
+.examples, .notes { margin: 0; padding: 0 22px 0 0; }
+.examples li, .notes li { margin: 8px 0; }
+.examples .to { color: var(--teal); margin: 0 6px; }
+pre.code .c { color: #7f8ab8; font-style: italic; }
+pre.code .cr { direction: rtl; unicode-bidi: isolate; }
+.part.plain .reveal, .part.plain .solution { margin-right: 0; }
+.stage { display: flex; align-items: center; gap: 12px; margin: 22px 0 0; font: 700 1.1rem var(--font-display); color: #fff; }
+.note-box { margin-top: 16px; padding: 12px 16px; border-radius: 12px; background: rgba(255,184,107,.1); border: 1px solid rgba(255,184,107,.4); }
+.tbl { overflow-x: auto; margin: 12px 0 18px; border: 1px solid var(--line); border-radius: 14px; }
+.tbl table { width: 100%; border-collapse: collapse; min-width: 560px; }
+.tbl th { text-align: right; font: 700 .95rem var(--font-display); color: var(--teal); background: rgba(122,77,255,.16); padding: 10px 14px; }
+.tbl td { padding: 10px 14px; border-top: 1px solid var(--line); vertical-align: top; }
+.tbl td:first-child { white-space: nowrap; width: 1%; text-align: left; direction: ltr; }
+.tbl th:first-child { text-align: left; direction: ltr; }
+.tbl td code { white-space: nowrap; }
+.task { font-size: 1.15rem; font-weight: 700; color: #fff; margin-top: 22px; }
+ol.notes { padding: 0 24px 0 0; }
+.cmp table { min-width: 760px; }
+.cmp td:first-child, .cmp th:first-child { white-space: normal; width: 16%; text-align: right; direction: rtl; }
+.cmp td code { white-space: normal; word-break: break-word; }
+.ex[hidden] { display: none; }
+.ex-nav { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 0 18px; }
+.ex-nav .label { color: var(--muted); font-weight: 500; margin-inline-end: 4px; }
+.ex-num { font: 700 1rem var(--font-display); min-width: 44px; height: 44px; padding: 0 16px; border-radius: 12px; color: var(--muted); background: var(--glass); border: 1px solid var(--line); cursor: pointer; transition: all .2s; }
+.ex-num:hover { color: #fff; border-color: var(--teal); }
+.ex-num[aria-current="true"] { color: #fff; background: linear-gradient(135deg, var(--violet), var(--blue)); border-color: transparent; box-shadow: 0 0 20px rgba(95,90,255,.5); }
+.ex-pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 22px; }
+.pg { font: 700 1rem var(--font-display); color: #fff; background: linear-gradient(135deg, var(--violet), var(--blue)); border: 0; border-radius: 12px; padding: 12px 24px; cursor: pointer; transition: transform .2s, box-shadow .2s; }
+.pg:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(95,90,255,.5); }
+.pg:disabled { opacity: .35; cursor: default; background: var(--glass); }
+.ex-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
+.chip { font: 700 .85rem var(--font-display); color: #06201d; background: var(--teal); border-radius: 999px; padding: 4px 14px; }
+.ex h3 { font-size: 1.5rem; color: #fff; }
+.ex p { margin: 10px 0; }
+.lead { color: var(--muted); }
+code { direction: ltr; unicode-bidi: isolate; display: inline-block; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .92em; background: rgba(122,77,255,.22); color: #d9e3ff; border-radius: 6px; padding: 0 6px; }
+pre.code { direction: ltr; text-align: left; background: #070418; border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; font: 500 .98rem/1.6 ui-monospace, Menlo, Consolas, monospace; overflow-x: auto; margin: 14px 0; color: #dfe7ff; }
+pre.code code { background: none; padding: 0; display: block; font-size: 1em; color: inherit; }
+pre.code .k { color: #b799ff; }
+pre.code .f { color: var(--teal); }
+pre.code .n { color: #ffb86b; }
+
+.divider { border: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--line), transparent); margin: 28px 0; }
+.part { margin: 22px 0 0; }
+.part-q { display: flex; gap: 14px; align-items: flex-start; }
+.badge { flex: none; width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; font: 800 1.1rem var(--font-display); color: #fff; background: linear-gradient(135deg, var(--violet), var(--blue)); box-shadow: 0 0 18px rgba(95,90,255,.5); }
+.part-q p { margin: 6px 0 0; font-size: 1.08rem; }
+.reveal { margin: 14px 52px 0 0; font: 700 1rem var(--font-display); color: var(--teal); background: transparent; border: 1px solid var(--teal); border-radius: 12px; padding: 9px 20px; cursor: pointer; transition: all .2s; }
+.reveal:hover { background: rgba(37,229,211,.14); box-shadow: 0 0 20px rgba(37,229,211,.35); }
+.reveal[aria-expanded="true"] { color: var(--muted); border-color: var(--line); }
+.solution { margin: 16px 52px 0 0; padding: 20px; border-radius: 18px; background: rgba(37,229,211,.06); border: 1px solid rgba(37,229,211,.3); }
+.solution[hidden] { display: none; }
+.sol-title { font: 700 1rem var(--font-display); color: var(--teal); margin: 0 0 14px; }
+.answer { margin: 0; font-size: 1.1rem; }
+
+.arr { display: flex; direction: ltr; gap: 0; margin: 14px 0 4px; width: max-content; max-width: 100%; }
+.arr div { width: 64px; text-align: center; border: 1px solid var(--line); background: #070418; }
+.arr div:first-child { border-radius: 12px 0 0 12px; }
+.arr div:last-child { border-radius: 0 12px 12px 0; }
+.arr b { display: block; padding: 8px 0; font: 700 1.15rem ui-monospace, Menlo, monospace; color: #fff; }
+.arr small { display: block; padding: 3px 0; color: var(--muted); border-top: 1px solid var(--line); font: 500 .8rem ui-monospace, Menlo, monospace; }
+
+/* Arrow trace */
+.trace { display: flex; flex-direction: column; align-items: center; }
+.step { width: min(560px, 100%); background: #0f0933; border: 1px solid var(--violet); border-radius: 16px; padding: 14px 18px; box-shadow: 0 0 22px rgba(122,77,255,.25); animation: pop .45s both; animation-delay: calc(var(--i) * .22s); }
+.step.end { border-color: var(--teal); box-shadow: 0 0 26px rgba(37,229,211,.35); }
+.step-top { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.step-no { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--violet); display: grid; place-items: center; font: 700 .85rem var(--font-display); }
+.step.end .step-no { background: var(--teal); color: #06201d; }
+.step-call { font: 700 1.02rem ui-monospace, Menlo, Consolas, monospace; direction: ltr; unicode-bidi: isolate; color: #fff; }
+.step ul { margin: 0; padding: 0 20px 0 0; color: var(--muted); }
+.step li { margin: 2px 0; }
+.link { display: flex; align-items: center; gap: 12px; height: 54px; animation: pop .45s both; animation-delay: calc(var(--i) * .22s); }
+.link i { position: relative; display: block; width: 3px; height: 100%; background: linear-gradient(var(--violet), var(--teal)); border-radius: 3px; box-shadow: 0 0 10px rgba(37,229,211,.6); }
+.link i::after { content: ""; position: absolute; bottom: -3px; left: 50%; transform: translateX(-50%); border: 8px solid transparent; border-top: 11px solid var(--teal); border-bottom: 0; }
+.link span { font-size: .92rem; color: var(--teal); }
+.rets { margin-top: 22px; width: 100%; }
+.rets h4 { margin: 0 0 10px; font: 700 1rem var(--font-display); color: #fff; }
+.ret-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.ret { background: #0f0933; border: 1px solid var(--line); border-radius: 12px; padding: 8px 14px; animation: pop .45s both; animation-delay: calc(var(--i) * .22s); }
+.ret b { color: var(--teal); }
+.ret-arrow { color: var(--teal); font-size: 1.3rem; animation: pop .45s both; animation-delay: calc(var(--i) * .22s); }
+.out { margin-top: 18px; display: inline-flex; align-items: center; gap: 10px; background: linear-gradient(135deg, var(--violet), var(--blue)); border-radius: 14px; padding: 10px 20px; font-weight: 700; animation: pop .45s both; animation-delay: calc(var(--i) * .22s); }
+.out code { background: rgba(0,0,0,.3); font-size: 1.05rem; }
+@keyframes pop { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (max-width: 640px) { .reveal, .solution { margin-right: 0; } }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#home" aria-label="לומדים לקראת בחינה - דף הבית">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 8 3 18l21 10 21-10z" fill="#25e5d3"/><path d="M12 24v9c0 3 6 6 12 6s12-3 12-6v-9l-12 6z" fill="#7a4dff"/><path d="M42 20v12" stroke="#7ef0e6" stroke-width="3" stroke-linecap="round"/><circle cx="42" cy="34" r="3" fill="#7ef0e6"/></svg>
+      לומדים לקראת בחינה
+    </a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="menu">תפריט</button>
+    <nav aria-label="ניווט ראשי">
+      <ul class="menu" id="menu">
+        <li><button type="button" aria-current="page" data-page="home">דף הבית</button></li>
+        <li><button type="button" data-page="רקורסיה">רקורסיה</button></li>
+        <li><button type="button" data-page="עצמים ומחלקות">עצמים ומחלקות</button></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<div id="view-home" class="view">
+  <div class="wrap hero">
+    <h1 class="sr-only">לומדים לקראת בחינה</h1>
+    <div class="frame">
+      <img src="hero.webp" width="1672" height="941" alt="לומדים לקראת בחינה: קבוצת תלמידים לומדת יחד מדעי המחשב, עם ספרים, מחשבים ותרשימי זרימה על השולחן">
+    </div>
+    <p class="tagline">שאלות לפי נושאים שעוזרות להגיע למבחן בראש שקט. בוחרים נושא ומתחילים.</p>
+    <div class="cta-row">
+      <a class="btn btn-sun" href="#topics">בואו נתחיל ללמוד</a>
+    </div>
+  </div>
+
+  <section id="topics" class="wrap">
+    <h2 class="sec-title">בוחרים נושא</h2>
+    <p class="sec-sub">לחצו על נושא כדי להתחיל ללמוד.</p>
+    <div class="cards">
+      <button class="card" type="button" data-page="רקורסיה" style="--c:#25b8c9">
+        <span class="ico"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3-6.2M20 4v4h-4"/></svg></span>
+        <h3>רקורסיה</h3>
+        <p>תנאי עצירה, מעקב אחר קריאות ופתרון בעיות.</p>
+        <span class="go">יוצאים לדרך ←</span>
+      </button>
+      <button class="card" type="button" data-page="עצמים ומחלקות" style="--c:#7a4dff">
+        <span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="6" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="15" y="13" width="6" height="8" rx="1.5"/></svg></span>
+        <h3>עצמים ומחלקות</h3>
+        <p>הגדרת מחלקות, יצירת עצמים, תכונות ושיטות.</p>
+        <span class="go">יוצאים לדרך ←</span>
+      </button>
+    </div>
+  </section>
+
+ </div>
+
+<div id="view-recursion" class="view" hidden>
+  <div class="wrap">
+    <button class="crumb" type="button" data-page="home">← חזרה לדף הבית</button>
+    <div class="page-head">
+      <h2>רקורסיה</h2>
+      <p>קודם עוקבים, אחר כך כותבים. בכל סעיף אפשר לנסות לפתור לבד ולפתוח את הפתרון רק כשרוצים לבדוק.</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="סוגי תרגילים">
+      <button class="tab" role="tab" id="tab-trace" aria-selected="true" aria-controls="panel-trace" type="button">תרגילי מעקב</button>
+      <button class="tab" role="tab" id="tab-write" aria-selected="false" aria-controls="panel-write" type="button">תרגילי כתיבה</button>
+    </div>
+
+    <div id="panel-trace" role="tabpanel" aria-labelledby="tab-trace">
+      <article class="ex">
+        <div class="ex-head"><span class="chip">תרגיל מעקב 1</span></div>
+
+        <p>נתונה הפעולה הרקורסיבית <code>check</code> המקבלת מספר שלם חיובי <code>num</code> וספרה <code>digit</code> (<code>0 &le; digit &le; 9</code>):</p>
+<pre class="code"><code>public static boolean check(int num, int digit) {
+    if (num &lt; 10) {
+        return num == digit;
+    }
+    if (num % 10 == digit) {
+        return true;
+    }
+    return check(num / 10, digit);
+}</code></pre>
+
+        <div class="part">
+          <div class="part-q"><span class="badge">א</span><p>עקבו אחר הפעולה באמצעות הזימון <code>System.out.println(check(4825, 8));</code> וציינו מה יהיה הפלט.</p></div>
+          <button class="reveal" type="button" aria-expanded="false" aria-controls="sol-a">הצג פתרון</button>
+          <div class="solution" id="sol-a" hidden><p class="sol-title">מעקב בחצים</p><div class="trace" data-trace="a"></div></div>
+        </div>
+
+        <div class="part">
+          <div class="part-q"><span class="badge">ב</span><p>כתבו טענת יציאה לפעולה <code>check</code>.</p></div>
+          <button class="reveal" type="button" aria-expanded="false" aria-controls="sol-b">הצג פתרון</button>
+          <div class="solution" id="sol-b" hidden><p class="sol-title">טענת יציאה</p><p class="answer">הפעולה מקבלת מספר שלם חיובי <code>num</code> וספרה <code>digit</code>, ומחזירה <code>true</code> אם הספרה <code>digit</code> מופיעה בתוך המספר <code>num</code> (לפחות פעם אחת), ואחרת מחזירה <code>false</code>.</p></div>
+        </div>
+
+        <hr class="divider">
+
+        <p>נתונה הפעולה הרקורסיבית <code>countMatches</code> המקבלת מערך של מספרים שלמים חיוביים <code>arr</code>, אינדקס <code>index</code> וספרה <code>digit</code>:</p>
+<pre class="code"><code>public static int countMatches(int[] arr, int index, int digit) {
+    if (index &lt; 0) {
+        return 0;
+    }
+    if (check(arr[index], digit)) {
+        return 1 + countMatches(arr, index - 1, digit);
+    }
+    return countMatches(arr, index - 1, digit);
+}</code></pre>
+
+        <div class="part">
+          <div class="part-q"><span class="badge">ג</span>
+            <div>
+              <p>נתון המערך הבא (אינדקסים 0 עד 3):</p>
+              <div class="arr" aria-label="המערך arr: 312, 85, 420, 79"><div><b>312</b><small>0</small></div><div><b>85</b><small>1</small></div><div><b>420</b><small>2</small></div><div><b>79</b><small>3</small></div></div>
+              <p>עקבו אחר הזימון <code>System.out.println(countMatches(arr, arr.length - 1, 2));</code> ורשמו את הפלט.</p>
+            </div>
+          </div>
+          <button class="reveal" type="button" aria-expanded="false" aria-controls="sol-c">הצג פתרון</button>
+          <div class="solution" id="sol-c" hidden><p class="sol-title">מעקב בחצים</p><div class="trace" data-trace="c"></div></div>
+        </div>
+
+        <div class="part">
+          <div class="part-q"><span class="badge">ד</span><p>מה מבצעת הפעולה <code>countMatches</code>? השלימו טענת יציאה.</p></div>
+          <button class="reveal" type="button" aria-expanded="false" aria-controls="sol-d">הצג פתרון</button>
+          <div class="solution" id="sol-d" hidden><p class="sol-title">טענת יציאה</p><p class="answer">הפעולה מקבלת מערך של מספרים שלמים חיוביים <code>arr</code>, אינדקס חוקי <code>index</code> וספרה <code>digit</code>, ומחזירה את <strong>כמות האיברים</strong> במערך (החל מתא <code>0</code> ועד לתא <code>index</code> כולל) שהספרה <code>digit</code> מופיעה בהם.</p></div>
+        </div>
+      </article>
+
+      <article class="ex">
+        <div class="ex-head"><span class="chip">תרגיל מעקב 2</span></div>
+
+        <p>נתונה הפעולה הרקורסיבית <code>isSortedDigits</code> המקבלת מספר שלם חיובי <code>num</code>:</p>
+<pre class="code"><code>public static boolean isSortedDigits(int num) {
+    if (num &lt; 10) {
+        return true;
+    }
+    int last = num % 10;
+    int prev = (num / 10) % 10;
+    if (prev &gt; last) {
+        return false;
+    }
+    return isSortedDigits(num / 10);
+}</code></pre>
+
+        <div class="part">
+          <div class="part-q"><span class="badge">א</span><p>עקבו אחר הפעולה באמצעות הזימון <code>System.out.println(isSortedDigits(1338));</code> וציינו מה יהיה הפלט.</p></div>
+          <button class="reveal" type="button" aria-expanded="false" aria-controls="sol-a2">הצג פתרון</button>
+          <div class="solution" id="sol-a2" hidden><p class="sol-title">מעקב בחצים</p><div class="trace" data-trace="s1"></div></div>
+        </div>
+
+        <div class="part">
+          <div class="part-q"><span class="badge">ב</span><p>כתבו טענת יציאה לפעולה <code>isSortedDigits</code>.</p></div>
+          <button class="reveal" type="button" aria-expanded="false" aria-controls="sol-b2">הצג פתרון</button>
+          <div class="solution" id="sol-b2" hidden><p class="sol-title">טענת יציאה</p><p class="answer">הפעולה מקבלת מספר שלם חיובי <code>num</code>, ומחזירה <code>true</code> אם ספרותיו מסודרות בסדר <strong>עולה חלש</strong> (לא יורד: כל ספרה קטנה או שווה לספרה שמימינה) משמאל לימין, ואחרת מחזירה <code>false</code>. עבור מספר חד-ספרתי הפעולה מחזירה <code>true</code>.</p></div>
+        </div>
+
+        <hr class="divider">
+
+        <p>נתונה הפעולה הרקורסיבית <code>sumSpecial</code> המקבלת מערך של מספרים שלמים חיוביים <code>arr</code> ואינדקס <code>index</code>:</p>
+<pre class="code"><code>public static int sumSpecial(int[] arr, int index) {
+    if (index == arr.length) {
+        return 0;
+    }
+    if (isSortedDigits(arr[index])) {
+        return arr[index] + sumSpecial(arr, index + 1);
+    }
+    return sumSpecial(arr, index + 1);
+}</code></pre>
+
+        <div class="part">
+          <div class="part-q"><span class="badge">ג</span>
+            <div>
+              <p>נתון המערך הבא (אינדקסים 0 עד 3):</p>
+              <div class="arr" aria-label="המערך arr: 149, 52, 7, 265"><div><b>149</b><small>0</small></div><div><b>52</b><small>1</small></div><div><b>7</b><small>2</small></div><div><b>265</b><small>3</small></div></div>
+              <p>עקבו אחר הזימון <code>System.out.println(sumSpecial(arr, 0));</code> ורשמו את הפלט.</p>
+            </div>
+          </div>
+          <button class="reveal" type="button" aria-expanded="false" aria-controls="sol-c2">הצג פתרון</button>
+          <div class="solution" id="sol-c2" hidden><p class="sol-title">מעקב בחצים</p><p class="lead" style="margin:0 0 14px">שימו לב: בניגוד לתרגיל הקודם, הרקורסיה מתקדמת מאינדקס <code>0</code> כלפי מעלה עד <code>arr.length</code>.</p><div class="trace" data-trace="s2"></div></div>
+        </div>
+
+        <div class="part">
+          <div class="part-q"><span class="badge">ד</span><p>מה מבצעת הפעולה <code>sumSpecial</code>? השלימו טענת יציאה.</p></div>
+          <button class="reveal" type="button" aria-expanded="false" aria-controls="sol-d2">הצג פתרון</button>
+          <div class="solution" id="sol-d2" hidden><p class="sol-title">טענת יציאה</p><p class="answer">הפעולה מקבלת מערך של מספרים שלמים חיוביים <code>arr</code> ואינדקס חוקי <code>index</code> (<code>0 &le; index &le; arr.length</code>), ומחזירה את <strong>סכום האיברים</strong> במערך, החל מתא <code>index</code> ועד לסוף המערך, שספרותיהם מסודרות בסדר עולה חלש (לא יורד) משמאל לימין.</p></div>
+        </div>
+      </article>
+    </div>
+
+    <div id="panel-write" role="tabpanel" aria-labelledby="tab-write" hidden>
+      <article class="ex">
+        <div class="ex-head"><span class="chip">תרגיל כתיבה 1</span></div>
+
+        <p>נתון מערך חד-ממדי <code>arr</code> של מספרים שלמים, שאינו ריק. כתבו פעולה רקורסיבית בשם <code>isSymmetric</code> המקבלת את המערך <code>arr</code> ואינדקס <code>index</code> (בזימון ההתחלתי <code>index</code> מקבל את האינדקס האחרון במערך: <code>arr.length - 1</code>).</p>
+        <p>הפעולה תבדוק ותחזיר <code>true</code> אם המערך הוא פלינדרום (סימטרי) החל מתא <code>0</code> ועד תא <code>index</code>, כלומר אם האיבר הראשון שווה לאיבר האחרון, השני שווה לזה שלפני האחרון, וכן הלאה. אחרת, הפעולה תחזיר <code>false</code>.</p>
+
+        <h4 class="mini">דוגמאות</h4>
+        <ul class="examples">
+          <li><code>arr = {4, 7, 2, 7, 4}</code> <code>isSymmetric(arr, 4)</code> <span class="to">&larr;</span> <code>true</code></li>
+          <li><code>arr = {10, 20, 20, 10}</code> <code>isSymmetric(arr, 3)</code> <span class="to">&larr;</span> <code>true</code></li>
+          <li><code>arr = {4, 7, 2, 9, 4}</code> <code>isSymmetric(arr, 4)</code> <span class="to">&larr;</span> <code>false</code></li>
+        </ul>
+
+        <h4 class="mini">הערות</h4>
+        <ul class="notes">
+          <li>אין להשתמש בלולאות.</li>
+          <li>אין להשתמש במערכי עזר.</li>
+          <li>חתימת הפעולה חייבת להיות: <code>public static boolean isSymmetric(int[] arr, int index)</code></li>
+        </ul>
+
+        <div class="part plain">
+          <button class="reveal" type="button" aria-expanded="false" aria-controls="sol-w1">הצג פתרון</button>
+          <div class="solution" id="sol-w1" hidden>
+            <p class="sol-title">רעיון הפתרון</p>
+            <p class="answer">כשמועבר רק <code>index</code>, שמצביע על הצד הימני של קטע הבדיקה, אפשר לחשב בכל שלב את האינדקס המקביל משמאל. אם התחלנו ב-<code>arr.length - 1</code>, האינדקס המקביל משמאל הוא <code>(arr.length - 1) - index</code>, ובהתחלה הוא <code>0</code>. בכל קריאה רקורסיבית <code>index</code> קטן ב-<code>1</code>, ולכן האינדקס השמאלי גדל ב-<code>1</code> באופן אוטומטי, ושני הקצוות מתקרבים זה לזה עד למרכז המערך.</p>
+            <p class="sol-title" style="margin-top:20px">קוד הפעולה</p>
+<pre class="code"><code>public static boolean isSymmetric(int[] arr, int index) {
+    int leftIndex = arr.length - 1 - index;
+
+    // תנאי עצירה: הגענו למרכז המערך או עברנו אותו, כל הזוגות שנבדקו היו שווים
+    if (leftIndex &gt;= index) {
+        return true;
+    }
+
+    // אם האיברים המקבילים משני הקצוות שונים, המערך אינו סימטרי
+    if (arr[leftIndex] != arr[index]) {
+        return false;
+    }
+
+    // קריאה רקורסיבית להמשך בדיקת החלק הפנימי של המערך
+    return isSymmetric(arr, index - 1);
+}</code></pre>
+            <p class="sol-title" style="margin-top:20px">דגשים חשובים לבגרות</p>
+            <ul class="notes">
+              <li><strong>תנאי העצירה <code>leftIndex &gt;= index</code>:</strong> מכסה גם מערך באורך אי-זוגי, שבו שני האינדקסים נפגשים על האיבר האמצעי (<code>leftIndex == index</code>), וגם מערך באורך זוגי, שבו האינדקסים חולפים זה על פני זה (<code>leftIndex &gt; index</code>).</li>
+              <li><strong>בלי <code>else</code> מיותר:</strong> החזרת <code>false</code> ברגע שנמצא חוסר התאמה חוסכת קריאות רקורסיביות מיותרות ומקצרת את זמן הריצה.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="ex">
+        <div class="ex-head"><span class="chip">תרגיל כתיבה 2</span></div>
+
+        <p>נתון מערך חד-ממדי <code>arr</code> של מספרים שלמים, שאינו ריק.</p>
+        <p>כתבו פעולה רקורסיבית בשם <code>isAlternatingParity</code> המקבלת את המערך <code>arr</code>. הפעולה תבדוק ותחזיר <code>true</code> אם המערך מקיים <strong>זוגיות מתחלפת</strong>, כלומר כל שני איברים סמוכים במערך הם בעלי זוגיות שונה (אחד זוגי והשני אי-זוגי). אחרת, הפעולה תחזיר <code>false</code>. עבור מערך באורך 1 הפעולה תחזיר <code>true</code>.</p>
+
+        <h4 class="mini">דוגמאות</h4>
+        <ul class="examples">
+          <li><code>arr = {4, 7, 12, 9, 2}</code> <span class="to">&larr;</span> <code>true</code> (זוגי, אי-זוגי, זוגי, אי-זוגי, זוגי)</li>
+          <li><code>arr = {5, 8, 3, 6}</code> <span class="to">&larr;</span> <code>true</code> (אי-זוגי, זוגי, אי-זוגי, זוגי)</li>
+          <li><code>arr = {4, 7, 11, 2}</code> <span class="to">&larr;</span> <code>false</code> (האיברים <code>7</code> ו-<code>11</code> סמוכים ושניהם אי-זוגיים)</li>
+        </ul>
+
+        <h4 class="mini">דרישות והנחיות</h4>
+        <ul class="notes">
+          <li>אין להשתמש בלולאות.</li>
+          <li>אין להשתמש במערכי עזר.</li>
+          <li>חתימת הפעולה הראשית חייבת להיות: <code>public static boolean isAlternatingParity(int[] arr)</code></li>
+        </ul>
+
+        <hr class="divider">
+        <h4 class="mini" style="margin-top:0">הפתרון, שלב אחר שלב</h4>
+
+        <div class="part plain">
+          <p class="stage"><span class="badge">1</span> כתיבת הפעולה הרקורסיבית כאילו נתון האינדקס</p>
+          <button class="reveal" type="button" aria-expanded="false" aria-controls="sol-w2a">הצג שלב 1</button>
+          <div class="solution" id="sol-w2a" hidden>
+            <p class="answer">ראשית נכתוב את הפעולה הרקורסיבית כאילו אנו יודעים את גודל המערך וקיבלנו כפרמטר גם את האינדקס האחרון <code>index</code>, שמתחיל ב-<code>arr.length - 1</code> ויורד בכל קריאה עד ל-<code>0</code>:</p>
+<pre class="code"><code>public static boolean isAlternatingParity(int[] arr, int index) {
+    // תנאי עצירה: הגענו לתחילת המערך (איבר בודד) ללא מציאת סתירה
+    if (index == 0) {
+        return true;
+    }
+
+    // האם לשני האיברים הסמוכים אותה שארית בחלוקה ב-2 (שניהם זוגיים או שניהם אי-זוגיים)
+    if (arr[index] % 2 == arr[index - 1] % 2) {
+        return false;
+    }
+
+    // קריאה רקורסיבית להמשך בדיקת שאר המערך
+    return isAlternatingParity(arr, index - 1);
+}</code></pre>
+          </div>
+        </div>
+
+        <div class="part plain">
+          <p class="stage"><span class="badge">2</span> התאמה לדרישת השאלה באמצעות פעולה עוטפת</p>
+          <button class="reveal" type="button" aria-expanded="false" aria-controls="sol-w2b">הצג שלב 2</button>
+          <div class="solution" id="sol-w2b" hidden>
+            <p class="answer">אם קוראים את השאלה שוב בעיון, רואים שבחתימה הנדרשת <strong>לא נתון <code>index</code></strong>: הפעולה אמורה לקבל <strong>רק את המערך <code>arr</code></strong>. ב-Java אי אפשר "לחתוך" מערך בכל קריאה רקורסיבית, ולכן חייבים פרמטר <code>index</code> כדי לעקוב אחר המיקום במערך. את זה פותרים בעזרת <strong>פעולה עוטפת</strong>.</p>
+            <p class="answer" style="margin-top:12px">משאירים את הפעולה הרקורסיבית משלב 1 (אפשר לסמן אותה כ-<code>private</code>, כי היא פעולת עזר פנימית), ומוסיפים מעליה את הפעולה העוטפת. היא עומדת בדיוק בחתימה שביקשה השאלה ומזמנת את הפעולה הרקורסיבית עם האינדקס האחרון <code>arr.length - 1</code>:</p>
+<pre class="code"><code>// הפעולה העוטפת (עומדת בחתימה שנדרשה בשאלה)
+public static boolean isAlternatingParity(int[] arr) {
+    return isAlternatingParity(arr, arr.length - 1);
+}</code></pre>
+            <p class="answer">הקוד המלא שמגיש התלמיד במבחן כולל את שתי הפעולות יחד: הפעולה העוטפת המקבלת <code>arr</code>, ומתחתיה הפעולה הרקורסיבית המקבלת <code>arr</code> ו-<code>index</code>.</p>
+          </div>
+        </div>
+
+        <div class="part plain">
+          <p class="stage"><span class="badge">3</span> הסבר עקרוני: למה לשתי הפעולות יש אותו שם ואיך זה עובד?</p>
+          <button class="reveal" type="button" aria-expanded="false" aria-controls="sol-w2c">הצג הסבר</button>
+          <div class="solution" id="sol-w2c" hidden>
+            <p class="sol-title">מדוע שתי הפעולות נקראות באותו שם?</p>
+            <p class="answer">במבחני בגרות במדעי המחשב, כשנדרשת פעולת עזר רקורסיבית מסוג פעולה עוטפת, <strong>חובה</strong> לתת לה את <strong>אותו שם בדיוק</strong> כמו לפעולה הראשית, אלא אם נאמר מפורשות אחרת בשאלה. מבחינה לוגית שתי הפעולות מבצעות את אותה משימה (בדיקת זוגיות מתחלפת), ושם אחר עלול לגרור הורדת נקודות.</p>
+            <p class="sol-title" style="margin-top:20px">איך Java מאפשרת שתי פעולות בעלות אותו שם? העמסת שיטות (Method Overloading)</p>
+            <p class="answer">לכאורה, אם נקרא לשתי פעולות <code>isAlternatingParity</code>, המחשב עלול לא לדעת לאיזו התכוונו. המנגנון שמאפשר זאת נקרא <strong>העמסת שיטות</strong>: מותר להגדיר באותה מחלקה כמה פעולות בעלות <strong>שם זהה</strong>, בתנאי ש<strong>רשימת הפרמטרים (החתימה) שלהן שונה</strong>, כלומר יש הבדל ב<strong>מספר הפרמטרים</strong>, ב<strong>טיפוסים שלהם</strong> או ב<strong>סדר שלהם</strong>.</p>
+            <ul class="notes">
+              <li>הפעולה העוטפת מקבלת פרמטר אחד: <code>(int[] arr)</code></li>
+              <li>הפעולה הרקורסיבית מקבלת שני פרמטרים: <code>(int[] arr, int index)</code></li>
+            </ul>
+            <p class="answer">כשמתבצע זימון, המהדר (הקומפיילר) של Java בודק כמה ארגומנטים נשלחו ומאיזה טיפוס, וכך הוא יודע איזו משתי הפעולות להפעיל.</p>
+            <p class="answer note-box"><strong>שימו לב:</strong> שינוי בטיפוס הערך המוחזר בלבד, למשל <code>int</code> לעומת <code>boolean</code>, <strong>אינו</strong> מספיק להעמסת שיטות ויגרום לשגיאת קומפילציה. ההבדל חייב להיות בפרמטרים שבתוך הסוגריים.</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</div>
+
+
+<div id="view-classes" class="view" hidden>
+  <div class="wrap">
+    <button class="crumb" type="button" data-page="home">← חזרה לדף הבית</button>
+    <div class="page-head">
+      <h2>עצמים ומחלקות</h2>
+      <p>בוחרים סוג תרגיל, פותרים לבד ופותחים את הפתרון רק כשרוצים לבדוק.</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="סוגי תרגילים">
+      <button class="tab" role="tab" id="tab-use" aria-selected="true" aria-controls="panel-use" type="button">שימוש במחלקות (ממשקים)</button>
+      <button class="tab" role="tab" id="tab-def" aria-selected="false" aria-controls="panel-def" type="button">בנייה והגדרה: מחלקה פשוטה</button>
+    </div>
+
+    <div id="panel-use" role="tabpanel" aria-labelledby="tab-use">
+      <article class="ex">
+        <div class="ex-head"><span class="chip">תרגיל שימוש 1</span></div>
+
+        <p>לפניך ממשק המחלקה מכולה, <code>Container</code>, שלה שתי תכונות:</p>
+        <ul class="notes">
+          <li>גודל המכולה מטיפוס תו (<code>'S'</code> מכולה קטנה, <code>'L'</code> מכולה גדולה);</li>
+          <li>מספר שלם המייצג את משקל המכולה.</li>
+        </ul>
+        <div class="tbl">
+          <table>
+            <thead><tr><th>Java</th><th>הפעולה</th></tr></thead>
+            <tbody>
+              <tr><td><code>public Container()</code></td><td>פעולה בונה המאתחלת את גודל המכולה ל-<code>'L'</code> ואת משקלה ל-<code>0</code>.</td></tr>
+              <tr><td><code>public Container(char size, int w)</code></td><td>פעולה בונה המקבלת גודל <code>size</code> ומשקל <code>w</code> ומאתחלת את תכונות המכולה בהתאם.</td></tr>
+              <tr><td><code>public char getSize()</code></td><td>פעולה המחזירה את גודל המכולה.</td></tr>
+              <tr><td><code>public int getWeight()</code></td><td>פעולה המחזירה את משקל המכולה.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>לפניך ממשק המחלקה אונייה, <code>Ship</code>:</p>
+        <div class="tbl">
+          <table>
+            <thead><tr><th>Java</th><th>הפעולה</th></tr></thead>
+            <tbody>
+              <tr><td><code>public Ship()</code></td><td>פעולה הבונה אונייה ריקה.</td></tr>
+              <tr><td><code>public void add(Container c)</code></td><td>פעולה המעמיסה מכולה <code>c</code> לראש ערימת המכולות שעל האונייה.</td></tr>
+              <tr><td><code>public Container remove()</code></td><td>פעולה המחזירה את המכולה שבראש ערימת המכולות שעל האונייה. בנוסף, הפעולה מוציאה את המכולה מראש הערימה.</td></tr>
+              <tr><td><code>public boolean isEmpty()</code></td><td>אם האונייה ריקה הפעולה מחזירה <code>true</code>, אחרת היא מחזירה <code>false</code>.</td></tr>
+              <tr><td><code>public void sort()</code></td><td>פעולה המסדרת את המכולות שעל האונייה כך: המכולות הגדולות מונחות בתחתית האונייה והמכולות הקטנות מעליהן.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="task">ממשו ב-Java את הפעולה <code>sort()</code> שבמחלקה <code>Ship</code>.</p>
+        <p>אפשר להשתמש בפעולות הנוספות של המחלקה <code>Ship</code> בלי לממש אותן. בתשובתכם השתמשו רק בפעולות המחלקות <code>Ship</code> ו-<code>Container</code>.</p>
+
+        <div class="part plain">
+          <button class="reveal" type="button" aria-expanded="false" aria-controls="sol-u1">הצג פתרון</button>
+          <div class="solution" id="sol-u1" hidden>
+            <p class="sol-title">רעיון הפתרון</p>
+            <p class="answer">אפשר להוציא ולהכניס מכולות רק מראש הערימה שעל האונייה, ולכן נעזרים בשתי אוניות עזר זמניות, <code>largeShip</code> ו-<code>smallShip</code>:</p>
+            <ol class="notes">
+              <li>מרוקנים את האונייה הנוכחית (<code>this</code>) מכולה אחר מכולה, וממיינים כל מכולה לאוניית העזר המתאימה לפי גודלה (<code>'L'</code> או <code>'S'</code>).</li>
+              <li>מחזירים תחילה את כל המכולות הגדולות (<code>'L'</code>) אל האונייה הנוכחית, כך שהן יהיו בתחתית הערימה.</li>
+              <li>לבסוף מחזירים את כל המכולות הקטנות (<code>'S'</code>) אל האונייה הנוכחית, כך שיונחו מעל הגדולות.</li>
+            </ol>
+            <p class="sol-title" style="margin-top:20px">קוד הפתרון (במחלקה Ship)</p>
+<pre class="code"><code>public void sort() {
+    Ship largeShip = new Ship();
+    Ship smallShip = new Ship();
+    Container temp;
+
+    // שלב 1: פיזור המכולות מהאונייה הנוכחית לשתי אוניות עזר לפי גודלן
+    while (!this.isEmpty()) {
+        temp = this.remove();
+        if (temp.getSize() == 'L') {
+            largeShip.add(temp);
+        } else {
+            smallShip.add(temp);
+        }
+    }
+
+    // שלב 2: החזרת המכולות הגדולות לאונייה הנוכחית (יהיו בתחתית)
+    while (!largeShip.isEmpty()) {
+        this.add(largeShip.remove());
+    }
+
+    // שלב 3: החזרת המכולות הקטנות לאונייה הנוכחית (יונחו מעל הגדולות)
+    while (!smallShip.isEmpty()) {
+        this.add(smallShip.remove());
+    }
+}</code></pre>
+            <p class="sol-title" style="margin-top:20px">דגשים חשובים</p>
+            <ul class="notes">
+              <li><strong>השוואת תווים (<code>char</code>):</strong> תכונת הגודל היא מטיפוס <code>char</code>, ולכן ההשוואה מתבצעת באופרטור השוויון <code>==</code> עם גרשיים בודדים (<code>'L'</code>), ולא בעזרת <code>equals</code>.</li>
+              <li><strong>שימוש ב-<code>this</code>:</strong> הפעולה נכתבת בתוך המחלקה <code>Ship</code>, ולכן הפנייה לאונייה שעליה מופעלת הפעולה נעשית באמצעות <code>this</code> (למשל <code>this.isEmpty()</code> ו-<code>this.add(...)</code>).</li>
+              <li><strong>עמידה במגבלות השאלה:</strong> משתמשים רק בפעולות הממשק של <code>Ship</code> (<code>Ship()</code>, <code>add</code>, <code>remove</code>, <code>isEmpty</code>) ובפעולת הממשק של <code>Container</code> (<code>getSize</code>), בלי מערכים או מבני נתונים חיצוניים.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="ex">
+        <div class="ex-head"><span class="chip">תרגיל שימוש 2</span></div>
+
+        <p>לפניך ממשק המחלקה שיר, <code>Song</code>, שלה שלוש תכונות:</p>
+        <ul class="notes">
+          <li>שם השיר מטיפוס מחרוזת (<code>String</code>);</li>
+          <li>שם הזמר מטיפוס מחרוזת (<code>String</code>);</li>
+          <li>אורך השיר בשניות מטיפוס מספר שלם (<code>int</code>).</li>
+        </ul>
+        <div class="tbl">
+          <table>
+            <thead><tr><th>Java</th><th>הפעולה</th></tr></thead>
+            <tbody>
+              <tr><td><code>public Song(String title, String artist, int duration)</code></td><td>פעולה בונה המקבלת שם שיר, שם זמר ואורך בשניות ומאתחלת את תכונות השיר בהתאם.</td></tr>
+              <tr><td><code>public String getTitle()</code></td><td>פעולה המחזירה את שם השיר.</td></tr>
+              <tr><td><code>public String getArtist()</code></td><td>פעולה המחזירה את שם הזמר.</td></tr>
+              <tr><td><code>public int getDuration()</code></td><td>פעולה המחזירה את אורך השיר בשניות.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>לפניך ממשק המחלקה רשימת השמעה, <code>Playlist</code>:</p>
+        <div class="tbl">
+          <table>
+            <thead><tr><th>Java</th><th>הפעולה</th></tr></thead>
+            <tbody>
+              <tr><td><code>public Playlist()</code></td><td>פעולה הבונה רשימת השמעה ריקה.</td></tr>
+              <tr><td><code>public int getNumOfSongs()</code></td><td>פעולה המחזירה את מספר השירים ברשימת ההשמעה.</td></tr>
+              <tr><td><code>public Song getSongAt(int index)</code></td><td>פעולה המקבלת מיקום <code>index</code> (החל מ-<code>0</code> ועד <code>getNumOfSongs() - 1</code>) ומחזירה את השיר הנמצא במיקום זה. הפעולה אינה מוציאה את השיר מהרשימה.</td></tr>
+              <tr><td><code>public void addSong(Song s)</code></td><td>פעולה המוסיפה את השיר <code>s</code> לסוף רשימת ההשמעה.</td></tr>
+              <tr><td><code>public boolean removeSong(String title)</code></td><td>פעולה המקבלת שם שיר <code>title</code>, מוחקת את המופע הראשון של השיר מרשימת ההשמעה ומחזירה <code>true</code>. אם השיר אינו קיים ברשימה, הפעולה מחזירה <code>false</code>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="task">כתבו ב-Java פעולה חיצונית בשם <code>createArtistMix</code>, המקבלת מערך של רשימות השמעה <code>Playlist[] lists</code>, שם זמר <code>String artist</code> וזמן מקסימלי בשניות <code>int maxSeconds</code>.</p>
+        <p>הפעולה תבנה ותחזיר <strong>רשימת השמעה חדשה</strong> (<code>Playlist</code>) שתכיל שירים של הזמר <code>artist</code> מתוך כל רשימות ההשמעה שבמערך <code>lists</code> (לפי סדר הופעתם במערך וברשימות), כך שסכום אורכי השירים ברשימה החדשה <strong>לא יעלה על <code>maxSeconds</code></strong>.</p>
+        <ul class="notes">
+          <li>אם הוספת שיר מסוים של הזמר תגרום לסכום הזמנים לחרוג מ-<code>maxSeconds</code>, יש לדלג עליו ולהמשיך לבדוק את השירים הבאים (אולי שיר קצר יותר בהמשך כן ייכנס).</li>
+          <li>לאחר סיום ביצוע הפעולה, כל רשימות ההשמעה שבמערך <code>lists</code> צריכות להישאר ללא שינוי.</li>
+        </ul>
+        <p class="lead">הערה: בתשובתכם השתמשו רק בפעולות של המחלקות <code>Song</code> ו-<code>Playlist</code> (אין צורך לממש אותן).</p>
+
+        <div class="part plain">
+          <button class="reveal" type="button" aria-expanded="false" aria-controls="sol-u2a">הצג הסבר שלב אחר שלב</button>
+          <div class="solution" id="sol-u2a" hidden>
+            <p class="sol-title">הסבר הפתרון שלב אחר שלב</p>
+
+            <p class="stage"><span class="badge">1</span> הבנת חתימת הפעולה והכנת משתני העזר</p>
+            <p class="answer">השאלה מבקשת פעולה <strong>חיצונית</strong> (ולכן היא מוגדרת כ-<code>public static</code>) שמחזירה עצם מסוג <code>Playlist</code> ומקבלת שלושה פרמטרים: מערך של רשימות השמעה (<code>Playlist[] lists</code>), שם זמר (<code>String artist</code>) ומגבלת זמן (<code>int maxSeconds</code>). לפני שעוברים על הנתונים מכינים שני משתנים:</p>
+            <ol class="notes">
+              <li><code>Playlist result = new Playlist();</code> בונה רשימת השמעה חדשה וריקה (באמצעות הפעולה הבונה מהממשק של <code>Playlist</code>), ואליה מוסיפים בהדרגה את השירים המתאימים.</li>
+              <li><code>int totalDuration = 0;</code> הוא משתנה צובר שסופר בכל רגע את סכום האורכים (בשניות) של השירים שכבר הוכנסו לרשימה החדשה, כדי לוודא שלא חורגים מ-<code>maxSeconds</code>.</li>
+            </ol>
+
+            <p class="stage"><span class="badge">2</span> סריקת מערך רשימות ההשמעה (לולאה חיצונית)</p>
+            <p class="answer">קיבלנו <strong>מערך</strong> של רשימות השמעה, ולכן עוברים על כל הרשימות שבו בזו אחר זו, מההתחלה ועד הסוף (לפי סדר הופעתן במערך). כותבים לולאת <code>for</code> שרצה מ-<code>i = 0</code> ועד <code>lists.length - 1</code>, ובכל איטרציה שולפים את רשימת ההשמעה הנוכחית למשתנה עזר, לנוחות ולקריאות הקוד: <code>Playlist currentList = lists[i];</code></p>
+
+            <p class="stage"><span class="badge">3</span> סריקת השירים ברשימת ההשמעה הנוכחית (לולאה פנימית)</p>
+            <p class="answer">עכשיו, כשמחזיקים ברשימה אחת, צריך לעבור על כל השירים שבה. בודקים בממשק של <code>Playlist</code>:</p>
+            <ul class="notes">
+              <li>הפעולה <code>getNumOfSongs()</code> מחזירה את מספר השירים ברשימה.</li>
+              <li>הפעולה <code>getSongAt(j)</code> מחזירה את השיר שנמצא במיקום <code>j</code>, בלי למחוק או לשנות את הרשימה המקורית, בדיוק כפי שנדרש בשאלה.</li>
+            </ul>
+            <p class="answer">לכן בתוך הלולאה החיצונית כותבים לולאת <code>for</code> פנימית שרצה מ-<code>j = 0</code> ועד <code>currentList.getNumOfSongs() - 1</code>, ובכל צעד שולפים את השיר הנוכחי: <code>Song currentSong = currentList.getSongAt(j);</code></p>
+
+            <p class="stage"><span class="badge">4</span> בדיקת התנאים להוספת השיר (סינון ובקרת זמן)</p>
+            <p class="answer">עבור כל שיר ששלפנו צריך לבדוק שני תנאים מצטברים לפני שמחליטים אם להכניס אותו לרשימה החדשה:</p>
+            <ol class="notes">
+              <li><strong>האם השיר שייך לזמר המבוקש?</strong> פונים לשם הזמר בעזרת <code>getArtist()</code> מהממשק של <code>Song</code>. מכיוון שזו מחרוזת (<code>String</code>), בודקים שוויון בעזרת <code>equals</code>: <code>currentSong.getArtist().equals(artist)</code></li>
+              <li><strong>האם הוספת השיר לא תחרוג ממגבלת הזמן?</strong> שולפים את אורך השיר בעזרת <code>currentSong.getDuration()</code>, מחברים אותו לזמן שכבר הצטבר ובודקים שהסכום קטן או שווה לזמן המקסימלי: <code>totalDuration + currentSong.getDuration() &lt;= maxSeconds</code></li>
+            </ol>
+            <p class="answer note-box"><strong>שימו לב:</strong> אם השיר ארוך מדי והתנאי השני לא מתקיים, לא עוצרים את הפעולה (לא עושים <code>break</code> או <code>return</code>). פשוט מדלגים על השיר הנוכחי והלולאה ממשיכה לבדוק את השירים הבאים, כי אולי בהמשך יופיע שיר קצר יותר של אותו זמר שכן ייכנס במסגרת הזמן שנותרה.</p>
+
+            <p class="stage"><span class="badge">5</span> עדכון הרשימה החדשה והזמן המצטבר</p>
+            <p class="answer">אם שני התנאים התקיימו, מבצעים שתי פעולות:</p>
+            <ol class="notes">
+              <li>מוסיפים את השיר לסוף רשימת ההשמעה החדשה בעזרת <code>addSong</code> מהממשק של <code>Playlist</code>: <code>result.addSong(currentSong);</code></li>
+              <li>מעדכנים את סכום הזמנים המצטבר: <code>totalDuration += currentSong.getDuration();</code></li>
+            </ol>
+
+            <p class="stage"><span class="badge">6</span> החזרת התוצאה</p>
+            <p class="answer">אחרי ששתי הלולאות מסתיימות, כלומר עברנו על כל השירים בכל רשימות ההשמעה שבמערך, הרשימה <code>result</code> מוכנה ומכילה את כל השירים שנבחרו. מחזירים אותה בעזרת <code>return result;</code></p>
+          </div>
+        </div>
+
+        <div class="part plain">
+          <button class="reveal" type="button" aria-expanded="false" aria-controls="sol-u2b">הצג קוד פתרון מלא</button>
+          <div class="solution" id="sol-u2b" hidden>
+            <p class="sol-title">קוד הפתרון המלא (עם הערות תואמות לשלבים)</p>
+<pre class="code"><code>public static Playlist createArtistMix(Playlist[] lists, String artist, int maxSeconds) {
+    // שלב 1: יצירת רשימה חדשה ריקה ואתחול צובר הזמן
+    Playlist result = new Playlist();
+    int totalDuration = 0;
+
+    // שלב 2: מעבר על כל רשימות ההשמעה שבמערך
+    for (int i = 0; i &lt; lists.length; i++) {
+        Playlist currentList = lists[i];
+
+        // שלב 3: מעבר על כל השירים ברשימה הנוכחית מבלי לשנות אותה
+        for (int j = 0; j &lt; currentList.getNumOfSongs(); j++) {
+            Song currentSong = currentList.getSongAt(j);
+
+            // שלב 4: בדיקה שהזמר תואם ושאין חריגה ממגבלת הזמן
+            if (currentSong.getArtist().equals(artist) &amp;&amp;
+                totalDuration + currentSong.getDuration() &lt;= maxSeconds) {
+
+                // שלב 5: הוספת השיר לרשימה החדשה ועדכון הזמן המצטבר
+                result.addSong(currentSong);
+                totalDuration += currentSong.getDuration();
+            }
+        }
+    }
+
+    // שלב 6: החזרת רשימת ההשמעה החדשה שנבנתה
+    return result;
+}</code></pre>
+            <p class="sol-title" style="margin-top:20px">דגשים חשובים לתלמידים</p>
+            <ul class="notes">
+              <li><strong>שמירה על הרשימות המקוריות:</strong> השימוש ב-<code>getSongAt(j)</code> מאפשר לקרוא את פרטי השיר בלי להוציא אותו מרשימת ההשמעה המקורית, ולכן הרשימות שבמערך <code>lists</code> נשמרות ללא שינוי.</li>
+              <li><strong>השוואת מחרוזות:</strong> שם הזמר הוא מטיפוס <code>String</code>, ולכן חייבים להשוות באמצעות <code>.equals(artist)</code> ולא באמצעות <code>==</code>.</li>
+              <li><strong>המשך סריקה לאחר דילוג:</strong> כששיר של הזמר ארוך מדי וחורג מ-<code>maxSeconds</code>, הפעולה לא עוצרת (<code>break</code> או <code>return</code>) אלא ממשיכה לבדוק את שאר השירים, כדי למלא את הזמן שנותר במידת האפשר.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div id="panel-def" role="tabpanel" aria-labelledby="tab-def" hidden>
+      <article class="ex">
+        <div class="ex-head"><span class="chip">תרגיל בנייה 1</span></div>
+
+        <p>נתונה המחלקה <code>ElectricCar</code> (רכב חשמלי). למחלקה 3 תכונות:</p>
+        <ul class="notes">
+          <li>יצרן ודגם הרכב: <code>brand</code> מטיפוס <code>String</code></li>
+          <li>טווח נסיעה מרבי בקילומטרים: <code>range</code> מטיפוס <code>int</code></li>
+          <li>מחיר הרכב בשקלים: <code>price</code> מטיפוס <code>double</code></li>
+        </ul>
+
+        <div class="part plain">
+          <div class="part-q"><span class="badge">1</span><p>ממשו את המחלקה <code>ElectricCar</code>. מימוש המחלקה יכלול את כותרת המחלקה, תכונותיה, פעולה בונה המקבלת ערכים לכל התכונות, וכן פעולות אחזור (<code>get</code>) ועדכון (<code>set</code>) לכל אחת מהתכונות.</p></div>
+          <button class="reveal" type="button" aria-expanded="false" aria-controls="sol-d1">הצג פתרון</button>
+          <div class="solution" id="sol-d1" hidden>
+            <p class="sol-title">מימוש המחלקה ElectricCar</p>
+<pre class="code"><code>public class ElectricCar {
+    // תכונות המחלקה (מוגדרות כ-private לשמירה על כימוס)
+    private String brand;
+    private int range;
+    private double price;
+
+    // פעולה בונה
+    public ElectricCar(String brand, int range, double price) {
+        this.brand = brand;
+        this.range = range;
+        this.price = price;
+    }
+
+    // פעולות אחזור (Getters)
+    public String getBrand() {
+        return this.brand;
+    }
+
+    public int getRange() {
+        return this.range;
+    }
+
+    public double getPrice() {
+        return this.price;
+    }
+
+    // פעולות עדכון (Setters)
+    public void setBrand(String brand) {
+        this.brand = brand;
+    }
+
+    public void setRange(int range) {
+        this.range = range;
+    }
+
+    public void setPrice(double price) {
+        this.price = price;
+    }
+}</code></pre>
+          </div>
+        </div>
+
+        <div class="part plain">
+          <div class="part-q"><span class="badge">2</span><p>כתבו פעולה <strong>פנימית</strong> במחלקה <code>ElectricCar</code> בשם <code>isSameCar</code>. הפעולה תקבל כפרמטר עצם אחר מטיפוס <code>ElectricCar</code> (<code>other</code>), ותבדוק אם הרכב הנוכחי והרכב שהתקבל כפרמטר הם <strong>זהים לחלוטין</strong>, כלומר כל שלוש התכונות שלהם שוות זו לזו. אם הם זהים הפעולה תחזיר <code>true</code>, ואחרת תחזיר <code>false</code>.</p></div>
+          <button class="reveal" type="button" aria-expanded="false" aria-controls="sol-d2">הצג פתרון</button>
+          <div class="solution" id="sol-d2" hidden>
+            <p class="sol-title">הפעולה הפנימית isSameCar (נכתבת בתוך המחלקה ElectricCar)</p>
+<pre class="code"><code>// פעולה פנימית במחלקה ElectricCar להשוואת העצם הנוכחי לעצם שהתקבל כפרמטר
+public boolean isSameCar(ElectricCar other) {
+    return this.brand.equals(other.brand) &amp;&amp;
+           this.range == other.range &amp;&amp;
+           this.price == other.price;
+}</code></pre>
+          </div>
+        </div>
+
+        <div class="part plain">
+          <div class="part-q"><span class="badge">3</span><p>כתבו פעולה <strong>חיצונית</strong> (הנכתבת במחלקה הראשית <code>Main</code>) בשם <code>areSameCars</code>. הפעולה תקבל כפרמטרים שני עצמים מטיפוס <code>ElectricCar</code> (<code>car1</code> ו-<code>car2</code>), ותבדוק אם שני הרכבים <strong>זהים לחלוטין</strong> (כל שלוש התכונות שלהם שוות זו לזו). אם הם זהים הפעולה תחזיר <code>true</code>, ואחרת תחזיר <code>false</code>.</p></div>
+          <button class="reveal" type="button" aria-expanded="false" aria-controls="sol-d3">הצג פתרון</button>
+          <div class="solution" id="sol-d3" hidden>
+            <p class="sol-title">הפעולה החיצונית areSameCars במחלקה Main</p>
+<pre class="code"><code>public class Main {
+
+    // פעולה חיצונית במחלקה הראשית להשוואת שני עצמים שהתקבלו כפרמטרים
+    public static boolean areSameCars(ElectricCar car1, ElectricCar car2) {
+        return car1.getBrand().equals(car2.getBrand()) &amp;&amp;
+               car1.getRange() == car2.getRange() &amp;&amp;
+               car1.getPrice() == car2.getPrice();
+    }
+
+    public static void main(String[] args) {
+        ElectricCar c1 = new ElectricCar("Hyundai Ioniq 5", 480, 210000);
+        ElectricCar c2 = new ElectricCar("Hyundai Ioniq 5", 480, 210000);
+        ElectricCar c3 = new ElectricCar("Kia EV6", 510, 225000);
+
+        // זימון הפעולה הפנימית (מופעלת על c1 ומשווה אותו ל-c2)
+        if (c1.isSameCar(c2)) {
+            System.out.println("הרכבים c1 ו-c2 זהים");
+        }
+
+        // זימון הפעולה החיצונית (מקבלת את c1 ואת c3 כפרמטרים)
+        if (areSameCars(c1, c3)) {
+            System.out.println("הרכבים c1 ו-c3 זהים");
+        } else {
+            System.out.println("הרכבים c1 ו-c3 שונים");
+        }
+    }
+}</code></pre>
+          </div>
+        </div>
+
+        <hr class="divider">
+
+        <div class="part plain">
+          <p class="stage"><span class="badge">≠</span> פעולה פנימית או פעולה חיצונית? טבלת השוואה</p>
+          <button class="reveal" type="button" aria-expanded="false" aria-controls="sol-dcmp">הצג טבלת השוואה</button>
+          <div class="solution" id="sol-dcmp" hidden>
+            <div class="tbl cmp">
+              <table>
+                <thead><tr><th>מאפיין</th><th>פעולה פנימית (<code>isSameCar</code>)</th><th>פעולה חיצונית (<code>areSameCars</code>)</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>מיקום וכותרת</strong></td>
+                    <td>בתוך המחלקה <code>ElectricCar</code>, ללא <code>static</code>:<br><code>public boolean isSameCar(ElectricCar other)</code></td>
+                    <td>במחלקה הראשית <code>Main</code>, עם <code>static</code>:<br><code>public static boolean areSameCars(ElectricCar car1, ElectricCar car2)</code></td></tr>
+                  <tr><td><strong>כמות הפרמטרים</strong></td>
+                    <td>פרמטר <strong>אחד</strong> (<code>other</code>), כי העצם השני הוא העצם הנוכחי (<code>this</code>) שעליו הופעלה הפעולה.</td>
+                    <td><strong>שני</strong> פרמטרים (<code>car1</code>, <code>car2</code>), כי אין עצם נוכחי (<code>this</code>) במחלקה <code>Main</code>.</td></tr>
+                  <tr><td><strong>אופן הגישה לתכונות</strong></td>
+                    <td>גישה ישירה לתכונות (למשל <code>this.range == other.range</code>), משום ששני העצמים שייכים לאותה מחלקה שבה הקוד נכתב.</td>
+                    <td>גישה עקיפה <strong>בלבד</strong> באמצעות פעולות ה-<code>get</code> (למשל <code>car1.getRange() == car2.getRange()</code>), כי התכונות הן <code>private</code>.</td></tr>
+                  <tr><td><strong>השוואת מחרוזות ומספרים</strong></td>
+                    <td>תכונת הדגם (<code>brand</code>) היא מחרוזת (<code>String</code>) ולכן משווים אותה בעזרת <code>.equals(...)</code>. תכונות הטווח והמחיר הן מספרים ולכן משווים אותן בעזרת <code>==</code>.</td>
+                    <td>כנ"ל: חובה להשתמש ב-<code>.equals(...)</code> עבור <code>String</code> וב-<code>==</code> עבור <code>int</code> ו-<code>double</code>. לא משווים <code>car1 == car2</code>, כי זה בודק רק אם מדובר באותה כתובת בזיכרון ולא אם התוכן זהה.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="ex">
+        <div class="ex-head"><span class="chip">תרגיל בנייה 2</span></div>
+
+        <p>בפארק אתגרי מנוהלים מסלולי מכשולים באמצעות המחלקה <code>AdventureTrack</code> (מסלול אתגרי). למחלקה 3 תכונות:</p>
+        <ul class="notes">
+          <li>שם המסלול: <code>trackName</code> מטיפוס <code>String</code></li>
+          <li>רמת קושי (מספר שלם בין 1 ל-5): <code>difficulty</code> מטיפוס <code>int</code></li>
+          <li>משך זמן משוער לסיום המסלול בדקות: <code>minutes</code> מטיפוס <code>int</code></li>
+        </ul>
+
+        <div class="part plain">
+          <div class="part-q"><span class="badge">1</span><p>ממשו את המחלקה <code>AdventureTrack</code>. מימוש המחלקה יכלול את כותרת המחלקה, תכונותיה, פעולה בונה המקבלת ערכים לכל התכונות, וכן פעולות אחזור (<code>get</code>) ועדכון (<code>set</code>) לכל אחת מהתכונות.</p></div>
+          <button class="reveal" type="button" aria-expanded="false" aria-controls="sol-e1">הצג פתרון</button>
+          <div class="solution" id="sol-e1" hidden>
+            <p class="sol-title">מימוש המחלקה AdventureTrack</p>
+<pre class="code"><code>public class AdventureTrack {
+    // תכונות המחלקה
+    private String trackName;
+    private int difficulty;
+    private int minutes;
+
+    // פעולה בונה
+    public AdventureTrack(String trackName, int difficulty, int minutes) {
+        this.trackName = trackName;
+        this.difficulty = difficulty;
+        this.minutes = minutes;
+    }
+
+    // פעולות אחזור (Getters)
+    public String getTrackName() {
+        return this.trackName;
+    }
+
+    public int getDifficulty() {
+        return this.difficulty;
+    }
+
+    public int getMinutes() {
+        return this.minutes;
+    }
+
+    // פעולות עדכון (Setters)
+    public void setTrackName(String trackName) {
+        this.trackName = trackName;
+    }
+
+    public void setDifficulty(int difficulty) {
+        this.difficulty = difficulty;
+    }
+
+    public void setMinutes(int minutes) {
+        this.minutes = minutes;
+    }
+}</code></pre>
+          </div>
+        </div>
+
+        <div class="part plain">
+          <div class="part-q"><span class="badge">2</span>
+            <div>
+              <p>כתבו פעולה <strong>פנימית</strong> במחלקה <code>AdventureTrack</code> בשם <code>canCombineWith</code>. הפעולה תקבל כפרמטר מסלול נוסף (<code>AdventureTrack other</code>) ומגבלת זמן כוללת בדקות (<code>int maxTotalMinutes</code>), ותבדוק אם ניתן לשלב את המסלול הנוכחי יחד עם המסלול <code>other</code> ל"אתגר כפול".</p>
+              <p>השילוב אפשרי אך ורק אם מתקיימים <strong>שני התנאים הבאים יחד</strong>:</p>
+              <ul class="notes">
+                <li>ההפרש בין רמות הקושי של שני המסלולים אינו עולה על <code>1</code> (כלומר, הפרש מוחלט של <code>0</code> או <code>1</code>).</li>
+                <li>סכום הזמנים המשוערים של שני המסלולים קטן או שווה ל-<code>maxTotalMinutes</code>.</li>
+              </ul>
+              <p>אם ניתן לשלב ביניהם הפעולה תחזיר <code>true</code>, ואחרת תחזיר <code>false</code>.</p>
+            </div>
+          </div>
+          <button class="reveal" type="button" aria-expanded="false" aria-controls="sol-e2">הצג פתרון</button>
+          <div class="solution" id="sol-e2" hidden>
+            <p class="sol-title">הפעולה הפנימית canCombineWith (נכתבת בתוך המחלקה AdventureTrack)</p>
+<pre class="code"><code>// פעולה פנימית במחלקה AdventureTrack
+public boolean canCombineWith(AdventureTrack other, int maxTotalMinutes) {
+    int diffGap = Math.abs(this.difficulty - other.difficulty);
+    int totalTime = this.minutes + other.minutes;
+
+    return diffGap &lt;= 1 &amp;&amp; totalTime &lt;= maxTotalMinutes;
+}</code></pre>
+          </div>
+        </div>
+
+        <div class="part plain">
+          <div class="part-q"><span class="badge">3</span>
+            <div>
+              <p>כתבו פעולה <strong>חיצונית</strong> (הנכתבת במחלקה הראשית <code>Main</code>) בשם <code>buildComboTrack</code>. הפעולה תקבל כפרמטרים שני מסלולים (<code>AdventureTrack t1</code> ו-<code>AdventureTrack t2</code>) ומגבלת זמן כוללת בדקות (<code>int maxTotalMinutes</code>).</p>
+              <ul class="notes">
+                <li>אם ניתן לשלב בין שני המסלולים (השתמשו בפעולה שכתבתם בסעיף 2!), הפעולה תיצור ותחזיר <strong>עצם חדש</strong> מסוג <code>AdventureTrack</code> המייצג את המסלול המשולב, שתכונותיו הן:
+                  <ul class="notes">
+                    <li><strong>שם המסלול:</strong> חיבור שמות שני המסלולים עם הסימן <code>" + "</code> ביניהם (לדוגמה: <code>"Ninja + SkyWalk"</code>).</li>
+                    <li><strong>רמת הקושי:</strong> רמת הקושי <strong>הגבוהה</strong> מבין שני המסלולים.</li>
+                    <li><strong>משך הזמן:</strong> סכום הזמנים של שני המסלולים.</li>
+                  </ul>
+                </li>
+                <li>אם לא ניתן לשלב בין שני המסלולים, הפעולה תחזיר <code>null</code>.</li>
+              </ul>
+            </div>
+          </div>
+          <button class="reveal" type="button" aria-expanded="false" aria-controls="sol-e3">הצג פתרון</button>
+          <div class="solution" id="sol-e3" hidden>
+            <p class="sol-title">הפעולה החיצונית buildComboTrack במחלקה Main</p>
+<pre class="code"><code>public class Main {
+
+    // פעולה חיצונית במחלקה הראשית
+    public static AdventureTrack buildComboTrack(AdventureTrack t1, AdventureTrack t2, int maxTotalMinutes) {
+        // שימוש בפעולה הפנימית מסעיף 2 לבדיקת ההתאמה
+        if (!t1.canCombineWith(t2, maxTotalMinutes)) {
+            return null;
+        }
+
+        String comboName = t1.getTrackName() + " + " + t2.getTrackName();
+        int maxDifficulty = Math.max(t1.getDifficulty(), t2.getDifficulty());
+        int comboMinutes = t1.getMinutes() + t2.getMinutes();
+
+        return new AdventureTrack(comboName, maxDifficulty, comboMinutes);
+    }
+
+    public static void main(String[] args) {
+        AdventureTrack track1 = new AdventureTrack("Ninja", 3, 25);
+        AdventureTrack track2 = new AdventureTrack("SkyWalk", 4, 30);
+        AdventureTrack track3 = new AdventureTrack("ExtremeCliff", 5, 45);
+
+        // בדיקה 1: מסלולים מתאימים (הפרש קושי 1, זמן כולל 55 &lt;= 60)
+        AdventureTrack combo1 = buildComboTrack(track1, track2, 60);
+        if (combo1 != null) {
+            System.out.println("נוצר מסלול משולב: " + combo1.getTrackName() +
+                               ", רמת קושי: " + combo1.getDifficulty() +
+                               ", זמן: " + combo1.getMinutes() + " דקות");
+        }
+
+        // בדיקה 2: מסלולים לא מתאימים (הפרש קושי 2 &gt; 1 וגם זמן 70 &gt; 60)
+        AdventureTrack combo2 = buildComboTrack(track1, track3, 60);
+        if (combo2 == null) {
+            System.out.println("לא ניתן לשלב בין המסלולים");
+        }
+    }
+}</code></pre>
+          </div>
+        </div>
+
+        <hr class="divider">
+
+        <div class="part plain">
+          <p class="stage"><span class="badge">!</span> דגשים חשובים לתלמידים</p>
+          <button class="reveal" type="button" aria-expanded="false" aria-controls="sol-enotes">הצג דגשים</button>
+          <div class="solution" id="sol-enotes" hidden>
+            <ol class="notes">
+              <li><strong>שימוש ב-<code>Math.abs</code> לחישוב הפרש:</strong> לא ידוע מראש איזה מסלול קשה יותר (<code>this</code> או <code>other</code>), ולכן ההפרש יכול לצאת שלילי (למשל <code>3 - 4 = -1</code>). <code>Math.abs(this.difficulty - other.difficulty)</code> מבטיח שנקבל את המרחק החיובי בין הרמות.</li>
+              <li><strong>שילוב פעולה פנימית בתוך פעולה חיצונית:</strong> בסעיף 3, במקום לכתוב שוב את תנאי הבדיקה, הפעולה החיצונית מפעילה את הפעולה הפנימית על אחד העצמים ושולחת לה את השני: <code>t1.canCombineWith(t2, maxTotalMinutes)</code>.</li>
+              <li><strong>בניית עצם חדש והחזרתו (<code>new</code> / <code>null</code>):</strong> פעולה שמחזירה עצם מסוג מחלקה (<code>AdventureTrack</code>) יכולה להחזיר עצם חדש שנבנה באמצעות הפעולה הבונה (<code>return new AdventureTrack(...)</code>), או להחזיר <code>null</code> כשלא ניתן לייצר עצם כזה.</li>
+              <li><strong>הקפדה על כימוס ב-<code>Main</code>:</strong> בפעולה החיצונית <code>buildComboTrack</code> הגישה לתכונות של <code>t1</code> ו-<code>t2</code> מתבצעת אך ורק דרך פעולות ה-<code>get</code> (<code>getTrackName()</code>, <code>getDifficulty()</code>, <code>getMinutes()</code>).</li>
+            </ol>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <p><strong>לומדים לקראת בחינה</strong></p>
+  <p>בהצלחה במבחן!</p>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function () {
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var toast = document.getElementById("toast"), tt;
+  function say(msg) {
+    toast.textContent = msg; toast.classList.add("show");
+    clearTimeout(tt); tt = setTimeout(function () { toast.classList.remove("show"); }, 3200);
+  }
+  var burger = document.getElementById("burger"), menu = document.getElementById("menu");
+  burger.addEventListener("click", function () {
+    var o = menu.classList.toggle("open"); burger.setAttribute("aria-expanded", String(o));
+  });
+
+  function enter(el) {
+    if (reduce || !el) return;
+    el.classList.remove("enter"); void el.offsetWidth; el.classList.add("enter");
+  }
+  var lastView = null;
+
+  /* Routing by hash: #home, #recursion */
+  var home = document.getElementById("view-home"), rec = document.getElementById("view-recursion"), cls = document.getElementById("view-classes");
+  var routes = { "home": "home", "recursion": "רקורסיה" };
+  function route() {
+    var h = location.hash.slice(1), isRec = h === "recursion", isCls = h === "classes";
+    home.hidden = isRec || isCls; rec.hidden = !isRec; cls.hidden = !isCls;
+    var cv = isRec ? rec : isCls ? cls : home;
+    if (cv !== lastView) { lastView = cv; enter(cv); }
+    var cur = isRec ? "רקורסיה" : isCls ? "עצמים ומחלקות" : "home";
+    document.querySelectorAll(".menu button").forEach(function (b) {
+      if (b.getAttribute("data-page") === cur) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+    });
+    if (isRec || isCls || h === "home" || h === "") window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", route);
+  document.querySelectorAll("[data-page]").forEach(function (el) {
+    el.addEventListener("click", function () {
+      var p = el.getAttribute("data-page");
+      menu.classList.remove("open"); burger.setAttribute("aria-expanded", "false");
+      if (p === "home") { if (location.hash === "#home") route(); else location.hash = "home"; }
+      else if (p === "רקורסיה") { location.hash = "recursion"; }
+      else if (p === "עצמים ומחלקות") { location.hash = "classes"; }
+      else say("הדף \"" + p + "\" עוד בדרך. נבנה אותו בשלב הבא!");
+    });
+  });
+
+  /* Code highlighting */
+  function hlCode(t) {
+    return t.replace(/\b(public|private|static|class|boolean|int|double|char|void|new|this|while|for|if|else|return|true|false|null)\b/g, '<span class="k">$1</span>')
+      .replace(/\b(check|countMatches|isSortedDigits|sumSpecial|isSymmetric|isAlternatingParity|sort|createArtistMix|isSameCar|areSameCars|main|buildComboTrack|canCombineWith)\b(?=\()/g, '<span class="f">$1</span>')
+      .replace(/\b(\d+)\b/g, '<span class="n">$1</span>');
+  }
+  document.querySelectorAll("pre.code code").forEach(function (c) {
+    c.innerHTML = c.innerHTML.split("\n").map(function (line, n) {
+      var k = line.indexOf("//");
+      var h = k < 0 ? hlCode(line) : hlCode(line.slice(0, k)) + '<span class="c">//<span class="cr">' + line.slice(k + 2) + "</span></span>";
+      return '<span class="ln" style="--n:' + Math.min(n, 24) + '">' + (h || "\u200b") + "</span>";
+    }).join("");
+  });
+
+  /* Tabs */
+  document.querySelectorAll("[role=tablist]").forEach(function (list) {
+    var btns = list.querySelectorAll("[role=tab]");
+    btns.forEach(function (t) {
+      t.addEventListener("click", function () {
+        btns.forEach(function (u) {
+          var on = u === t;
+          u.setAttribute("aria-selected", String(on));
+          var pn = document.getElementById(u.getAttribute("aria-controls"));
+          pn.hidden = !on;
+          if (on) enter(pn);
+        });
+      });
+    });
+  });
+
+  /* Arrow traces */
+  function fmt(t) { return t.replace(/`([^`]+)`/g, "<code>$1</code>"); }
+  var TRACES = {
+    s1: {
+      steps: [
+        { call: "isSortedDigits(1338)", lines: ["`1338 < 10`? לא", "`last = 8`, `prev = 3`", "האם `prev > last`, כלומר `3 > 8`? לא"], next: "זימון: `isSortedDigits(1338 / 10)` = `isSortedDigits(133)`" },
+        { call: "isSortedDigits(133)", lines: ["`133 < 10`? לא", "`last = 3`, `prev = 3`", "האם `prev > last`, כלומר `3 > 3`? לא"], next: "זימון: `isSortedDigits(133 / 10)` = `isSortedDigits(13)`" },
+        { call: "isSortedDigits(13)", lines: ["`13 < 10`? לא", "`last = 3`, `prev = 1`", "האם `prev > last`, כלומר `1 > 3`? לא"], next: "זימון: `isSortedDigits(13 / 10)` = `isSortedDigits(1)`" },
+        { call: "isSortedDigits(1)", lines: ["`1 < 10`? כן"], end: "מחזיר `true` בלי זימון נוסף" }
+      ],
+      rets: ["`true`", "`true`", "`true`", "`true`"],
+      out: "true"
+    },
+    s2: {
+      steps: [
+        { call: "sumSpecial(arr, 0)", lines: ["`index == arr.length`, כלומר `0 == 4`? לא", "`arr[0] = 149`, האם `isSortedDigits(149)`? כן (1 ≤ 4 ≤ 9)"], next: "זימון: `149 + sumSpecial(arr, 1)`" },
+        { call: "sumSpecial(arr, 1)", lines: ["`index == arr.length`, כלומר `1 == 4`? לא", "`arr[1] = 52`, האם `isSortedDigits(52)`? לא (5 > 2)"], next: "זימון: `sumSpecial(arr, 2)`" },
+        { call: "sumSpecial(arr, 2)", lines: ["`index == arr.length`, כלומר `2 == 4`? לא", "`arr[2] = 7`, האם `isSortedDigits(7)`? כן (חד-ספרתי)"], next: "זימון: `7 + sumSpecial(arr, 3)`" },
+        { call: "sumSpecial(arr, 3)", lines: ["`index == arr.length`, כלומר `3 == 4`? לא", "`arr[3] = 265`, האם `isSortedDigits(265)`? לא (6 > 5)"], next: "זימון: `sumSpecial(arr, 4)`" },
+        { call: "sumSpecial(arr, 4)", lines: ["`index == arr.length`, כלומר `4 == 4`? כן"], end: "מחזיר `0` בלי זימון נוסף" }
+      ],
+      rets: ["`0`", "`0`", "`7 + 0 = 7`", "`7`", "`149 + 7 = 156`"],
+      out: "156"
+    },
+    a: {
+      steps: [
+        { call: "check(4825, 8)", lines: ["`4825 < 10`? לא", "`4825 % 10 = 5`, האם `5 == 8`? לא"], next: "זימון: `check(4825 / 10, 8)`" },
+        { call: "check(482, 8)", lines: ["`482 < 10`? לא", "`482 % 10 = 2`, האם `2 == 8`? לא"], next: "זימון: `check(482 / 10, 8)`" },
+        { call: "check(48, 8)", lines: ["`48 < 10`? לא", "`48 % 10 = 8`, האם `8 == 8`? כן"], end: "מחזיר `true` בלי זימון נוסף" }
+      ],
+      rets: ["`true`", "`true`", "`true`"],
+      out: "true"
+    },
+    c: {
+      steps: [
+        { call: "countMatches(arr, 3, 2)", lines: ["`index < 0`? לא", "`arr[3] = 79`, האם `check(79, 2)`? לא"], next: "זימון: `countMatches(arr, 2, 2)`" },
+        { call: "countMatches(arr, 2, 2)", lines: ["`index < 0`? לא", "`arr[2] = 420`, האם `check(420, 2)`? כן"], next: "זימון: `1 + countMatches(arr, 1, 2)`" },
+        { call: "countMatches(arr, 1, 2)", lines: ["`index < 0`? לא", "`arr[1] = 85`, האם `check(85, 2)`? לא"], next: "זימון: `countMatches(arr, 0, 2)`" },
+        { call: "countMatches(arr, 0, 2)", lines: ["`index < 0`? לא", "`arr[0] = 312`, האם `check(312, 2)`? כן"], next: "זימון: `1 + countMatches(arr, -1, 2)`" },
+        { call: "countMatches(arr, -1, 2)", lines: ["`index < 0`? כן"], end: "מחזיר `0` בלי זימון נוסף" }
+      ],
+      rets: ["`0`", "`1 + 0 = 1`", "`1`", "`1 + 1 = 2`", "`2`"],
+      out: "2"
+    }
+  };
+  function build(box) {
+    var d = TRACES[box.getAttribute("data-trace")], h = "", i = 0, n = d.steps.length;
+    d.steps.forEach(function (st, k) {
+      h += '<div class="step' + (st.end ? " end" : "") + '" style="--i:' + (i++) + '"><div class="step-top"><span class="step-no">' + (k + 1) + '</span><span class="step-call">' + st.call + '</span></div><ul>' +
+        st.lines.map(function (l) { return "<li>" + fmt(l) + "</li>"; }).join("") +
+        (st.end ? "<li><strong>" + fmt(st.end) + "</strong></li>" : "") + "</ul></div>";
+      if (st.next) h += '<div class="link" style="--i:' + (i++) + '"><i></i><span>' + fmt(st.next) + "</span></div>";
+    });
+    h += '<div class="rets"><h4>חזרה מהקריאות, מהאחרונה אל הראשונה</h4><div class="ret-row">';
+    for (var k = n - 1, j = 0; k >= 0; k--, j++) {
+      if (j) h += '<span class="ret-arrow" style="--i:' + (i++) + '" aria-hidden="true">←</span>';
+      h += '<span class="ret" style="--i:' + (i++) + '">קריאה ' + (k + 1) + ": <b>" + fmt(d.rets[j]) + "</b></span>";
+    }
+    h += '</div></div><div class="out" style="--i:' + i + '">פלט התוכנית: <code>' + d.out + "</code></div>";
+    box.innerHTML = h;
+  }
+  document.querySelectorAll("[data-trace]").forEach(function (box) {
+    build(box);
+    var rb = document.createElement("button"); rb.type = "button"; rb.className = "replay"; rb.textContent = "\u25B6 נגן שוב";
+    rb.addEventListener("click", function () { build(box); });
+    box.parentNode.insertBefore(rb, box);
+  });
+
+  /* Reveal solutions */
+  document.querySelectorAll(".reveal").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var sol = document.getElementById(b.getAttribute("aria-controls")), open = b.getAttribute("aria-expanded") === "true";
+      if (!b.dataset.show) b.dataset.show = b.textContent;
+      if (open) { sol.hidden = true; b.setAttribute("aria-expanded", "false"); b.textContent = b.dataset.show; }
+      else { sol.hidden = false; b.setAttribute("aria-expanded", "true"); b.textContent = b.dataset.show.replace("הצג", "הסתר"); }
+    });
+  });
+
+  /* Exercise navigation */
+  function initNav(panelId) {
+    var panel = document.getElementById(panelId), exs = panel.querySelectorAll(".ex"), cur = 0;
+    if (exs.length < 2) return;
+    var top = document.createElement("div"); top.className = "ex-nav"; top.setAttribute("role", "group"); top.setAttribute("aria-label", "ניווט בין תרגילים");
+    var lab = document.createElement("span"); lab.className = "label"; lab.textContent = "תרגיל:"; top.appendChild(lab);
+    var nums = [];
+    exs.forEach(function (_, i) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "ex-num"; b.textContent = i + 1;
+      b.setAttribute("aria-label", "תרגיל " + (i + 1)); b.addEventListener("click", function () { show(i, true); });
+      top.appendChild(b); nums.push(b);
+    });
+    var pager = document.createElement("div"); pager.className = "ex-pager";
+    var prev = document.createElement("button"); prev.type = "button"; prev.className = "pg"; prev.textContent = "→ התרגיל הקודם";
+    var next = document.createElement("button"); next.type = "button"; next.className = "pg"; next.textContent = "התרגיל הבא ←";
+    prev.addEventListener("click", function () { show(cur - 1, true); });
+    next.addEventListener("click", function () { show(cur + 1, true); });
+    pager.appendChild(prev); pager.appendChild(next);
+    panel.insertBefore(top, exs[0]); panel.appendChild(pager);
+    function show(i, scroll) {
+      if (i < 0 || i >= exs.length) return;
+      cur = i;
+      exs.forEach(function (e, k) { e.hidden = k !== i; });
+      if (scroll) enter(exs[i]);
+      nums.forEach(function (b, k) { if (k === i) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
+      prev.disabled = i === 0; next.disabled = i === exs.length - 1;
+      if (scroll) top.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    }
+    show(0, false);
+  }
+  initNav("panel-trace");
+  initNav("panel-write");
+  initNav("panel-use");
+  initNav("panel-def");
+
+  /* Scroll reveal */
+  if (!reduce && "IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var el = en.target; io.unobserve(el);
+        el.classList.add("in");
+        setTimeout(function () { el.classList.remove("rv", "in"); el.style.transitionDelay = ""; }, 1000);
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".card, .part, .page-head, .tabs").forEach(function (el, i) {
+      el.classList.add("rv"); el.style.transitionDelay = (i % 5) * 70 + "ms"; io.observe(el);
+    });
+  }
+
+  /* Network background */
+  if (!reduce) {
+    var cvs = document.createElement("canvas"); cvs.className = "bg-net"; cvs.setAttribute("aria-hidden", "true");
+    document.body.insertBefore(cvs, document.body.firstChild);
+    var cx = cvs.getContext("2d"), W = 0, H = 0, nodes = [];
+    var mk = function () { return { x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35, r: Math.random() * 1.6 + .8, t: Math.random() < .5 }; };
+    var fit = function () {
+      var d = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth; H = window.innerHeight; cvs.width = W * d; cvs.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0);
+      var n = Math.round(Math.min(70, W * H / 20000));
+      while (nodes.length < n) nodes.push(mk());
+      nodes.length = n;
+    };
+    fit(); window.addEventListener("resize", fit);
+    var frame = function () {
+      cx.clearRect(0, 0, W, H);
+      for (var i = 0; i < nodes.length; i++) {
+        var a = nodes[i];
+        a.x += a.vx; a.y += a.vy;
+        if (a.x < 0 || a.x > W) a.vx *= -1;
+        if (a.y < 0 || a.y > H) a.vy *= -1;
+        for (var j = i + 1; j < nodes.length; j++) {
+          var b = nodes[j], dx = a.x - b.x, dy = a.y - b.y, d2 = dx * dx + dy * dy;
+          if (d2 < 16900) { cx.strokeStyle = "rgba(120,140,255," + (0.22 * (1 - d2 / 16900)).toFixed(3) + ")"; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(b.x, b.y); cx.stroke(); }
+        }
+        cx.fillStyle = a.t ? "rgba(37,229,211,.75)" : "rgba(160,130,255,.75)";
+        cx.beginPath(); cx.arc(a.x, a.y, a.r, 0, 6.2832); cx.fill();
+      }
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  }
+
+  route();
+})();
+</script>
+</body>
+</html>
