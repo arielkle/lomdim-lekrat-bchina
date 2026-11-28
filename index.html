@@ -96,6 +96,9 @@ section { padding: 52px 0 8px; }
 footer { margin-top: 64px; border-top: 1px solid var(--line); background: rgba(10,6,32,.6); color: var(--muted); padding: 26px 0; text-align: center; }
 footer p { margin: 4px 0; }
 footer strong { color: #fff; }
+footer .legal { font-size: .95rem; }
+footer .legal a { color: var(--teal); text-decoration: none; unicode-bidi: isolate; }
+footer .legal a:hover { text-decoration: underline; }
 
 .toast {
   position: fixed; bottom: 22px; left: 50%; transform: translate(-50%, 120px); background: #1b1050; color: #fff;
@@ -1101,6 +1104,8 @@ public boolean canCombineWith(AdventureTrack other, int maxTotalMinutes) {
 <footer>
   <p><strong>לומדים לקראת בחינה</strong></p>
   <p>בהצלחה במבחן!</p>
+  <p class="legal">&copy; 2026 כל הזכויות שמורות לאריאל קלפנר</p>
+  <p class="legal">טלפון: <a href="tel:0509540538" dir="ltr">050-9540538</a></p>
 </footer>
 
 <div class="toast" id="toast" role="status"></div>
