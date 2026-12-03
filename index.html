@@ -274,6 +274,7 @@ pre.code .n { color: #ffb86b; }
         <li><button type="button" aria-current="page" data-page="home">דף הבית</button></li>
         <li><button type="button" data-page="רקורסיה">רקורסיה</button></li>
         <li><button type="button" data-page="עצמים ומחלקות">עצמים ומחלקות</button></li>
+        <li><button type="button" data-page="מערך חד-ממדי">מערך חד-ממדי</button></li>
       </ul>
     </nav>
   </div>
@@ -306,6 +307,12 @@ pre.code .n { color: #ffb86b; }
         <span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="6" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="15" y="13" width="6" height="8" rx="1.5"/></svg></span>
         <h3>עצמים ומחלקות</h3>
         <p>הגדרת מחלקות, יצירת עצמים, תכונות ושיטות.</p>
+        <span class="go">יוצאים לדרך ←</span>
+      </button>
+      <button class="card" type="button" data-page="מערך חד-ממדי" style="--c:#3f6bff">
+        <span class="ico"><svg viewBox="0 0 24 24"><rect x="2" y="8" width="5" height="8" rx="1"/><rect x="9.5" y="8" width="5" height="8" rx="1"/><rect x="17" y="8" width="5" height="8" rx="1"/></svg></span>
+        <h3>מערך חד-ממדי</h3>
+        <p>קליטת נתונים עם זקיף, סריקת מערך ותוכנית ראשית.</p>
         <span class="go">יוצאים לדרך ←</span>
       </button>
     </div>
@@ -1099,6 +1106,327 @@ public boolean canCombineWith(AdventureTrack other, int maxTotalMinutes) {
   </div>
 </div>
 
+
+<div id="view-arrays" class="view" hidden>
+  <div class="wrap">
+    <button class="crumb" type="button" data-page="home">← חזרה לדף הבית</button>
+    <div class="page-head">
+      <h2>מערך חד-ממדי</h2>
+      <p>שאלות במבנה של שאלת בגרות: קליטת נתונים עם זקיף, בדיקת תנאי על מערך ותוכנית ראשית. בכל סעיף אפשר לפתוח את הפתרון בנפרד.</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="סוגי תרגילים">
+      <button class="tab" role="tab" id="tab-arr" aria-selected="true" aria-controls="panel-arr" type="button">שאלות מבחן</button>
+    </div>
+
+    <div id="panel-arr" role="tabpanel" aria-labelledby="tab-arr">
+      <article class="ex">
+        <div class="ex-head"><span class="chip">שאלה 1</span></div>
+        <p>המחלקה לאיכות הסביבה בעירייה מודדת מדי יום את רמת זיהום האוויר בעיר. במהלך היום נערכות מספר מדידות שונות, וכל מדידה מניבה ציון זיהום שהוא מספר שלם בין <code>1</code> ל-<code>50</code> (כולל).</p>
+        <p>אם במהלך חודש שלם (בן <strong>30 ימים</strong>) יש <strong>שלושה ימים רצופים</strong> שבכל אחד מהם ממוצע מדידות הזיהום היומי גבוה מ-<code>35</code>, העירייה מכריזה על "התראת זיהום גבוה" בחודש זה.</p>
+        <p class="lead">הערה: אין צורך לבדוק את תקינות הקלט.</p>
+
+        <div class="part plain">
+          <div class="part-q"><span class="badge">א</span><div><p>כתבו ב-Java פעולה שתקלוט עבור יום מסוים את תוצאות מדידות זיהום האוויר שנערכו באותו יום. קליטת המדידות תסתיים כאשר ייקלט <code>-1</code>.</p><p>הפעולה תחזיר את הציון הממוצע של מדידות הזיהום באותו יום (מטיפוס <code>double</code>). אם באותו יום נערכו פחות מ-<code>5</code> מדידות, הציון שיוחזר עבור הממוצע היומי יהיה <code>0</code>.</p></div></div>
+          <button class="reveal" type="button" aria-expanded="false" aria-controls="sol-q1a">הצג פתרון</button>
+          <div class="solution" id="sol-q1a" hidden>
+            <p class="sol-title">קליטה עם זקיף וחישוב ממוצע</p>
+<pre class="code"><code>public static Scanner reader = new Scanner(System.in);
+
+// סעיף א': קליטת מדידות ליום בודד (זקיף -1) וחישוב הממוצע
+public static double calcDailyAverage() {
+    int count = 0;
+    int sum = 0;
+
+    System.out.println("הכנס תוצאות מדידות ליום (לסיום הכנס -1):");
+    int measurement = reader.nextInt();
+
+    while (measurement != -1) {
+        sum += measurement;
+        count++;
+        measurement = reader.nextInt();
+    }
+
+    if (count &lt; 5) {
+        return 0;
+    }
+    return (double) sum / count;
+}</code></pre>
+          </div>
+        </div>
+
+        <div class="part plain">
+          <div class="part-q"><span class="badge">ב</span><div><p>כתבו ב-Java פעולה שתקבל מערך חד-ממדי בגודל <code>30</code> (מטיפוס <code>double[]</code>), המכיל עבור כל יום בחודש את הציון הממוצע של זיהום האוויר באותו יום.</p><p>אם יש להכריז בחודש זה על "התראת זיהום גבוה" (כלומר, קיימים שלושה ימים רצופים שהממוצע בכל אחד מהם גדול ממש מ-<code>35</code>), הפעולה תחזיר <code>true</code>, ואחרת היא תחזיר <code>false</code>.</p></div></div>
+          <button class="reveal" type="button" aria-expanded="false" aria-controls="sol-q1b">הצג פתרון</button>
+          <div class="solution" id="sol-q1b" hidden>
+            <p class="sol-title">חיפוש שלושה ימים רצופים</p>
+<pre class="code"><code>// סעיף ב': בדיקה האם יש 3 ימים רצופים עם ממוצע גדול מ-35
+public static boolean isHighPollutionAlert(double[] dailyAverages) {
+    for (int i = 0; i &lt; dailyAverages.length - 2; i++) {
+        if (dailyAverages[i] &gt; 35 &amp;&amp;
+            dailyAverages[i + 1] &gt; 35 &amp;&amp;
+            dailyAverages[i + 2] &gt; 35) {
+            return true;
+        }
+    }
+    return false;
+}</code></pre>
+          </div>
+        </div>
+
+        <div class="part plain">
+          <div class="part-q"><span class="badge">ג</span><div><p>כתבו ב-Java תוכנית ראשית (<code>main</code>) שתקלוט עבור כל אחד מ-<code>30</code> הימים בחודש מסוים את תוצאות מדידות זיהום האוויר. התוכנית תבדוק אם יש להכריז בחודש זה על "התראת זיהום גבוה" או לא, ותדפיס הודעה מתאימה. יש להשתמש בפעולות שכתבתם בסעיפים א ו-ב.</p></div></div>
+          <button class="reveal" type="button" aria-expanded="false" aria-controls="sol-q1c">הצג פתרון</button>
+          <div class="solution" id="sol-q1c" hidden>
+            <p class="sol-title">התוכנית הראשית</p>
+<pre class="code"><code>// סעיף ג': תוכנית ראשית
+public static void main(String[] args) {
+    double[] monthData = new double[30];
+
+    for (int i = 0; i &lt; monthData.length; i++) {
+        System.out.println("--- יום מספר " + (i + 1) + " ---");
+        monthData[i] = calcDailyAverage();
+    }
+
+    if (isHighPollutionAlert(monthData)) {
+        System.out.println("התראת זיהום גבוה!");
+    } else {
+        System.out.println("אין התראת זיהום גבוה החודש.");
+    }
+}</code></pre>
+          </div>
+        </div>
+
+        <hr class="divider">
+        <div class="part plain">
+          <p class="stage"><span class="badge">&lt;/&gt;</span> הקוד המלא כמחלקה אחת</p>
+          <button class="reveal" type="button" aria-expanded="false" aria-controls="sol-q1full">הצג קוד מלא</button>
+          <div class="solution" id="sol-q1full" hidden>
+<pre class="code"><code>import java.util.Scanner;
+
+public class AirQualityMonitor {
+    public static Scanner reader = new Scanner(System.in);
+
+    // סעיף א': קליטת מדידות ליום בודד (זקיף -1) וחישוב הממוצע
+    public static double calcDailyAverage() {
+        int count = 0;
+        int sum = 0;
+
+        System.out.println("הכנס תוצאות מדידות ליום (לסיום הכנס -1):");
+        int measurement = reader.nextInt();
+
+        while (measurement != -1) {
+            sum += measurement;
+            count++;
+            measurement = reader.nextInt();
+        }
+
+        if (count &lt; 5) {
+            return 0;
+        }
+        return (double) sum / count;
+    }
+
+    // סעיף ב': בדיקה האם יש 3 ימים רצופים עם ממוצע גדול מ-35
+    public static boolean isHighPollutionAlert(double[] dailyAverages) {
+        for (int i = 0; i &lt; dailyAverages.length - 2; i++) {
+            if (dailyAverages[i] &gt; 35 &amp;&amp;
+                dailyAverages[i + 1] &gt; 35 &amp;&amp;
+                dailyAverages[i + 2] &gt; 35) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    // סעיף ג': תוכנית ראשית
+    public static void main(String[] args) {
+        double[] monthData = new double[30];
+
+        for (int i = 0; i &lt; monthData.length; i++) {
+            System.out.println("--- יום מספר " + (i + 1) + " ---");
+            monthData[i] = calcDailyAverage();
+        }
+
+        if (isHighPollutionAlert(monthData)) {
+            System.out.println("התראת זיהום גבוה!");
+        } else {
+            System.out.println("אין התראת זיהום גבוה החודש.");
+        }
+    }
+}</code></pre>
+          </div>
+        </div>
+
+        <div class="part plain">
+          <p class="stage"><span class="badge">!</span> דגשים חשובים</p>
+          <button class="reveal" type="button" aria-expanded="false" aria-controls="sol-q1notes">הצג דגשים</button>
+          <div class="solution" id="sol-q1notes" hidden>
+            <ul class="notes">
+              <li><strong>המרה ל-<code>double</code> בחישוב ממוצע (סעיף א):</strong> סכום הנתונים וכמותם הם מספרים שלמים (<code>int</code>), ולכן חובה לבצע המרה מפורשת <code>(double) sum / count</code>. בלי ההמרה מתבצעת חלוקה שלמה, והשארית העשרונית אובדת.</li>
+              <li><strong>סריקת מערך עם בדיקת שכנים (סעיף ב):</strong> בודקים רצף של שלושה תאים, ולכן הלולאה עוצרת ב-<code>length - 2</code>. כך נמנעת חריגה מגבולות המערך (<code>ArrayIndexOutOfBoundsException</code>).</li>
+              <li><strong>שימוש ב-<code>Scanner</code> משותף (סעיפים א ו-ג):</strong> סעיף א נקרא מתוך לולאה ב-<code>main</code> (30 פעמים), ולכן מומלץ להגדיר את ה-<code>Scanner</code> כמשתנה מחלקתי (<code>public static Scanner reader</code>) כדי לא ליצור עצם חדש בכל איטרציה.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="ex">
+        <div class="ex-head"><span class="chip">שאלה 2</span></div>
+        <p>מוקד תמיכה טכנית בודק את זמני ההמתנה של לקוחותיו על הקו. עבור כל שיחה שמגיעה למוקד נרשם זמן ההמתנה של הלקוח בשניות (מספר שלם חיובי).</p>
+        <p>מדי שבוע (המורכב מ-<strong>7 ימי עבודה</strong>) נבדקת יעילות המוקד: אם במהלך השבוע יש <strong>לפחות 4 ימים</strong> (לא בהכרח רצופים) שבהם זמן ההמתנה הממוצע באותו יום היה <strong>קטן או שווה ל-<code>120</code> שניות</strong> (ואותו יום היה פעיל, כלומר הממוצע גדול מ-<code>0</code>), צוות המוקד מקבל "בונוס יעילות שבועי".</p>
+        <p class="lead">הערה: אין צורך לבדוק את תקינות הקלט.</p>
+
+        <div class="part plain">
+          <div class="part-q"><span class="badge">א</span><div><p>כתבו ב-Java פעולה שתקלוט עבור יום עבודה מסוים את זמני ההמתנה (בשניות) של כל השיחות שהתקבלו באותו יום. קליטת הנתונים תסתיים כאשר ייקלט <code>-1</code>.</p><p>הפעולה תחזיר את זמן ההמתנה הממוצע באותו יום (מטיפוס <code>double</code>). אם באותו יום התקבלו פחות מ-<code>20</code> שיחות, הערך שיוחזר עבור אותו יום יהיה <code>0</code>.</p></div></div>
+          <button class="reveal" type="button" aria-expanded="false" aria-controls="sol-q2a">הצג פתרון</button>
+          <div class="solution" id="sol-q2a" hidden>
+            <p class="sol-title">קליטה עם זקיף וחישוב ממוצע</p>
+<pre class="code"><code>public static Scanner reader = new Scanner(System.in);
+
+// סעיף א': קליטת זמני המתנה ליום בודד (זקיף -1) וחישוב הממוצע
+public static double getDailyWaitAverage() {
+    int callsCount = 0;
+    int totalSeconds = 0;
+
+    System.out.println("הכנס זמני המתנה בשניות (לסיום הכנס -1):");
+    int waitTime = reader.nextInt();
+
+    while (waitTime != -1) {
+        totalSeconds += waitTime;
+        callsCount++;
+        waitTime = reader.nextInt();
+    }
+
+    if (callsCount &lt; 20) {
+        return 0;
+    }
+    return (double) totalSeconds / callsCount;
+}</code></pre>
+          </div>
+        </div>
+
+        <div class="part plain">
+          <div class="part-q"><span class="badge">ב</span><div><p>כתבו ב-Java פעולה שתקבל מערך חד-ממדי בגודל <code>7</code> (מטיפוס <code>double[]</code>), המכיל עבור כל יום בשבוע את זמן ההמתנה הממוצע באותו יום.</p><p>אם צוות המוקד זכאי ל"בונוס יעילות שבועי" (כלומר, יש לפחות <code>4</code> ימים שבהם הממוצע גדול מ-<code>0</code> וגם קטן או שווה ל-<code>120</code>), הפעולה תחזיר <code>true</code>, ואחרת היא תחזיר <code>false</code>.</p></div></div>
+          <button class="reveal" type="button" aria-expanded="false" aria-controls="sol-q2b">הצג פתרון</button>
+          <div class="solution" id="sol-q2b" hidden>
+            <p class="sol-title">מונה ימים שעומדים בתנאי</p>
+<pre class="code"><code>// סעיף ב': בדיקה האם יש לפחות 4 ימים עם ממוצע תקין (גדול מ-0 וקטן או שווה ל-120)
+public static boolean isBonusEligible(double[] weeklyAverages) {
+    int efficientDays = 0;
+
+    for (int i = 0; i &lt; weeklyAverages.length; i++) {
+        if (weeklyAverages[i] &gt; 0 &amp;&amp; weeklyAverages[i] &lt;= 120) {
+            efficientDays++;
+        }
+    }
+
+    return efficientDays &gt;= 4;
+}</code></pre>
+          </div>
+        </div>
+
+        <div class="part plain">
+          <div class="part-q"><span class="badge">ג</span><div><p>כתבו ב-Java תוכנית ראשית (<code>main</code>) שתקלוט עבור כל אחד מ-<code>7</code> ימי השבוע את זמני ההמתנה של השיחות שהתקבלו במוקד. התוכנית תבדוק אם צוות המוקד זכאי ל"בונוס יעילות שבועי" או לא, ותדפיס הודעה מתאימה. יש להשתמש בפעולות שכתבתם בסעיפים א ו-ב.</p></div></div>
+          <button class="reveal" type="button" aria-expanded="false" aria-controls="sol-q2c">הצג פתרון</button>
+          <div class="solution" id="sol-q2c" hidden>
+            <p class="sol-title">התוכנית הראשית</p>
+<pre class="code"><code>// סעיף ג': תוכנית ראשית
+public static void main(String[] args) {
+    double[] weekData = new double[7];
+
+    for (int i = 0; i &lt; weekData.length; i++) {
+        System.out.println("--- יום עבודה מספר " + (i + 1) + " ---");
+        weekData[i] = getDailyWaitAverage();
+    }
+
+    if (isBonusEligible(weekData)) {
+        System.out.println("צוות המוקד זכאי לבונוס יעילות שבועי!");
+    } else {
+        System.out.println("צוות המוקד אינו זכאי לבונוס השבוע.");
+    }
+}</code></pre>
+          </div>
+        </div>
+
+        <hr class="divider">
+        <div class="part plain">
+          <p class="stage"><span class="badge">&lt;/&gt;</span> הקוד המלא כמחלקה אחת</p>
+          <button class="reveal" type="button" aria-expanded="false" aria-controls="sol-q2full">הצג קוד מלא</button>
+          <div class="solution" id="sol-q2full" hidden>
+<pre class="code"><code>import java.util.Scanner;
+
+public class SupportCenter {
+    public static Scanner reader = new Scanner(System.in);
+
+    // סעיף א': קליטת זמני המתנה ליום בודד (זקיף -1) וחישוב הממוצע
+    public static double getDailyWaitAverage() {
+        int callsCount = 0;
+        int totalSeconds = 0;
+
+        System.out.println("הכנס זמני המתנה בשניות (לסיום הכנס -1):");
+        int waitTime = reader.nextInt();
+
+        while (waitTime != -1) {
+            totalSeconds += waitTime;
+            callsCount++;
+            waitTime = reader.nextInt();
+        }
+
+        if (callsCount &lt; 20) {
+            return 0;
+        }
+        return (double) totalSeconds / callsCount;
+    }
+
+    // סעיף ב': בדיקה האם יש לפחות 4 ימים עם ממוצע תקין (גדול מ-0 וקטן או שווה ל-120)
+    public static boolean isBonusEligible(double[] weeklyAverages) {
+        int efficientDays = 0;
+
+        for (int i = 0; i &lt; weeklyAverages.length; i++) {
+            if (weeklyAverages[i] &gt; 0 &amp;&amp; weeklyAverages[i] &lt;= 120) {
+                efficientDays++;
+            }
+        }
+
+        return efficientDays &gt;= 4;
+    }
+
+    // סעיף ג': תוכנית ראשית
+    public static void main(String[] args) {
+        double[] weekData = new double[7];
+
+        for (int i = 0; i &lt; weekData.length; i++) {
+            System.out.println("--- יום עבודה מספר " + (i + 1) + " ---");
+            weekData[i] = getDailyWaitAverage();
+        }
+
+        if (isBonusEligible(weekData)) {
+            System.out.println("צוות המוקד זכאי לבונוס יעילות שבועי!");
+        } else {
+            System.out.println("צוות המוקד אינו זכאי לבונוס השבוע.");
+        }
+    }
+}</code></pre>
+          </div>
+        </div>
+
+        <div class="part plain">
+          <p class="stage"><span class="badge">!</span> דגשים חשובים</p>
+          <button class="reveal" type="button" aria-expanded="false" aria-controls="sol-q2notes">הצג דגשים</button>
+          <div class="solution" id="sol-q2notes" hidden>
+            <ul class="notes">
+              <li><strong>המרה ל-<code>double</code> בחישוב ממוצע (סעיף א):</strong> סכום הנתונים וכמותם הם מספרים שלמים (<code>int</code>), ולכן חובה לבצע המרה מפורשת <code>(double) totalSeconds / callsCount</code>. בלי ההמרה מתבצעת חלוקה שלמה, והשארית העשרונית אובדת.</li>
+              <li><strong>מונה תנאים לאורך המערך (סעיף ב):</strong> בניגוד לשאלה 1, כאן הימים לא חייבים להיות רצופים. לכן עוברים על כל המערך ומונים את הימים שעומדים בתנאי, ובסוף בודקים אם יש לפחות 4.</li>
+              <li><strong>שימוש ב-<code>Scanner</code> משותף (סעיפים א ו-ג):</strong> סעיף א נקרא מתוך לולאה ב-<code>main</code> (7 פעמים), ולכן מומלץ להגדיר את ה-<code>Scanner</code> כמשתנה מחלקתי (<code>public static Scanner reader</code>) כדי לא ליצור עצם חדש בכל איטרציה.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</div>
+
 </main>
 
 <footer>
@@ -1130,18 +1458,18 @@ public boolean canCombineWith(AdventureTrack other, int maxTotalMinutes) {
   var lastView = null;
 
   /* Routing by hash: #home, #recursion */
-  var home = document.getElementById("view-home"), rec = document.getElementById("view-recursion"), cls = document.getElementById("view-classes");
+  var home = document.getElementById("view-home"), rec = document.getElementById("view-recursion"), cls = document.getElementById("view-classes"), arr = document.getElementById("view-arrays");
   var routes = { "home": "home", "recursion": "רקורסיה" };
   function route() {
-    var h = location.hash.slice(1), isRec = h === "recursion", isCls = h === "classes";
-    home.hidden = isRec || isCls; rec.hidden = !isRec; cls.hidden = !isCls;
-    var cv = isRec ? rec : isCls ? cls : home;
+    var h = location.hash.slice(1), isRec = h === "recursion", isCls = h === "classes", isArr = h === "arrays";
+    home.hidden = isRec || isCls || isArr; rec.hidden = !isRec; cls.hidden = !isCls; arr.hidden = !isArr;
+    var cv = isRec ? rec : isCls ? cls : isArr ? arr : home;
     if (cv !== lastView) { lastView = cv; enter(cv); }
-    var cur = isRec ? "רקורסיה" : isCls ? "עצמים ומחלקות" : "home";
+    var cur = isRec ? "רקורסיה" : isCls ? "עצמים ומחלקות" : isArr ? "מערך חד-ממדי" : "home";
     document.querySelectorAll(".menu button").forEach(function (b) {
       if (b.getAttribute("data-page") === cur) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
     });
-    if (isRec || isCls || h === "home" || h === "") window.scrollTo(0, 0);
+    if (isRec || isCls || isArr || h === "home" || h === "") window.scrollTo(0, 0);
   }
   window.addEventListener("hashchange", route);
   document.querySelectorAll("[data-page]").forEach(function (el) {
@@ -1151,14 +1479,15 @@ public boolean canCombineWith(AdventureTrack other, int maxTotalMinutes) {
       if (p === "home") { if (location.hash === "#home") route(); else location.hash = "home"; }
       else if (p === "רקורסיה") { location.hash = "recursion"; }
       else if (p === "עצמים ומחלקות") { location.hash = "classes"; }
+      else if (p === "מערך חד-ממדי") { location.hash = "arrays"; }
       else say("הדף \"" + p + "\" עוד בדרך. נבנה אותו בשלב הבא!");
     });
   });
 
   /* Code highlighting */
   function hlCode(t) {
-    return t.replace(/\b(public|private|static|class|boolean|int|double|char|void|new|this|while|for|if|else|return|true|false|null)\b/g, '<span class="k">$1</span>')
-      .replace(/\b(check|countMatches|isSortedDigits|sumSpecial|isSymmetric|isAlternatingParity|sort|createArtistMix|isSameCar|areSameCars|main|buildComboTrack|canCombineWith)\b(?=\()/g, '<span class="f">$1</span>')
+    return t.replace(/"([^"\n]*[\u0590-\u05FF][^"\n]*)"/g, '"<bdi dir="rtl">$1</bdi>"').replace(/\b(import|public|private|static|class|boolean|int|double|char|void|new|this|while|for|if|else|return|true|false|null)\b/g, '<span class="k">$1</span>')
+      .replace(/\b(check|countMatches|isSortedDigits|sumSpecial|isSymmetric|isAlternatingParity|sort|createArtistMix|isSameCar|areSameCars|main|buildComboTrack|canCombineWith|calcDailyAverage|isHighPollutionAlert|getDailyWaitAverage|isBonusEligible)\b(?=\()/g, '<span class="f">$1</span>')
       .replace(/\b(\d+)\b/g, '<span class="n">$1</span>');
   }
   document.querySelectorAll("pre.code code").forEach(function (c) {
@@ -1297,6 +1626,7 @@ public boolean canCombineWith(AdventureTrack other, int maxTotalMinutes) {
   initNav("panel-write");
   initNav("panel-use");
   initNav("panel-def");
+  initNav("panel-arr");
 
   /* Scroll reveal */
   if (!reduce && "IntersectionObserver" in window) {
