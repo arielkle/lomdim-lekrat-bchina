@@ -290,6 +290,20 @@ pre.code .n { color: #ffb86b; }
 .out code { background: rgba(0,0,0,.3); font-size: 1.05rem; }
 @keyframes pop { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @media (max-width: 640px) { .reveal, .solution { margin-right: 0; } }
+
+/* Small touches from the cover picture: ink drawings on the topic cards, a framed detail in each page head */
+.card { position: relative; overflow: hidden; }
+.card .ink { position: absolute; left: 16px; top: 18px; width: 132px; height: 70px; opacity: .5; object-fit: contain; object-position: left top; transition: opacity .25s; }
+.card:hover .ink { opacity: .95; }
+.page-head.with-pic { display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+.head-pic { flex: none; width: 270px; height: 160px; object-fit: cover; border-radius: 18px; border: 1px solid var(--line); box-shadow: 0 0 0 2px rgba(122,77,255,.35), 0 0 34px rgba(63,107,255,.4); }
+@media (max-width: 640px) { .page-head.with-pic { flex-direction: column; align-items: stretch; gap: 18px; } .head-pic { width: 100%; height: 150px; } }
+
+/* Long inline code wraps instead of pushing the page sideways on phones */
+.part-q > :not(.badge) { min-width: 0; }
+code { max-width: 100%; overflow-wrap: anywhere; }
+pre.code code, .tbl td code { max-width: none; overflow-wrap: normal; }
+.cmp td code { max-width: 100%; }
 </style>
 </head>
 <body>
@@ -330,18 +344,21 @@ pre.code .n { color: #ffb86b; }
     <p class="sec-sub">לחצו על נושא כדי להתחיל ללמוד.</p>
     <div class="cards">
       <button class="card" type="button" data-page="רקורסיה" style="--c:#25b8c9">
+        <img class="ink" src="img/ink-recursion.webp" alt="">
         <span class="ico"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3-6.2M20 4v4h-4"/></svg></span>
         <h3>רקורסיה</h3>
         <p>תנאי עצירה, מעקב אחר קריאות ופתרון בעיות.</p>
         <span class="go">יוצאים לדרך ←</span>
       </button>
       <button class="card" type="button" data-page="עצמים ומחלקות" style="--c:#7a4dff">
+        <img class="ink" src="img/ink-classes.webp" alt="">
         <span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="6" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="15" y="13" width="6" height="8" rx="1.5"/></svg></span>
         <h3>עצמים ומחלקות</h3>
         <p>הגדרת מחלקות, יצירת עצמים, תכונות ושיטות.</p>
         <span class="go">יוצאים לדרך ←</span>
       </button>
       <button class="card" type="button" data-page="מערך חד-ממדי" style="--c:#3f6bff">
+        <img class="ink" src="img/ink-arrays.webp" alt="">
         <span class="ico"><svg viewBox="0 0 24 24"><rect x="2" y="8" width="5" height="8" rx="1"/><rect x="9.5" y="8" width="5" height="8" rx="1"/><rect x="17" y="8" width="5" height="8" rx="1"/></svg></span>
         <h3>מערך חד-ממדי</h3>
         <p>קליטת נתונים עם זקיף, סריקת מערך ותוכנית ראשית.</p>
@@ -355,9 +372,12 @@ pre.code .n { color: #ffb86b; }
 <div id="view-recursion" class="view" hidden>
   <div class="wrap">
     <button class="crumb" type="button" data-page="home">← חזרה לדף הבית</button>
-    <div class="page-head">
-      <h2>רקורסיה</h2>
-      <p>קודם עוקבים, אחר כך כותבים. בכל סעיף אפשר לנסות לפתור לבד ולפתוח את הפתרון רק כשרוצים לבדוק.</p>
+    <div class="page-head with-pic">
+      <div>
+        <h2>רקורסיה</h2>
+        <p>קודם עוקבים, אחר כך כותבים. בכל סעיף אפשר לנסות לפתור לבד ולפתוח את הפתרון רק כשרוצים לבדוק.</p>
+      </div>
+      <img class="head-pic" src="img/scene-recursion.webp" alt="">
     </div>
 
     <div class="tabs" role="tablist" aria-label="סוגי תרגילים">
@@ -621,9 +641,12 @@ public static boolean isAlternatingParity(int[] arr) {
 <div id="view-classes" class="view" hidden>
   <div class="wrap">
     <button class="crumb" type="button" data-page="home">← חזרה לדף הבית</button>
-    <div class="page-head">
-      <h2>עצמים ומחלקות</h2>
-      <p>בוחרים סוג תרגיל, פותרים לבד ופותחים את הפתרון רק כשרוצים לבדוק.</p>
+    <div class="page-head with-pic">
+      <div>
+        <h2>עצמים ומחלקות</h2>
+        <p>בוחרים סוג תרגיל, פותרים לבד ופותחים את הפתרון רק כשרוצים לבדוק.</p>
+      </div>
+      <img class="head-pic" src="img/scene-classes.webp" alt="">
     </div>
 
     <div class="tabs" role="tablist" aria-label="סוגי תרגילים">
@@ -1410,9 +1433,12 @@ public Wagon getSmallestWagon() {
 <div id="view-arrays" class="view" hidden>
   <div class="wrap">
     <button class="crumb" type="button" data-page="home">← חזרה לדף הבית</button>
-    <div class="page-head">
-      <h2>מערך חד-ממדי</h2>
-      <p>שאלות במבנה של שאלת בגרות: קליטת נתונים עם זקיף, בדיקת תנאי על מערך ותוכנית ראשית. בכל סעיף אפשר לפתוח את הפתרון בנפרד.</p>
+    <div class="page-head with-pic">
+      <div>
+        <h2>מערך חד-ממדי</h2>
+        <p>שאלות במבנה של שאלת בגרות: קליטת נתונים עם זקיף, בדיקת תנאי על מערך ותוכנית ראשית. בכל סעיף אפשר לפתוח את הפתרון בנפרד.</p>
+      </div>
+      <img class="head-pic" src="img/scene-arrays.webp" alt="">
     </div>
 
     <div class="tabs" role="tablist" aria-label="סוגי תרגילים">
