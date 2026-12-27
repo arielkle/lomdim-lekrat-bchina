@@ -237,7 +237,6 @@ pre.code .n { color: #ffb86b; }
 
 /* Step-by-step accordion */
 .how { color: var(--teal); font-weight: 500; }
-.solo { margin-top: 26px; }
 .steps { counter-reset: st; display: grid; gap: 10px; }
 .steps > * { min-width: 0; }
 .steps details { counter-increment: st; border: 1px solid var(--line); border-radius: 16px; background: rgba(255,255,255,.03); transition: border-color .2s, background .2s; }
@@ -304,7 +303,6 @@ pre.code .n { color: #ffb86b; }
         <li><button type="button" aria-current="page" data-page="home">דף הבית</button></li>
         <li><button type="button" data-page="רקורסיה">רקורסיה</button></li>
         <li><button type="button" data-page="עצמים ומחלקות">עצמים ומחלקות</button></li>
-        <li><button type="button" data-page="עצמים ומחלקות - מערך כתכונה">עצמים ומחלקות - מערך כתכונה</button></li>
         <li><button type="button" data-page="מערך חד-ממדי">מערך חד-ממדי</button></li>
       </ul>
     </nav>
@@ -338,12 +336,6 @@ pre.code .n { color: #ffb86b; }
         <span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="6" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="15" y="13" width="6" height="8" rx="1.5"/></svg></span>
         <h3>עצמים ומחלקות</h3>
         <p>הגדרת מחלקות, יצירת עצמים, תכונות ושיטות.</p>
-        <span class="go">יוצאים לדרך ←</span>
-      </button>
-      <button class="card" type="button" data-page="עצמים ומחלקות - מערך כתכונה" style="--c:#a44dff">
-        <span class="ico"><svg viewBox="0 0 24 24"><rect x="2.5" y="3" width="19" height="18" rx="2"/><path d="M2.5 8.5h19"/><rect x="6" y="12" width="12" height="5" rx=".8"/><path d="M10 12v5M14 12v5"/></svg></span>
-        <h3>עצמים ומחלקות - מערך כתכונה</h3>
-        <p>מחלקה שאחת התכונות שלה היא מערך: בנייה, סריקה ועדכון.</p>
         <span class="go">יוצאים לדרך ←</span>
       </button>
       <button class="card" type="button" data-page="מערך חד-ממדי" style="--c:#3f6bff">
@@ -634,6 +626,7 @@ public static boolean isAlternatingParity(int[] arr) {
     <div class="tabs" role="tablist" aria-label="סוגי תרגילים">
       <button class="tab" role="tab" id="tab-use" aria-selected="true" aria-controls="panel-use" type="button">שימוש במחלקות (ממשקים)</button>
       <button class="tab" role="tab" id="tab-def" aria-selected="false" aria-controls="panel-def" type="button">בנייה והגדרה: מחלקה פשוטה</button>
+      <button class="tab" role="tab" id="tab-clsarr" aria-selected="false" aria-controls="panel-clsarr" type="button">מערך כתכונה</button>
     </div>
 
     <div id="panel-use" role="tabpanel" aria-labelledby="tab-use">
@@ -908,8 +901,8 @@ public static boolean isAlternatingParity(int[] arr) {
 
         <div class="part plain">
           <div class="part-q"><span class="badge">2</span><p>כתבו פעולה <strong>פנימית</strong> במחלקה <code>ElectricCar</code> בשם <code>isSameCar</code>. הפעולה תקבל כפרמטר עצם אחר מטיפוס <code>ElectricCar</code> (<code>other</code>), ותבדוק אם הרכב הנוכחי והרכב שהתקבל כפרמטר הם <strong>זהים לחלוטין</strong>, כלומר כל שלוש התכונות שלהם שוות זו לזו. אם הם זהים הפעולה תחזיר <code>true</code>, ואחרת תחזיר <code>false</code>.</p></div>
-          <button class="reveal" type="button" aria-expanded="false" aria-controls="sol-d2">הצג פתרון</button>
-          <div class="solution" id="sol-d2" hidden>
+          <button class="reveal" type="button" aria-expanded="false" aria-controls="sol-def2">הצג פתרון</button>
+          <div class="solution" id="sol-def2" hidden>
             <p class="sol-title">הפעולה הפנימית isSameCar (נכתבת בתוך המחלקה ElectricCar)</p>
 <pre class="code"><code>// פעולה פנימית במחלקה ElectricCar להשוואת העצם הנוכחי לעצם שהתקבל כפרמטר
 public boolean isSameCar(ElectricCar other) {
@@ -1140,21 +1133,10 @@ public boolean canCombineWith(AdventureTrack other, int maxTotalMinutes) {
         </div>
       </article>
     </div>
-  </div>
-</div>
 
-
-<div id="view-class-array" class="view" hidden>
-  <div class="wrap">
-    <button class="crumb" type="button" data-page="home">← חזרה לדף הבית</button>
-    <div class="page-head">
-      <h2>עצמים ומחלקות - מערך כתכונה</h2>
-      <p>שאלות על מחלקה שאחת התכונות שלה היא מערך. פותרים כל סעיף צעד אחר צעד, ופותחים את הפתרון רק כשרוצים לבדוק.</p>
-    </div>
-
-    <div id="panel-clsarr" class="solo">
+    <div id="panel-clsarr" role="tabpanel" aria-labelledby="tab-clsarr" hidden>
       <article class="ex">
-        <div class="ex-head"><span class="chip">שאלה 1</span></div>
+        <div class="ex-head"><span class="chip">תרגיל מערך כתכונה 1</span></div>
         <p>במסגרת ההתייעלות ברכבת ישראל החליטו למחשב את מערך הרכבות בחברה. לצורך כך פנתה חברת רכבת ישראל לאחת מחברות התוכנה המובילות בשוק הישראלי. רכבת ישראל אפיינה עבור חברת התוכנה את מערך הרכבות שלה באופן הבא:</p>
         <ul class="notes">
           <li>בחברה יש <strong>20 רכבות</strong>. לכל רכבת <strong>קטר אחד</strong> ו-<code>N</code> <strong>קרונות</strong>.</li>
@@ -1736,7 +1718,6 @@ public class SupportCenter {
     "home": { page: "home", view: "view-home" },
     "recursion": { page: "רקורסיה", view: "view-recursion" },
     "classes": { page: "עצמים ומחלקות", view: "view-classes" },
-    "class-array": { page: "עצמים ומחלקות - מערך כתכונה", view: "view-class-array" },
     "arrays": { page: "מערך חד-ממדי", view: "view-arrays" }
   };
   function route() {
