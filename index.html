@@ -1580,40 +1580,39 @@ public void printVehicleRoads(String vehicleNumber) {
         </div>
 
         <div class="part plain">
-          <div class="part-q"><span class="badge">ד</span><div><p>ממשו פעולה המוצאת את ההפרש הגדול ביותר בין מהירות כלי הרכב שנסע ונלכד במכמונת מסוימת למהירות המקסימלית המותרת במכמונת.</p></div></div>
+          <div class="part-q"><span class="badge">ד</span><div><p>ממשו פעולה המוצאת את ההפרש הגדול ביותר, <strong>מבין כל המכמונות ברשת</strong>, בין מהירות כלי רכב שנלכד במכמונת למהירות המקסימלית המותרת באותה מכמונת.</p><p>לשם כך ממשו פעולת עזר המוצאת את ההפרש הגדול ביותר <strong>במכמונת מסוימת</strong>.</p><p class="lead">הניחו כי בכל מכמונת נלכד לפחות כלי רכב אחד.</p></div></div>
           <button class="reveal" type="button" aria-expanded="false" aria-controls="sol-t2d">הצג פתרון</button>
           <div class="solution" id="sol-t2d" hidden>
           <p class="sol-title">פתרון שלב אחר שלב</p>
           <div class="steps">
-            <details><summary>באיזו מחלקה כותבים את הפעולה, ומה הכותרת שלה?</summary><div class="step-body">
-              <p>השאלה עוסקת ב<strong>מכמונת מסוימת</strong>, כלומר במכמונת אחת. המחלקה <code>SpeedTrap</code> מכירה גם את כלי הרכב שנלכדו וגם את המהירות המותרת, ולכן כותבים את הפעולה בה. הפעם אין צורך בפעולת עזר.</p>
+            <details><summary>איך מפרקים את הבעיה?</summary><div class="step-body">
+              <p>גם כאן מפרקים את הבעיה לשתי פעולות:</p>
+              <ol class="notes">
+                <li><strong>פעולת עזר</strong> במחלקה <code>SpeedTrap</code>, שמוצאת את ההפרש הגדול ביותר <strong>במכמונת בודדת</strong>.</li>
+                <li><strong>הפעולה המבוקשת</strong> במחלקה <code>NetSpeedTrap</code>, שמפעילה את פעולת העזר על כל מכמונת ובוחרת את ההפרש הגדול ביותר <strong>מבין כל המכמונות</strong>.</li>
+              </ol>
+            </div></details>
+            <details><summary>היכן נממש את פעולת העזר, ומה הכותרת שלה?</summary><div class="step-body">
+              <p>שואלים: <strong>מי מכיר גם את כלי הרכב שנלכדו וגם את המהירות המותרת?</strong> המחלקה <code>SpeedTrap</code>, כי אלה תכונות שלה. לכן את פעולת העזר מממשים <strong>במחלקה <code>SpeedTrap</code></strong>.</p>
               <ul class="notes">
                 <li><strong>מה מחזירים?</strong> הפרש בין שתי מהירויות, ולכן הטיפוס המוחזר הוא <code>int</code>.</li>
                 <li><strong>מה מקבלים?</strong> כלום. כל הנתונים הם תכונות של המכמונת.</li>
               </ul>
-<pre class="code"><code>public int getMaxSpeedDifference()</code></pre>
+<pre class="code"><code>public int getMaxSpeedDifferenceInTrap()</code></pre>
             </div></details>
-            <details><summary>איך מחשבים את ההפרש של כלי רכב אחד?</summary><div class="step-body">
-              <p>מחסירים מהמהירות של כלי הרכב את המהירות המותרת במכמונת:</p>
-<pre class="code"><code>int difference = this.vehicles[i].getSpeed() - this.maxSpeed;</code></pre>
-              <p>במכמונת נשמרים רק כלי רכב שנסעו מהר מהמותר, ולכן ההפרש הוא <strong>תמיד חיובי</strong>.</p>
+            <details><summary><span>במה נאתחל את המשתנה <code>max</code>?</span></summary><div class="step-body">
+              <p>במציאת מקסימום או מינימום מאתחלים את המשתנה <code>max</code> או <code>min</code> <strong>בנתון הראשון</strong>. כאן הנתון הראשון הוא ההפרש של כלי הרכב שבתא <code>0</code>:</p>
+<pre class="code"><code>int max = this.vehicles[0].getSpeed() - this.maxSpeed;</code></pre>
+              <p>את הלולאה מתחילים מהתא <code>1</code>, כי את התא <code>0</code> כבר לקחנו בחשבון.</p>
+              <p class="note-box"><strong>למה לא לאתחל ב-0?</strong> בשאלה הזאת כל ההפרשים חיוביים, ולכן גם אתחול ב-<code>0</code> היה עובד. אבל אם כל הנתונים היו שליליים, הפעולה הייתה מחזירה <code>0</code>, שאינו אחד מהנתונים. אתחול בנתון הראשון נכון תמיד, ולכן כדאי להתרגל אליו.</p>
             </div></details>
-            <details><summary>מה האלגוריתם, ומה הערך ההתחלתי של המקסימום?</summary><div class="step-body">
-              <p>זהו חיפוש מקסימום במערך:</p>
-              <ol class="notes">
-                <li>מתחילים עם <code>max = 0</code>.</li>
-                <li>עוברים על כל כלי הרכב שנלכדו, ומחשבים את ההפרש של כל אחד.</li>
-                <li>אם ההפרש גדול מ-<code>max</code>, מעדכנים את <code>max</code>.</li>
-                <li>בסוף מחזירים את <code>max</code>.</li>
-              </ol>
-              <p class="note-box"><strong>למה אפשר להתחיל מ-0?</strong> כי כל ההפרשים חיוביים, ולכן כבר כלי הרכב הראשון יעדכן את <code>max</code>. אם לא נלכד אף כלי רכב, הפעולה תחזיר <code>0</code>.</p>
-            </div></details>
-            <details><summary><span>הקוד המלא של הפעולה (במחלקה <code>SpeedTrap</code>)</span></summary><div class="step-body">
-<pre class="code"><code>// הפעולה המבוקשת - נכתבת במחלקה SpeedTrap
-public int getMaxSpeedDifference() {
-    int max = 0;
+            <details><summary><span>הקוד של פעולת העזר (במחלקה <code>SpeedTrap</code>)</span></summary><div class="step-body">
+<pre class="code"><code>// פעולת עזר - נכתבת במחלקה SpeedTrap
+// מחזירה את ההפרש הגדול ביותר במכמונת
+public int getMaxSpeedDifferenceInTrap() {
+    int max = this.vehicles[0].getSpeed() - this.maxSpeed;
 
-    for (int i = 0; i &lt; this.index; i++) {
+    for (int i = 1; i &lt; this.index; i++) {
         int difference = this.vehicles[i].getSpeed() - this.maxSpeed;
         if (difference &gt; max) {
             max = difference;
@@ -1621,16 +1620,37 @@ public int getMaxSpeedDifference() {
     }
     return max;
 }</code></pre>
-              <p class="note-box"><strong>שימו לב:</strong> הלולאה רצה עד <code>index</code> ולא עד <code>vehicles.length</code>. מהתא <code>index</code> והלאה התאים הם <code>null</code>, ופנייה אל <code>getSpeed()</code> שם תגרום לשגיאת <code>NullPointerException</code>.</p>
+              <p class="note-box"><strong>שימו לב:</strong> הלולאה רצה עד <code>index</code> ולא עד <code>vehicles.length</code>. מהתא <code>index</code> והלאה התאים הם <code>null</code>, ופנייה אל <code>getSpeed()</code> שם תגרום לשגיאת <code>NullPointerException</code>. מאותה סיבה חשובה ההנחה שבכל מכמונת נלכד לפחות כלי רכב אחד: בלעדיה גם התא <code>0</code> יכול להיות <code>null</code>.</p>
             </div></details>
-            <details><summary>בודקים את הפעולה על דוגמה</summary><div class="step-body">
-              <p>ניקח מכמונת שהמהירות המותרת בה היא <code>90</code>, ונלכדו בה 3 כלי רכב. בהתחלה <code>max</code> שווה <code>0</code>.</p>
-              <div class="tbl"><table><thead><tr><th>i</th><th>המהירות</th><th>ההפרש</th><th>התנאי</th><th><code>max</code> אחרי הסיבוב</th></tr></thead><tbody>
-                <tr><td><code>0</code></td><td>110</td><td><code>110 - 90 = 20</code></td><td><code>20 &gt; 0</code> כן</td><td>20</td></tr>
-                <tr><td><code>1</code></td><td>135</td><td><code>135 - 90 = 45</code></td><td><code>45 &gt; 20</code> כן</td><td>45</td></tr>
-                <tr><td><code>2</code></td><td>102</td><td><code>102 - 90 = 12</code></td><td><code>12 &gt; 45</code> לא</td><td>45</td></tr>
+            <details><summary><span>הקוד של הפעולה המבוקשת (במחלקה <code>NetSpeedTrap</code>)</span></summary><div class="step-body">
+              <p>שוב מחפשים מקסימום, הפעם במערך המכמונות. גם כאן מאתחלים את <code>max</code> בנתון הראשון: ההפרש הגדול ביותר במכמונת שבתא <code>0</code>.</p>
+<pre class="code"><code>// הפעולה המבוקשת - נכתבת במחלקה NetSpeedTrap
+public int getMaxSpeedDifference() {
+    int max = this.traps[0].getMaxSpeedDifferenceInTrap();
+
+    for (int i = 1; i &lt; this.index; i++) {
+        int current = this.traps[i].getMaxSpeedDifferenceInTrap();
+        if (current &gt; max) {
+            max = current;
+        }
+    }
+    return max;
+}</code></pre>
+              <p class="note-box"><strong>שימו לב:</strong> את התוצאה של פעולת העזר שומרים במשתנה <code>current</code>, כדי לא להפעיל אותה פעמיים על אותה מכמונת.</p>
+            </div></details>
+            <details><summary>בודקים את הפתרון על דוגמה</summary><div class="step-body">
+              <p>לשם הדוגמה ניקח רק 3 מכמונות. קודם רואים מה פעולת העזר מחזירה עבור כל מכמונת:</p>
+              <div class="tbl"><table><thead><tr><th>המכמונת</th><th>המהירות המותרת</th><th>המהירויות שנלכדו</th><th>ההפרשים</th><th>פעולת העזר מחזירה</th></tr></thead><tbody>
+                <tr><td><code>traps[0]</code></td><td>90</td><td>110, 120, 102</td><td>20, 30, 12</td><td>30</td></tr>
+                <tr><td><code>traps[1]</code></td><td>50</td><td>95, 70</td><td>45, 20</td><td>45</td></tr>
+                <tr><td><code>traps[2]</code></td><td>110</td><td>125, 150</td><td>15, 40</td><td>40</td></tr>
               </tbody></table></div>
-              <p>הפעולה מחזירה <code>45</code>.</p>
+              <p>עכשיו עוקבים אחר הפעולה המבוקשת. בהתחלה <code>max</code> הוא ההפרש של <code>traps[0]</code>, כלומר <code>30</code>.</p>
+              <div class="tbl"><table><thead><tr><th>i</th><th><code>current</code></th><th>התנאי</th><th><code>max</code> אחרי הסיבוב</th></tr></thead><tbody>
+                <tr><td><code>1</code></td><td>45</td><td><code>45 &gt; 30</code> כן</td><td>45</td></tr>
+                <tr><td><code>2</code></td><td>40</td><td><code>40 &gt; 45</code> לא</td><td>45</td></tr>
+              </tbody></table></div>
+              <p>הפעולה מחזירה <code>45</code>. המהירות הגבוהה ביותר, 150, נמדדה דווקא ב-<code>traps[2]</code>, אבל שם גם המהירות המותרת גבוהה יותר.</p>
             </div></details>
           </div>
           </div>
@@ -1642,12 +1662,14 @@ public int getMaxSpeedDifference() {
           <div class="solution" id="sol-t2e" hidden>
           <p class="sol-title">פתרון שלב אחר שלב</p>
           <div class="steps">
-            <details><summary>כמה פעמים הלולאה רצה?</summary><div class="step-body">
-              <p>יש לולאה אחת, שעוברת על כל כלי הרכב שנלכדו במכמונת. בכל סיבוב היא מבצעת מספר קבוע של פעולות: חיסור, השוואה, ולפעמים גם השמה.</p>
+            <details><summary>חלק ראשון: מהי סיבוכיות זמן הריצה של פעולת העזר?</summary><div class="step-body">
+              <p><strong>ראשית כל נחשב את סיבוכיות זמן הריצה של פעולת העזר <code>getMaxSpeedDifferenceInTrap</code>,</strong> כי הפעולה המבוקשת מזמנת אותה, והחישוב שלה מתבסס על התוצאה שנקבל כאן.</p>
+              <p>פעולת העזר עוברת בלולאה אחת על כלי הרכב שנלכדו במכמונת בודדת. בכל סיבוב היא מבצעת מספר קבוע של פעולות: חיסור, השוואה, ולפעמים גם השמה.</p>
+              <p class="answer">בהנחה ש-<code>n</code> מייצג את מספר כלי הרכב שנלכדו במכמונת, הלולאה רצה <code>n - 1</code> פעמים, ולכן סיבוכיות זמן הריצה של פעולת העזר היא <code>O(n)</code>.</p>
             </div></details>
-            <details><summary>אז מהי הסיבוכיות?</summary><div class="step-body">
-              <p class="answer">בהנחה ש-<code>n</code> מייצג את מספר כלי הרכב שנלכדו במכמונת, הלולאה רצה <code>n</code> פעמים בדיוק, ולכן סיבוכיות זמן הריצה של הפעולה היא <code>O(n)</code>.</p>
-              <p class="note-box"><strong>השוואה לסעיף ג:</strong> כאן עוברים על מכמונת אחת, ושם על 200 מכמונות. הסיבוכיות זהה, כי 200 הוא מספר קבוע ובסיבוכיות מתעלמים מכפל בקבוע.</p>
+            <details><summary>חלק שני: מהי סיבוכיות זמן הריצה של הפעולה המבוקשת?</summary><div class="step-body">
+              <p><strong>כעת נשתמש בתוצאה של החלק הראשון</strong> כדי לחשב את סיבוכיות זמן הריצה של הפעולה המבוקשת <code>getMaxSpeedDifference</code>.</p>
+              <p class="answer">בהנחה ש-<code>n</code> מייצג את מספר כלי הרכב שנלכדו במכמונת, וידוע שמספר המכמונות הוא 200, ומאחר והפעולה <code>getMaxSpeedDifference</code> מזמנת את הפעולה <code>getMaxSpeedDifferenceInTrap</code>, שהסיבוכיות שלה <code>O(n)</code>, 200 פעמים, סיבוכיות זמן הריצה של הפעולה המבוקשת היא <code>O(n)</code>.</p>
             </div></details>
           </div>
           </div>
@@ -2042,7 +2064,7 @@ public class SupportCenter {
   /* Code highlighting */
   function hlCode(t) {
     return t.replace(/"([^"\n]*[\u0590-\u05FF][^"\n]*)"/g, '"<bdi dir="rtl">$1</bdi>"').replace(/\b(import|public|private|static|final|class|boolean|int|double|char|void|new|this|while|for|if|else|return|true|false|null)\b/g, '<span class="k">$1</span>')
-      .replace(/\b(check|countMatches|isSortedDigits|sumSpecial|isSymmetric|isAlternatingParity|sort|createArtistMix|isSameCar|areSameCars|main|buildComboTrack|canCombineWith|calcDailyAverage|isHighPollutionAlert|getDailyWaitAverage|isBonusEligible|getShortestTrain|getSmallestWagon|getWagons|getSeats|getIndex|getSmallestWagonInTrain|isVehicleInTrap|printVehicleRoads|getMaxSpeedDifference|getVehicleNumber|getRoadNumber|getSpeed)\b(?=\()/g, '<span class="f">$1</span>')
+      .replace(/\b(check|countMatches|isSortedDigits|sumSpecial|isSymmetric|isAlternatingParity|sort|createArtistMix|isSameCar|areSameCars|main|buildComboTrack|canCombineWith|calcDailyAverage|isHighPollutionAlert|getDailyWaitAverage|isBonusEligible|getShortestTrain|getSmallestWagon|getWagons|getSeats|getIndex|getSmallestWagonInTrain|isVehicleInTrap|printVehicleRoads|getMaxSpeedDifference|getMaxSpeedDifferenceInTrap|getVehicleNumber|getRoadNumber|getSpeed)\b(?=\()/g, '<span class="f">$1</span>')
       .replace(/\b(\d+)\b/g, '<span class="n">$1</span>');
   }
   document.querySelectorAll("pre.code code").forEach(function (c) {
