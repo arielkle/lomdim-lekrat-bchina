@@ -1425,6 +1425,234 @@ public Wagon getSmallestWagon() {
           </div>
         </div>
       </article>
+
+      <article class="ex">
+        <div class="ex-head"><span class="chip">שאלה מספר 2 - מכמונת מהירות</span></div>
+        <p>במסגרת המלחמה בתאונות הדרכים, מציבים בכבישים מסוימים ברחבי הארץ מכמונות למדידת מהירות כלי הרכב. בכל כביש ניתן להציב <strong>מכמונת אחת בלבד</strong>.</p>
+        <p>מספר המכמונות עשוי להשתנות מעת לעת על פי החלטת המשטרה. המשטרה מנהלת מערכת ממוחשבת המרכזת מידע לגבי מיקום המכמונות בכבישים וכן מידע על המכוניות שצולמו על ידי כל מכמונת.</p>
+        <ul class="notes">
+          <li><strong>מכמונת</strong> מיוצגת על ידי: קוד מכמונת, מספר הכביש עליו היא מוצבת, מהירות מקסימלית מותרת, ומערך המכיל את כלי הרכב אשר נסעו במהירות הגבוהה מהמהירות המותרת.</li>
+          <li><strong>כלי רכב</strong> מיוצג על ידי: מספר הרכב ומהירות הנסיעה.</li>
+          <li>המערך המכיל את כלי הרכב יכול להכיל <strong>לכל היותר 100 כלי רכב</strong>.</li>
+          <li>משטרת ישראל פרסה רשת של <strong>200 מכמונות</strong> על פני 200 כבישים ברחבי הארץ.</li>
+        </ul>
+        <p class="lead">הניחו כי כל הפעולות המאחזרות והקובעות, הפעולות הבונות והפעולה <code>toString</code> קיימות בכל המחלקות.</p>
+        <p class="how">בכל סעיף הפתרון מחולק לשלבים. נסו לענות על השאלה שבכותרת השלב, ורק אז לחצו עליה כדי לפתוח את ההסבר.</p>
+
+        <div class="part plain">
+          <div class="part-q"><span class="badge">א</span><div><p>עבור כל אחת מהמחלקות הבאות כתבו את כותרת המחלקה ואת תכונותיה: <code>Vehicle</code>, <code>SpeedTrap</code>, <code>NetSpeedTrap</code>.</p></div></div>
+          <button class="reveal" type="button" aria-expanded="false" aria-controls="sol-t2a">הצג פתרון</button>
+          <div class="solution" id="sol-t2a" hidden>
+          <p class="sol-title">פתרון שלב אחר שלב</p>
+          <div class="steps">
+            <details><summary>מה מייצגת כל מחלקה, ובאיזה סדר נכתוב אותן?</summary><div class="step-body">
+              <p>מתחילים מהמחלקה הפשוטה ביותר, וממשיכים למחלקות שבנויות ממנה:</p>
+              <ol class="notes">
+                <li><code>Vehicle</code>: <strong>כלי רכב</strong> אחד שנלכד. יש לו רק תכונות פשוטות.</li>
+                <li><code>SpeedTrap</code>: <strong>מכמונת</strong> אחת. בין התכונות שלה יש מערך של כלי רכב.</li>
+                <li><code>NetSpeedTrap</code>: <strong>רשת המכמונות</strong>. יש לה מערך של מכמונות.</li>
+              </ol>
+            </div></details>
+            <details><summary>המחלקה כלי רכב: אילו תכונות יש לה ומה הטיפוס שלהן?</summary><div class="step-body">
+              <p>לכלי רכב יש מספר ומהירות נסיעה. מספר הרכב הוא <code>String</code>, כי הוא יכול להכיל מקף ואותיות. המהירות היא מספר שלם.</p>
+<pre class="code"><code>public class Vehicle {
+    private String vehicleNumber;    // מספר הרכב
+    private int speed;               // מהירות הנסיעה
+}</code></pre>
+            </div></details>
+            <details><summary>המחלקה מכמונת: איך שומרים את כלי הרכב שנלכדו?</summary><div class="step-body">
+              <p>שלוש התכונות הראשונות פשוטות: קוד, מספר כביש ומהירות מותרת. כלי הרכב הם <strong>מערך כתכונה</strong>: מערך שכל תא בו יכול להפנות לעצם מטיפוס <code>Vehicle</code>.</p>
+              <p>בשאלה כתוב "לכל היותר 100 כלי רכב", וזה גודל המערך. שומרים אותו בקבוע סטטי <code>N</code>.</p>
+<pre class="code"><code>public class SpeedTrap {
+    public static final int N = 100;    // מספר כלי הרכב המקסימלי
+
+    private String code;                // קוד המכמונת
+    private int roadNumber;             // מספר הכביש
+    private int maxSpeed;               // המהירות המקסימלית המותרת
+    private Vehicle[] vehicles;         // מערך כלי הרכב, בגודל N
+    private int index;                  // המקום הפנוי הבא = מספר כלי הרכב שנלכדו
+}</code></pre>
+              <p class="note-box"><strong>שימו לב:</strong> המילים <strong>"לכל היותר"</strong> הן רמז לכך שהמערך לא תמיד מלא, ולכן צריך את התכונה <code>index</code>.</p>
+            </div></details>
+            <details><summary><span>המחלקה רשת המכמונות: האם גם כאן צריך <code>index</code>?</span></summary><div class="step-body">
+              <p>גם כאן יש מערך כתכונה, והפעם כל תא מפנה לעצם מטיפוס <code>SpeedTrap</code>. ברשת 200 מכמונות, ולכן הקבוע <code>N</code> הוא <code>200</code>.</p>
+              <p>בשאלה כתוב גם ש<strong>"מספר המכמונות עשוי להשתנות מעת לעת"</strong>. לכן מוסיפים את התכונה <code>index</code>, ששומרת כמה מכמונות מוצבות כרגע.</p>
+<pre class="code"><code>public class NetSpeedTrap {
+    public static final int N = 200;    // מספר המכמונות המקסימלי ברשת
+
+    private SpeedTrap[] traps;          // מערך המכמונות, בגודל N
+    private int index;                  // המקום הפנוי הבא = מספר המכמונות ברשת
+}</code></pre>
+            </div></details>
+            <details><summary>איך כל המחלקות מתחברות? (ציור)</summary><div class="step-body">
+              <p>קוראים את הציור מלמעלה למטה: ברשת יש מערך של מכמונות, ובכל מכמונת יש מערך של כלי רכב. במכמונת שבציור נלכדו 2 כלי רכב.</p>
+              <div class="mem" role="img" aria-label="עצם NetSpeedTrap מכיל מערך traps של 200 מכמונות. תא 0 מפנה לעצם SpeedTrap, שיש לו code, roadNumber, maxSpeed, index שערכו 2 ומערך vehicles בגודל 100 שתא 0 בו מפנה לעצם Vehicle.">
+                <div class="obj"><b>NetSpeedTrap</b><span>index = 200</span><span>traps</span><div class="arr"><div class="on"><b>&bull;</b><small>0</small></div><div><b>&bull;</b><small>1</small></div><div><b>...</b><small>&nbsp;</small></div><div><b>&bull;</b><small>199</small></div></div></div>
+                <div class="down"><code>traps[0]</code></div>
+                <div class="obj"><b>SpeedTrap</b><span>code</span><span>roadNumber</span><span>maxSpeed</span><span>index = 2</span><span>vehicles</span><div class="arr"><div class="on"><b>&bull;</b><small>0</small></div><div><b>&bull;</b><small>1</small></div><div class="nil"><b>null</b><small>2</small></div><div><b>...</b><small>&nbsp;</small></div><div class="nil"><b>null</b><small>99</small></div></div></div>
+                <div class="down"><code>vehicles[0]</code></div>
+                <div class="obj"><b>Vehicle</b><span>vehicleNumber</span><span>speed</span></div>
+              </div>
+            </div></details>
+          </div>
+          </div>
+        </div>
+
+        <div class="part plain">
+          <div class="part-q"><span class="badge">ב</span><div><p>ממשו פעולה המקבלת מספר כלי רכב ומדפיסה את מספרי הכבישים שבהם נסע כלי הרכב.</p></div></div>
+          <button class="reveal" type="button" aria-expanded="false" aria-controls="sol-t2b">הצג פתרון</button>
+          <div class="solution" id="sol-t2b" hidden>
+          <p class="sol-title">פתרון שלב אחר שלב</p>
+          <div class="steps">
+            <details><summary>איך מפרקים את הבעיה?</summary><div class="step-body">
+              <p>המערכת יודעת על כלי רכב רק אם מכמונת צילמה אותו. לכן מחפשים את המכמונות שבהן הוא נלכד, ומדפיסים את מספר הכביש של כל אחת מהן. מפרקים את הבעיה לשתי פעולות:</p>
+              <ol class="notes">
+                <li><strong>פעולת עזר</strong> במחלקה <code>SpeedTrap</code>, שבודקת אם כלי הרכב נלכד <strong>במכמונת בודדת</strong>.</li>
+                <li><strong>הפעולה המבוקשת</strong> במחלקה <code>NetSpeedTrap</code>, שמפעילה את פעולת העזר על כל מכמונת ומדפיסה את הכביש כשהתשובה היא <code>true</code>.</li>
+              </ol>
+            </div></details>
+            <details><summary>היכן נממש את פעולת העזר, ומה הכותרת שלה?</summary><div class="step-body">
+              <p>שואלים: <strong>מי מכיר את כלי הרכב שנלכדו במכמונת אחת?</strong> המחלקה <code>SpeedTrap</code>, כי <code>vehicles</code> ו-<code>index</code> הן תכונות שלה. לכן את פעולת העזר מממשים <strong>במחלקה <code>SpeedTrap</code></strong>.</p>
+              <ul class="notes">
+                <li><strong>מה מחזירים?</strong> תשובה של כן או לא, ולכן הטיפוס המוחזר הוא <code>boolean</code>.</li>
+                <li><strong>מה מקבלים?</strong> את מספר הרכב שמחפשים, מטיפוס <code>String</code>.</li>
+              </ul>
+<pre class="code"><code>public boolean isVehicleInTrap(String vehicleNumber)</code></pre>
+            </div></details>
+            <details><summary><span>הקוד של פעולת העזר (במחלקה <code>SpeedTrap</code>)</span></summary><div class="step-body">
+              <p>עוברים על כלי הרכב שנלכדו. אם נמצא כלי רכב עם המספר המבוקש, מחזירים מיד <code>true</code>. אם הלולאה הסתיימה בלי למצוא, מחזירים <code>false</code>.</p>
+<pre class="code"><code>// פעולת עזר - נכתבת במחלקה SpeedTrap
+// מחזירה true אם כלי הרכב נלכד במכמונת, ואחרת false
+public boolean isVehicleInTrap(String vehicleNumber) {
+    for (int i = 0; i &lt; this.index; i++) {
+        if (this.vehicles[i].getVehicleNumber().equals(vehicleNumber)) {
+            return true;
+        }
+    }
+    return false;
+}</code></pre>
+              <p class="note-box"><strong>שימו לב:</strong> מספר הרכב הוא <code>String</code>, ולכן משווים עם <code>equals</code> ולא עם <code>==</code>.</p>
+              <p class="note-box"><strong>טעות נפוצה:</strong> לכתוב <code>return false</code> בתוך הלולאה, ב-<code>else</code>. כך הפעולה תבדוק רק את כלי הרכב הראשון.</p>
+            </div></details>
+            <details><summary><span>הקוד של הפעולה המבוקשת (במחלקה <code>NetSpeedTrap</code>)</span></summary><div class="step-body">
+              <p>הפעולה מדפיסה ולא מחזירה ערך, ולכן הטיפוס שלה הוא <code>void</code>. עוברים על כל המכמונות, ובכל פעם שפעולת העזר מחזירה <code>true</code> מדפיסים את מספר הכביש.</p>
+<pre class="code"><code>// הפעולה המבוקשת - נכתבת במחלקה NetSpeedTrap
+public void printVehicleRoads(String vehicleNumber) {
+    for (int i = 0; i &lt; this.index; i++) {
+        if (this.traps[i].isVehicleInTrap(vehicleNumber)) {
+            System.out.println(this.traps[i].getRoadNumber());
+        }
+    }
+}</code></pre>
+              <p class="note-box"><strong>שימו לב:</strong> אותו כלי רכב יכול להילכד באותה מכמונת כמה פעמים, אבל כל כביש יודפס פעם אחת בלבד: פעולת העזר עונה רק כן או לא, ובכל כביש יש מכמונת אחת.</p>
+            </div></details>
+            <details><summary>בודקים את הפתרון על דוגמה</summary><div class="step-body">
+              <p>לשם הדוגמה ניקח רק 3 מכמונות, ונחפש את כלי הרכב <code>12-345-67</code>:</p>
+              <div class="tbl"><table><thead><tr><th>i</th><th>הכביש</th><th>כלי הרכב שנלכדו</th><th>פעולת העזר מחזירה</th><th>מה מודפס</th></tr></thead><tbody>
+                <tr><td><code>0</code></td><td>2</td><td><code>12-345-67</code>, <code>88-111-22</code></td><td><code>true</code></td><td>2</td></tr>
+                <tr><td><code>1</code></td><td>6</td><td><code>55-666-77</code></td><td><code>false</code></td><td>לא מודפס דבר</td></tr>
+                <tr><td><code>2</code></td><td>40</td><td><code>88-111-22</code>, <code>12-345-67</code></td><td><code>true</code></td><td>40</td></tr>
+              </tbody></table></div>
+              <p>הפלט: <code>2</code> ואחריו, בשורה חדשה, <code>40</code>.</p>
+            </div></details>
+          </div>
+          </div>
+        </div>
+
+        <div class="part plain">
+          <div class="part-q"><span class="badge">ג</span><div><p>מהי סיבוכיות זמן הריצה של הפעולה שכתבתם בסעיף ב?</p></div></div>
+          <button class="reveal" type="button" aria-expanded="false" aria-controls="sol-t2c">הצג פתרון</button>
+          <div class="solution" id="sol-t2c" hidden>
+          <p class="sol-title">פתרון שלב אחר שלב</p>
+          <div class="steps">
+            <details><summary>חלק ראשון: מהי סיבוכיות זמן הריצה של פעולת העזר?</summary><div class="step-body">
+              <p><strong>ראשית כל נחשב את סיבוכיות זמן הריצה של פעולת העזר <code>isVehicleInTrap</code>,</strong> כי הפעולה המבוקשת מזמנת אותה, והחישוב שלה מתבסס על התוצאה שנקבל כאן.</p>
+              <p>פעולת העזר עוברת בלולאה אחת על כלי הרכב שנלכדו במכמונת בודדת. במקרה הגרוע כלי הרכב לא נמצא, או נמצא רק בסוף, והלולאה עוברת על כולם.</p>
+              <p class="answer">בהנחה ש-<code>n</code> מייצג את מספר כלי הרכב שנלכדו במכמונת, הלולאה רצה לכל היותר <code>n</code> פעמים, ולכן סיבוכיות זמן הריצה של פעולת העזר היא <code>O(n)</code>.</p>
+            </div></details>
+            <details><summary>חלק שני: מהי סיבוכיות זמן הריצה של הפעולה המבוקשת?</summary><div class="step-body">
+              <p><strong>כעת נשתמש בתוצאה של החלק הראשון</strong> כדי לחשב את סיבוכיות זמן הריצה של הפעולה המבוקשת <code>printVehicleRoads</code>.</p>
+              <p class="answer">בהנחה ש-<code>n</code> מייצג את מספר כלי הרכב שנלכדו במכמונת, וידוע שמספר המכמונות הוא 200, ומאחר והפעולה <code>printVehicleRoads</code> מזמנת את הפעולה <code>isVehicleInTrap</code>, שהסיבוכיות שלה <code>O(n)</code>, 200 פעמים, סיבוכיות זמן הריצה של הפעולה המבוקשת היא <code>O(n)</code>.</p>
+              <p class="note-box"><strong>טעות נפוצה:</strong> לראות בפעולה לולאה אחת של 200 סיבובים ולכתוב <code>O(1)</code>. כשיש בתוך הלולאה הפעלה של פעולה אחרת, חייבים להביא בחשבון גם את הסיבוכיות שלה.</p>
+            </div></details>
+          </div>
+          </div>
+        </div>
+
+        <div class="part plain">
+          <div class="part-q"><span class="badge">ד</span><div><p>ממשו פעולה המוצאת את ההפרש הגדול ביותר בין מהירות כלי הרכב שנסע ונלכד במכמונת מסוימת למהירות המקסימלית המותרת במכמונת.</p></div></div>
+          <button class="reveal" type="button" aria-expanded="false" aria-controls="sol-t2d">הצג פתרון</button>
+          <div class="solution" id="sol-t2d" hidden>
+          <p class="sol-title">פתרון שלב אחר שלב</p>
+          <div class="steps">
+            <details><summary>באיזו מחלקה כותבים את הפעולה, ומה הכותרת שלה?</summary><div class="step-body">
+              <p>השאלה עוסקת ב<strong>מכמונת מסוימת</strong>, כלומר במכמונת אחת. המחלקה <code>SpeedTrap</code> מכירה גם את כלי הרכב שנלכדו וגם את המהירות המותרת, ולכן כותבים את הפעולה בה. הפעם אין צורך בפעולת עזר.</p>
+              <ul class="notes">
+                <li><strong>מה מחזירים?</strong> הפרש בין שתי מהירויות, ולכן הטיפוס המוחזר הוא <code>int</code>.</li>
+                <li><strong>מה מקבלים?</strong> כלום. כל הנתונים הם תכונות של המכמונת.</li>
+              </ul>
+<pre class="code"><code>public int getMaxSpeedDifference()</code></pre>
+            </div></details>
+            <details><summary>איך מחשבים את ההפרש של כלי רכב אחד?</summary><div class="step-body">
+              <p>מחסירים מהמהירות של כלי הרכב את המהירות המותרת במכמונת:</p>
+<pre class="code"><code>int difference = this.vehicles[i].getSpeed() - this.maxSpeed;</code></pre>
+              <p>במכמונת נשמרים רק כלי רכב שנסעו מהר מהמותר, ולכן ההפרש הוא <strong>תמיד חיובי</strong>.</p>
+            </div></details>
+            <details><summary>מה האלגוריתם, ומה הערך ההתחלתי של המקסימום?</summary><div class="step-body">
+              <p>זהו חיפוש מקסימום במערך:</p>
+              <ol class="notes">
+                <li>מתחילים עם <code>max = 0</code>.</li>
+                <li>עוברים על כל כלי הרכב שנלכדו, ומחשבים את ההפרש של כל אחד.</li>
+                <li>אם ההפרש גדול מ-<code>max</code>, מעדכנים את <code>max</code>.</li>
+                <li>בסוף מחזירים את <code>max</code>.</li>
+              </ol>
+              <p class="note-box"><strong>למה אפשר להתחיל מ-0?</strong> כי כל ההפרשים חיוביים, ולכן כבר כלי הרכב הראשון יעדכן את <code>max</code>. אם לא נלכד אף כלי רכב, הפעולה תחזיר <code>0</code>.</p>
+            </div></details>
+            <details><summary><span>הקוד המלא של הפעולה (במחלקה <code>SpeedTrap</code>)</span></summary><div class="step-body">
+<pre class="code"><code>// הפעולה המבוקשת - נכתבת במחלקה SpeedTrap
+public int getMaxSpeedDifference() {
+    int max = 0;
+
+    for (int i = 0; i &lt; this.index; i++) {
+        int difference = this.vehicles[i].getSpeed() - this.maxSpeed;
+        if (difference &gt; max) {
+            max = difference;
+        }
+    }
+    return max;
+}</code></pre>
+              <p class="note-box"><strong>שימו לב:</strong> הלולאה רצה עד <code>index</code> ולא עד <code>vehicles.length</code>. מהתא <code>index</code> והלאה התאים הם <code>null</code>, ופנייה אל <code>getSpeed()</code> שם תגרום לשגיאת <code>NullPointerException</code>.</p>
+            </div></details>
+            <details><summary>בודקים את הפעולה על דוגמה</summary><div class="step-body">
+              <p>ניקח מכמונת שהמהירות המותרת בה היא <code>90</code>, ונלכדו בה 3 כלי רכב. בהתחלה <code>max</code> שווה <code>0</code>.</p>
+              <div class="tbl"><table><thead><tr><th>i</th><th>המהירות</th><th>ההפרש</th><th>התנאי</th><th><code>max</code> אחרי הסיבוב</th></tr></thead><tbody>
+                <tr><td><code>0</code></td><td>110</td><td><code>110 - 90 = 20</code></td><td><code>20 &gt; 0</code> כן</td><td>20</td></tr>
+                <tr><td><code>1</code></td><td>135</td><td><code>135 - 90 = 45</code></td><td><code>45 &gt; 20</code> כן</td><td>45</td></tr>
+                <tr><td><code>2</code></td><td>102</td><td><code>102 - 90 = 12</code></td><td><code>12 &gt; 45</code> לא</td><td>45</td></tr>
+              </tbody></table></div>
+              <p>הפעולה מחזירה <code>45</code>.</p>
+            </div></details>
+          </div>
+          </div>
+        </div>
+
+        <div class="part plain">
+          <div class="part-q"><span class="badge">ה</span><div><p>מהי סיבוכיות זמן הריצה של הפעולה שכתבתם בסעיף ד?</p></div></div>
+          <button class="reveal" type="button" aria-expanded="false" aria-controls="sol-t2e">הצג פתרון</button>
+          <div class="solution" id="sol-t2e" hidden>
+          <p class="sol-title">פתרון שלב אחר שלב</p>
+          <div class="steps">
+            <details><summary>כמה פעמים הלולאה רצה?</summary><div class="step-body">
+              <p>יש לולאה אחת, שעוברת על כל כלי הרכב שנלכדו במכמונת. בכל סיבוב היא מבצעת מספר קבוע של פעולות: חיסור, השוואה, ולפעמים גם השמה.</p>
+            </div></details>
+            <details><summary>אז מהי הסיבוכיות?</summary><div class="step-body">
+              <p class="answer">בהנחה ש-<code>n</code> מייצג את מספר כלי הרכב שנלכדו במכמונת, הלולאה רצה <code>n</code> פעמים בדיוק, ולכן סיבוכיות זמן הריצה של הפעולה היא <code>O(n)</code>.</p>
+              <p class="note-box"><strong>השוואה לסעיף ג:</strong> כאן עוברים על מכמונת אחת, ושם על 200 מכמונות. הסיבוכיות זהה, כי 200 הוא מספר קבוע ובסיבוכיות מתעלמים מכפל בקבוע.</p>
+            </div></details>
+          </div>
+          </div>
+        </div>
+      </article>
     </div>
   </div>
 </div>
@@ -1814,7 +2042,7 @@ public class SupportCenter {
   /* Code highlighting */
   function hlCode(t) {
     return t.replace(/"([^"\n]*[\u0590-\u05FF][^"\n]*)"/g, '"<bdi dir="rtl">$1</bdi>"').replace(/\b(import|public|private|static|final|class|boolean|int|double|char|void|new|this|while|for|if|else|return|true|false|null)\b/g, '<span class="k">$1</span>')
-      .replace(/\b(check|countMatches|isSortedDigits|sumSpecial|isSymmetric|isAlternatingParity|sort|createArtistMix|isSameCar|areSameCars|main|buildComboTrack|canCombineWith|calcDailyAverage|isHighPollutionAlert|getDailyWaitAverage|isBonusEligible|getShortestTrain|getSmallestWagon|getWagons|getSeats|getIndex|getSmallestWagonInTrain)\b(?=\()/g, '<span class="f">$1</span>')
+      .replace(/\b(check|countMatches|isSortedDigits|sumSpecial|isSymmetric|isAlternatingParity|sort|createArtistMix|isSameCar|areSameCars|main|buildComboTrack|canCombineWith|calcDailyAverage|isHighPollutionAlert|getDailyWaitAverage|isBonusEligible|getShortestTrain|getSmallestWagon|getWagons|getSeats|getIndex|getSmallestWagonInTrain|isVehicleInTrap|printVehicleRoads|getMaxSpeedDifference|getVehicleNumber|getRoadNumber|getSpeed)\b(?=\()/g, '<span class="f">$1</span>')
       .replace(/\b(\d+)\b/g, '<span class="n">$1</span>');
   }
   document.querySelectorAll("pre.code code").forEach(function (c) {
