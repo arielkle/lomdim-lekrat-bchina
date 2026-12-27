@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>לומדים לקראת בחינה</title>
+<meta name="claude:search" content="אתר לימוד בעברית לתלמידי תיכון לקראת מבחן במדעי המחשב ב-Java. שאלות לפי נושאים: רקורסיה, עצמים ומחלקות, מערך כתכונה ומערך חד-ממדי, עם הסברים ופתרונות שנפתחים בלחיצה. עיצוב כהה בגווני סגול, כחול ותורכיז.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
@@ -233,6 +234,35 @@ pre.code .n { color: #ffb86b; }
 .arr div:last-child { border-radius: 0 12px 12px 0; }
 .arr b { display: block; padding: 8px 0; font: 700 1.15rem ui-monospace, Menlo, monospace; color: #fff; }
 .arr small { display: block; padding: 3px 0; color: var(--muted); border-top: 1px solid var(--line); font: 500 .8rem ui-monospace, Menlo, monospace; }
+
+/* Step-by-step accordion */
+.how { color: var(--teal); font-weight: 500; }
+.solo { margin-top: 26px; }
+.steps { counter-reset: st; display: grid; gap: 10px; }
+.steps > * { min-width: 0; }
+.steps details { counter-increment: st; border: 1px solid var(--line); border-radius: 16px; background: rgba(255,255,255,.03); transition: border-color .2s, background .2s; }
+.steps details[open] { border-color: rgba(37,229,211,.45); background: rgba(37,229,211,.05); }
+.steps summary { display: flex; align-items: center; gap: 12px; padding: 12px 16px; cursor: pointer; list-style: none; border-radius: 16px; font: 700 1.05rem/1.4 var(--font-display); color: #fff; }
+.steps summary::-webkit-details-marker { display: none; }
+.steps summary:hover { background: rgba(122,77,255,.16); }
+.steps summary::before { content: counter(st); flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-size: .95rem; background: var(--violet); }
+.steps details[open] summary::before { background: var(--teal); color: #06201d; }
+.steps summary::after { content: ""; flex: none; width: 10px; height: 10px; margin-inline-start: auto; border: solid var(--teal); border-width: 0 2px 2px 0; transform: translateY(-3px) rotate(45deg); transition: transform .25s; }
+.steps details[open] summary::after { transform: translateY(3px) rotate(225deg); }
+.step-body { padding: 0 18px 16px; }
+.steps details[open] .step-body { animation: drop .35s cubic-bezier(.2,.8,.3,1); }
+
+/* Object diagram */
+.mem { direction: ltr; display: flex; flex-direction: column; align-items: center; margin-top: 16px; }
+.obj { background: #0f0933; border: 1px solid var(--violet); border-radius: 16px; padding: 12px 16px; max-width: 100%; font: 500 .95rem/1.6 ui-monospace, Menlo, Consolas, monospace; color: #dfe7ff; }
+.obj > b { display: block; color: var(--teal); font-size: 1.1rem; }
+.obj > span { display: block; }
+.obj .arr { margin: 6px 0 2px; }
+.obj .arr div { width: 52px; }
+.obj .arr .on { background: rgba(37,229,211,.2); }
+.down { display: flex; flex-direction: column; align-items: center; margin: 8px 0; }
+.down::after { content: ""; border: 8px solid transparent; border-top: 11px solid var(--teal); border-bottom: 0; margin-top: 6px; }
+.pair { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 0 28px; }
 
 /* Arrow trace */
 .trace { display: flex; flex-direction: column; align-items: center; }
@@ -1122,12 +1152,230 @@ public boolean canCombineWith(AdventureTrack other, int maxTotalMinutes) {
       <p>שאלות על מחלקה שאחת התכונות שלה היא מערך. פותרים כל סעיף צעד אחר צעד, ופותחים את הפתרון רק כשרוצים לבדוק.</p>
     </div>
 
-    <div class="tabs" role="tablist" aria-label="סוגי תרגילים">
-      <button class="tab" role="tab" id="tab-clsarr" aria-selected="true" aria-controls="panel-clsarr" type="button">שאלות מבחן</button>
-    </div>
+    <div id="panel-clsarr" class="solo">
+      <article class="ex">
+        <div class="ex-head"><span class="chip">שאלה 1</span></div>
+        <p>במסגרת ההתייעלות ברכבת ישראל החליטו למחשב את מערך הרכבות בחברה. לצורך כך פנתה חברת רכבת ישראל לאחת מחברות התוכנה המובילות בשוק הישראלי. רכבת ישראל אפיינה עבור חברת התוכנה את מערך הרכבות שלה באופן הבא:</p>
+        <ul class="notes">
+          <li>בחברה יש <strong>20 רכבות</strong>. לכל רכבת <strong>קטר אחד</strong> ו-<code>N</code> <strong>קרונות</strong>.</li>
+          <li><strong>קטר</strong> מאופיין על ידי: שם הנהג שלו ומספר הרישוי של הקטר.</li>
+          <li><strong>קרון</strong> מאופיין על ידי: כמות מושבים, כמות נוסעים נוכחית בקרון ומספר הרישוי של הקרון.</li>
+        </ul>
+        <p class="lead">הניחו כי כל הפעולות המאחזרות והקובעות, הפעולות הבונות והפעולה <code>toString</code> קיימות בכל המחלקות.</p>
+        <p class="how">בכל סעיף הפתרון מחולק לשלבים. נסו לענות על השאלה שבכותרת השלב, ורק אז לחצו עליה כדי לפתוח את ההסבר.</p>
 
-    <div id="panel-clsarr" role="tabpanel" aria-labelledby="tab-clsarr">
-      <p class="soon">השאלות יתווספו כאן בקרוב.</p>
+        <div class="part plain">
+          <div class="part-q"><span class="badge">א</span><div><p>עבור כל אחת מהמחלקות הבאות ציינו את כותרת המחלקה ואת תכונותיה: <span style="white-space:nowrap">קטר (<code>Engine</code>),</span> <span style="white-space:nowrap">קרון (<code>Wagon</code>),</span> <span style="white-space:nowrap">רכבת (<code>Train</code>),</span> <span style="white-space:nowrap">רכבות (<code>Trains</code>).</span></p></div></div>
+          <button class="reveal" type="button" aria-expanded="false" aria-controls="sol-t1a">הצג פתרון</button>
+          <div class="solution" id="sol-t1a" hidden>
+          <p class="sol-title">פתרון שלב אחר שלב</p>
+          <div class="steps">
+            <details><summary>איך מוצאים את התכונות בתוך הסיפור?</summary><div class="step-body">
+              <p>מחפשים בטקסט שני סוגים של ניסוחים:</p>
+              <ul class="notes">
+                <li><strong>"מאופיין על ידי..."</strong>: כל פריט ברשימה הוא תכונה פשוטה, כמו מספר או מחרוזת.</li>
+                <li><strong>"יש לו..."</strong>: התכונה היא עצם של מחלקה אחרת. אם יש <strong>אחד</strong> כזה, התכונה היא עצם יחיד. אם יש <strong>הרבה</strong>, התכונה היא <strong>מערך של עצמים</strong>.</li>
+              </ul>
+              <p>מתחילים מהמחלקות הפשוטות (קטר וקרון), וממשיכים לאלה שבנויות מהן (רכבת ורכבות).</p>
+            </div></details>
+            <details><summary>המחלקה קטר: אילו תכונות יש לה ומה הטיפוס שלהן?</summary><div class="step-body">
+              <p>לקטר יש שם נהג, שהוא טקסט, ומספר רישוי, שהוא מספר שלם.</p>
+<pre class="code"><code>public class Engine {
+    private String driverName;    // שם הנהג
+    private int licenseNumber;    // מספר הרישוי של הקטר
+}</code></pre>
+            </div></details>
+            <details><summary>המחלקה קרון: אילו תכונות יש לה ומה הטיפוס שלהן?</summary><div class="step-body">
+              <p>לקרון יש שלוש תכונות, וכולן מספרים שלמים.</p>
+<pre class="code"><code>public class Wagon {
+    private int seats;            // כמות המושבים
+    private int passengers;       // כמות הנוסעים הנוכחית
+    private int licenseNumber;    // מספר הרישוי של הקרון
+}</code></pre>
+            </div></details>
+            <details><summary>המחלקה רכבת: איך שומרים קטר אחד והרבה קרונות?</summary><div class="step-body">
+              <p>קטר <strong>אחד</strong> הוא תכונה מטיפוס <code>Engine</code>. <code>N</code> קרונות הם <strong>מערך כתכונה</strong>: מערך שכל תא בו מפנה לעצם מטיפוס <code>Wagon</code>.</p>
+<pre class="code"><code>public class Train {
+    private Engine engine;        // קטר אחד
+    private Wagon[] wagons;       // מערך של N קרונות
+}</code></pre>
+              <p class="note-box"><strong>שימו לב:</strong> אורך המערך <code>wagons</code> הוא מספר הקרונות ברכבת, ולכן אין צורך בתכונה נוספת ששומרת את <code>N</code>.</p>
+            </div></details>
+            <details><summary>המחלקה רכבות: איך מייצגים את כל 20 הרכבות?</summary><div class="step-body">
+              <p>שוב מערך כתכונה, והפעם כל תא מפנה לעצם מטיפוס <code>Train</code>.</p>
+<pre class="code"><code>public class Trains {
+    private Train[] trains;       // מערך של 20 רכבות
+}</code></pre>
+            </div></details>
+            <details><summary>איך כל המחלקות מתחברות? (ציור)</summary><div class="step-body">
+              <p>קוראים את הציור מלמעלה למטה: בתוך <code>Trains</code> יש מערך של רכבות, ובכל רכבת יש קטר ומערך של קרונות.</p>
+              <div class="mem" role="img" aria-label="עצם Trains מכיל מערך trains של 20 רכבות. תא 0 מפנה לעצם Train, שיש לו engine שמפנה לעצם Engine ומערך wagons שתא 0 בו מפנה לעצם Wagon.">
+                <div class="obj"><b>Trains</b><span>trains</span><div class="arr"><div class="on"><b>&bull;</b><small>0</small></div><div><b>&bull;</b><small>1</small></div><div><b>...</b><small>&nbsp;</small></div><div><b>&bull;</b><small>19</small></div></div></div>
+                <div class="down"><code>trains[0]</code></div>
+                <div class="obj"><b>Train</b><span>engine &bull;</span><span>wagons</span><div class="arr"><div class="on"><b>&bull;</b><small>0</small></div><div><b>&bull;</b><small>1</small></div><div><b>...</b><small>&nbsp;</small></div><div><b>&bull;</b><small>N-1</small></div></div></div>
+                <div class="pair">
+                  <div><div class="down"><code>engine</code></div><div class="obj"><b>Engine</b><span>driverName</span><span>licenseNumber</span></div></div>
+                  <div><div class="down"><code>wagons[0]</code></div><div class="obj"><b>Wagon</b><span>seats</span><span>passengers</span><span>licenseNumber</span></div></div>
+                </div>
+              </div>
+            </div></details>
+          </div>
+          </div>
+        </div>
+
+        <div class="part plain">
+          <div class="part-q"><span class="badge">ב</span><div><p>כתבו פעולה המחזירה את הרכבת בעלת מספר הקרונות הקטן ביותר (הרכבת הקצרה ביותר) מבין כל הרכבות ברכבת ישראל.</p></div></div>
+          <button class="reveal" type="button" aria-expanded="false" aria-controls="sol-t1b">הצג פתרון</button>
+          <div class="solution" id="sol-t1b" hidden>
+          <p class="sol-title">פתרון שלב אחר שלב</p>
+          <div class="steps">
+            <details><summary>באיזו מחלקה כותבים את הפעולה, ומה הכותרת שלה?</summary><div class="step-body">
+              <p>שואלים: <strong>מי מכיר את כל הרכבות?</strong> רק המחלקה <code>Trains</code>, כי המערך <code>trains</code> הוא תכונה שלה.</p>
+              <ul class="notes">
+                <li><strong>מה מחזירים?</strong> רכבת, ולכן הטיפוס המוחזר הוא <code>Train</code> ולא <code>int</code>.</li>
+                <li><strong>מה מקבלים?</strong> כלום. המערך כבר נמצא בתוך העצם, וניגשים אליו עם <code>this.trains</code>.</li>
+              </ul>
+<pre class="code"><code>public Train getShortestTrain()</code></pre>
+            </div></details>
+            <details><summary>איך יודעים כמה קרונות יש ברכבת מסוימת?</summary><div class="step-body">
+              <p>התכונה <code>wagons</code> היא <code>private</code> במחלקה <code>Train</code>, ולכן מתוך <code>Trains</code> ניגשים אליה דרך הפעולה המאחזרת. בונים את הביטוי משמאל לימין:</p>
+              <div class="tbl"><table><thead><tr><th>הביטוי</th><th>מה מקבלים</th></tr></thead><tbody>
+                <tr><td><code>this.trains[i]</code></td><td>הרכבת שבתא <code>i</code></td></tr>
+                <tr><td><code>this.trains[i].getWagons()</code></td><td>מערך הקרונות של אותה רכבת</td></tr>
+                <tr><td><code>this.trains[i].getWagons().length</code></td><td>מספר הקרונות באותה רכבת</td></tr>
+              </tbody></table></div>
+            </div></details>
+            <details><summary>מה האלגוריתם?</summary><div class="step-body">
+              <p>זהו חיפוש מינימום במערך:</p>
+              <ol class="notes">
+                <li>מניחים שהרכבת הראשונה, <code>trains[0]</code>, היא הקצרה ביותר.</li>
+                <li>עוברים על שאר הרכבות, החל מתא <code>1</code>.</li>
+                <li>אם נמצאה רכבת עם פחות קרונות, היא הופכת להיות הקצרה ביותר.</li>
+                <li>בסוף מחזירים את הרכבת ששמרנו.</li>
+              </ol>
+              <p class="note-box"><strong>שימו לב:</strong> שומרים במשתנה את <strong>הרכבת עצמה</strong> ולא רק את מספר הקרונות, כי את הרכבת צריך להחזיר.</p>
+            </div></details>
+            <details><summary>הקוד המלא של הפעולה</summary><div class="step-body">
+<pre class="code"><code>// הפעולה נכתבת במחלקה Trains
+public Train getShortestTrain() {
+    Train shortest = this.trains[0];
+
+    for (int i = 1; i &lt; this.trains.length; i++) {
+        if (this.trains[i].getWagons().length &lt; shortest.getWagons().length) {
+            shortest = this.trains[i];
+        }
+    }
+    return shortest;
+}</code></pre>
+            </div></details>
+            <details><summary>בודקים את הפעולה על דוגמה</summary><div class="step-body">
+              <p>לשם הדוגמה ניקח רק 4 רכבות, שמספר הקרונות בהן הוא <code>8</code>, <code>5</code>, <code>9</code>, <code>3</code>. בהתחלה <code>shortest</code> היא <code>trains[0]</code>, עם 8 קרונות.</p>
+              <div class="tbl"><table><thead><tr><th>i</th><th>קרונות ב-<code>trains[i]</code></th><th>התנאי</th><th><code>shortest</code> אחרי הסיבוב</th></tr></thead><tbody>
+                <tr><td><code>1</code></td><td>5</td><td><code>5 &lt; 8</code> כן</td><td><code>trains[1]</code></td></tr>
+                <tr><td><code>2</code></td><td>9</td><td><code>9 &lt; 5</code> לא</td><td><code>trains[1]</code></td></tr>
+                <tr><td><code>3</code></td><td>3</td><td><code>3 &lt; 5</code> כן</td><td><code>trains[3]</code></td></tr>
+              </tbody></table></div>
+              <p>הפעולה מחזירה את הרכבת <code>trains[3]</code>, שיש בה 3 קרונות.</p>
+            </div></details>
+          </div>
+          </div>
+        </div>
+
+        <div class="part plain">
+          <div class="part-q"><span class="badge">ג</span><div><p>מהי סיבוכיות זמן הריצה של הפעולה שכתבתם בסעיף ב?</p></div></div>
+          <button class="reveal" type="button" aria-expanded="false" aria-controls="sol-t1c">הצג פתרון</button>
+          <div class="solution" id="sol-t1c" hidden>
+          <p class="sol-title">פתרון שלב אחר שלב</p>
+          <div class="steps">
+            <details><summary>כמה פעמים הלולאה רצה?</summary><div class="step-body">
+              <p>יש לולאה אחת שעוברת על מערך הרכבות. במערך 20 רכבות, ולכן היא רצה תמיד <strong>19 פעמים</strong>.</p>
+            </div></details>
+            <details><summary>האם זמן הריצה תלוי במספר הקרונות?</summary><div class="step-body">
+              <p>לא. הפעולה לא עוברת על הקרונות, אלא רק קוראת את <code>length</code> של המערך, וזו פעולה אחת גם אם ברכבת יש 5 קרונות וגם אם יש 500.</p>
+            </div></details>
+            <details><summary>אז מהי הסיבוכיות?</summary><div class="step-body">
+              <p class="answer">מספר הרכבות קבוע (20) ומספר הקרונות לא משפיע, ולכן הסיבוכיות היא <code>O(1)</code>, כלומר זמן קבוע.</p>
+              <p class="note-box"><strong>ואם מספר הרכבות לא היה קבוע?</strong> עבור <code>K</code> רכבות הלולאה הייתה רצה <code>K - 1</code> פעמים, והסיבוכיות הייתה <code>O(K)</code>.</p>
+            </div></details>
+          </div>
+          </div>
+        </div>
+
+        <div class="part plain">
+          <div class="part-q"><span class="badge">ד</span><div><p>כתבו פעולה המחזירה את הקרון בעל מספר המושבים הקטן ביותר מבין כל הקרונות ברכבת ישראל.</p></div></div>
+          <button class="reveal" type="button" aria-expanded="false" aria-controls="sol-t1d">הצג פתרון</button>
+          <div class="solution" id="sol-t1d" hidden>
+          <p class="sol-title">פתרון שלב אחר שלב</p>
+          <div class="steps">
+            <details><summary>במה הסעיף הזה שונה מסעיף ב?</summary><div class="step-body">
+              <p>בסעיף ב היה מספיק לדעת <strong>כמה</strong> קרונות יש בכל רכבת. כאן צריך <strong>להיכנס לכל רכבת</strong> ולבדוק כל קרון שלה.</p>
+              <p>לכן צריך שתי לולאות, אחת בתוך השנייה: החיצונית עוברת על הרכבות, והפנימית על הקרונות של הרכבת הנוכחית.</p>
+            </div></details>
+            <details><summary>מה הכותרת, ומה הערך ההתחלתי של המינימום?</summary><div class="step-body">
+              <p>גם כאן כותבים במחלקה <code>Trains</code>, כי רק דרכה מגיעים לכל הקרונות. הפעם מחזירים קרון, ולכן הטיפוס המוחזר הוא <code>Wagon</code>.</p>
+              <p>מתחילים מהקרון הראשון של הרכבת הראשונה (מניחים שבכל רכבת יש לפחות קרון אחד):</p>
+<pre class="code"><code>public Wagon getSmallestWagon() {
+    Wagon smallest = this.trains[0].getWagons()[0];</code></pre>
+            </div></details>
+            <details><summary>איך כותבים את שתי הלולאות?</summary><div class="step-body">
+              <p>בכל סיבוב של הלולאה החיצונית שומרים את מערך הקרונות של הרכבת הנוכחית במשתנה עזר. כך הקוד קצר וקריא יותר:</p>
+<pre class="code"><code>for (int i = 0; i &lt; this.trains.length; i++) {
+    Wagon[] wagons = this.trains[i].getWagons();
+    for (int j = 0; j &lt; wagons.length; j++) {
+        // כאן בודקים את הקרון wagons[j]
+    }
+}</code></pre>
+              <p class="note-box"><strong>שימו לב:</strong> הלולאה הפנימית רצה עד <code>wagons.length</code>, כי לכל רכבת יכול להיות מספר קרונות אחר.</p>
+            </div></details>
+            <details><summary>הקוד המלא של הפעולה</summary><div class="step-body">
+<pre class="code"><code>// הפעולה נכתבת במחלקה Trains
+public Wagon getSmallestWagon() {
+    Wagon smallest = this.trains[0].getWagons()[0];
+
+    for (int i = 0; i &lt; this.trains.length; i++) {
+        Wagon[] wagons = this.trains[i].getWagons();
+        for (int j = 0; j &lt; wagons.length; j++) {
+            if (wagons[j].getSeats() &lt; smallest.getSeats()) {
+                smallest = wagons[j];
+            }
+        }
+    }
+    return smallest;
+}</code></pre>
+            </div></details>
+            <details><summary>בודקים את הפעולה על דוגמה</summary><div class="step-body">
+              <p>לשם הדוגמה ניקח 2 רכבות: ב-<code>trains[0]</code> קרונות עם <code>60</code> ו-<code>48</code> מושבים, וב-<code>trains[1]</code> קרונות עם <code>52</code>, <code>40</code> ו-<code>70</code> מושבים. בהתחלה <code>smallest</code> הוא הקרון הראשון, עם 60 מושבים.</p>
+              <div class="tbl"><table><thead><tr><th>i, j</th><th>מושבים בקרון</th><th>התנאי</th><th>המושבים ב-<code>smallest</code></th></tr></thead><tbody>
+                <tr><td><code>0, 0</code></td><td>60</td><td><code>60 &lt; 60</code> לא</td><td>60</td></tr>
+                <tr><td><code>0, 1</code></td><td>48</td><td><code>48 &lt; 60</code> כן</td><td>48</td></tr>
+                <tr><td><code>1, 0</code></td><td>52</td><td><code>52 &lt; 48</code> לא</td><td>48</td></tr>
+                <tr><td><code>1, 1</code></td><td>40</td><td><code>40 &lt; 48</code> כן</td><td>40</td></tr>
+                <tr><td><code>1, 2</code></td><td>70</td><td><code>70 &lt; 40</code> לא</td><td>40</td></tr>
+              </tbody></table></div>
+              <p>הפעולה מחזירה את הקרון שבתא <code>1</code> של <code>trains[1]</code>, שיש בו 40 מושבים.</p>
+            </div></details>
+          </div>
+          </div>
+        </div>
+
+        <div class="part plain">
+          <div class="part-q"><span class="badge">ה</span><div><p>מהי סיבוכיות זמן הריצה של הפעולה שכתבתם בסעיף ד?</p></div></div>
+          <button class="reveal" type="button" aria-expanded="false" aria-controls="sol-t1e">הצג פתרון</button>
+          <div class="solution" id="sol-t1e" hidden>
+          <p class="sol-title">פתרון שלב אחר שלב</p>
+          <div class="steps">
+            <details><summary>כמה קרונות נבדקים בסך הכול?</summary><div class="step-body">
+              <p>הלולאה החיצונית רצה 20 פעמים, פעם לכל רכבת. בכל פעם הלולאה הפנימית עוברת על <code>N</code> הקרונות של הרכבת. בסך הכול: <code>20 * N</code> בדיקות.</p>
+            </div></details>
+            <details><summary>אז מהי הסיבוכיות?</summary><div class="step-body">
+              <p class="answer">המספר 20 הוא קבוע, ובסיבוכיות מתעלמים מכפל בקבוע. לכן הסיבוכיות היא <code>O(N)</code>, כלומר ליניארית במספר הקרונות ברכבת.</p>
+              <p class="note-box"><strong>טעות נפוצה:</strong> לכתוב <code>O(N<sup>2</sup>)</code> רק כי יש לולאה בתוך לולאה. כאן רק הלולאה הפנימית תלויה ב-<code>N</code>. אם מספר הרכבות היה משתנה <code>K</code>, הסיבוכיות הייתה <code>O(K * N)</code>.</p>
+              <p class="lead">אם מספר הקרונות שונה מרכבת לרכבת, <code>N</code> הוא מספר הקרונות ברכבת הארוכה ביותר.</p>
+            </div></details>
+          </div>
+          </div>
+        </div>
+      </article>
     </div>
   </div>
 </div>
@@ -1515,7 +1763,7 @@ public class SupportCenter {
   /* Code highlighting */
   function hlCode(t) {
     return t.replace(/"([^"\n]*[\u0590-\u05FF][^"\n]*)"/g, '"<bdi dir="rtl">$1</bdi>"').replace(/\b(import|public|private|static|class|boolean|int|double|char|void|new|this|while|for|if|else|return|true|false|null)\b/g, '<span class="k">$1</span>')
-      .replace(/\b(check|countMatches|isSortedDigits|sumSpecial|isSymmetric|isAlternatingParity|sort|createArtistMix|isSameCar|areSameCars|main|buildComboTrack|canCombineWith|calcDailyAverage|isHighPollutionAlert|getDailyWaitAverage|isBonusEligible)\b(?=\()/g, '<span class="f">$1</span>')
+      .replace(/\b(check|countMatches|isSortedDigits|sumSpecial|isSymmetric|isAlternatingParity|sort|createArtistMix|isSameCar|areSameCars|main|buildComboTrack|canCombineWith|calcDailyAverage|isHighPollutionAlert|getDailyWaitAverage|isBonusEligible|getShortestTrain|getSmallestWagon|getWagons|getSeats)\b(?=\()/g, '<span class="f">$1</span>')
       .replace(/\b(\d+)\b/g, '<span class="n">$1</span>');
   }
   document.querySelectorAll("pre.code code").forEach(function (c) {
