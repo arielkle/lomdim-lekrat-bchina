@@ -1316,52 +1316,66 @@ public Train getShortestTrain() {
           <div class="solution" id="sol-t1d" hidden>
           <p class="sol-title">פתרון שלב אחר שלב</p>
           <div class="steps">
-            <details><summary>במה הסעיף הזה שונה מסעיף ב?</summary><div class="step-body">
-              <p>בסעיף ב היה מספיק לדעת <strong>כמה</strong> קרונות יש בכל רכבת. כאן צריך <strong>להיכנס לכל רכבת</strong> ולבדוק כל קרון שלה.</p>
-              <p>לכן צריך שתי לולאות, אחת בתוך השנייה: החיצונית עוברת על הרכבות, והפנימית על הקרונות של הרכבת הנוכחית.</p>
+            <details><summary>במה הסעיף הזה שונה מסעיף ב, ואיך מפרקים את הבעיה?</summary><div class="step-body">
+              <p>בסעיף ב היה מספיק לדעת <strong>כמה</strong> קרונות יש בכל רכבת. כאן צריך לבדוק את <strong>הקרונות עצמם</strong>, בכל אחת מהרכבות. כדי לפשט, מפרקים את הבעיה לשתי פעולות:</p>
+              <ol class="notes">
+                <li><strong>פעולת עזר</strong> במחלקה <code>Train</code>, שמוצאת את הקרון הקטן ביותר <strong>ברכבת בודדת</strong>.</li>
+                <li><strong>הפעולה המבוקשת</strong> במחלקה <code>Trains</code>, שמפעילה את פעולת העזר על כל רכבת ובוחרת את הקטן ביותר <strong>מבין כל הרכבות</strong>.</li>
+              </ol>
             </div></details>
-            <details><summary>מה הכותרת, ומה הערך ההתחלתי של המינימום?</summary><div class="step-body">
-              <p>גם כאן כותבים במחלקה <code>Trains</code>, כי רק דרכה מגיעים לכל הקרונות. הפעם מחזירים קרון, ולכן הטיפוס המוחזר הוא <code>Wagon</code>.</p>
-              <p>מתחילים מהקרון הראשון של הרכבת הראשונה (מניחים שבכל רכבת יש לפחות קרון אחד):</p>
-<pre class="code"><code>public Wagon getSmallestWagon() {
-    Wagon smallest = this.trains[0].getWagons()[0];</code></pre>
+            <details><summary>היכן נממש את פעולת העזר, ומה הכותרת שלה?</summary><div class="step-body">
+              <p>שואלים: <strong>מי מכיר את הקרונות של רכבת אחת?</strong> המחלקה <code>Train</code>, כי <code>wagons</code> ו-<code>index</code> הן תכונות שלה. לכן את פעולת העזר מממשים <strong>במחלקה <code>Train</code></strong>.</p>
+              <ul class="notes">
+                <li><strong>מה מחזירים?</strong> קרון, ולכן הטיפוס המוחזר הוא <code>Wagon</code>.</li>
+                <li><strong>מה מקבלים?</strong> כלום. הקרונות כבר נמצאים בתוך העצם.</li>
+              </ul>
+<pre class="code"><code>public Wagon getSmallestInTrain()</code></pre>
             </div></details>
-            <details><summary>איך כותבים את שתי הלולאות?</summary><div class="step-body">
-              <p>בכל סיבוב של הלולאה החיצונית שומרים את מערך הקרונות של הרכבת הנוכחית במשתנה עזר. כך הקוד קצר וקריא יותר:</p>
-<pre class="code"><code>for (int i = 0; i &lt; N; i++) {
-    Wagon[] wagons = this.trains[i].getWagons();
-    for (int j = 0; j &lt; this.trains[i].getIndex(); j++) {
-        // כאן בודקים את הקרון wagons[j]
-    }
-}</code></pre>
-              <p class="note-box"><strong>שימו לב:</strong> הלולאה הפנימית רצה עד <code>getIndex()</code> ולא עד <code>wagons.length</code>. מהתא <code>index</code> והלאה התאים הם <code>null</code>, ופנייה אל <code>wagons[j].getSeats()</code> שם תגרום לשגיאת <code>NullPointerException</code>.</p>
-            </div></details>
-            <details><summary>הקוד המלא של הפעולה</summary><div class="step-body">
-<pre class="code"><code>// הפעולה נכתבת במחלקה Trains
-public Wagon getSmallestWagon() {
-    Wagon smallest = this.trains[0].getWagons()[0];
+            <details><summary><span>הקוד של פעולת העזר (במחלקה <code>Train</code>)</span></summary><div class="step-body">
+              <p>זהו חיפוש מינימום במערך הקרונות. מתחילים מהקרון הראשון, ומניחים שבכל רכבת יש לפחות קרון אחד.</p>
+<pre class="code"><code>// פעולת עזר - נכתבת במחלקה Train
+// מחזירה את הקרון בעל מספר המושבים הקטן ביותר ברכבת
+public Wagon getSmallestInTrain() {
+    Wagon smallest = this.wagons[0];
 
-    for (int i = 0; i &lt; N; i++) {
-        Wagon[] wagons = this.trains[i].getWagons();
-        for (int j = 0; j &lt; this.trains[i].getIndex(); j++) {
-            if (wagons[j].getSeats() &lt; smallest.getSeats()) {
-                smallest = wagons[j];
-            }
+    for (int i = 1; i &lt; this.index; i++) {
+        if (this.wagons[i].getSeats() &lt; smallest.getSeats()) {
+            smallest = this.wagons[i];
         }
     }
     return smallest;
 }</code></pre>
+              <p class="note-box"><strong>שימו לב:</strong> הלולאה רצה עד <code>index</code> ולא עד <code>wagons.length</code>. מהתא <code>index</code> והלאה התאים הם <code>null</code>, ופנייה אל <code>getSeats()</code> שם תגרום לשגיאת <code>NullPointerException</code>.</p>
             </div></details>
-            <details><summary>בודקים את הפעולה על דוגמה</summary><div class="step-body">
-              <p>לשם הדוגמה ניקח 2 רכבות: ב-<code>trains[0]</code> קרונות עם <code>60</code> ו-<code>48</code> מושבים, וב-<code>trains[1]</code> קרונות עם <code>52</code>, <code>40</code> ו-<code>70</code> מושבים. בהתחלה <code>smallest</code> הוא הקרון הראשון, עם 60 מושבים.</p>
-              <div class="tbl"><table><thead><tr><th>i, j</th><th>מושבים בקרון</th><th>התנאי</th><th>המושבים ב-<code>smallest</code></th></tr></thead><tbody>
-                <tr><td><code>0, 0</code></td><td>60</td><td><code>60 &lt; 60</code> לא</td><td>60</td></tr>
-                <tr><td><code>0, 1</code></td><td>48</td><td><code>48 &lt; 60</code> כן</td><td>48</td></tr>
-                <tr><td><code>1, 0</code></td><td>52</td><td><code>52 &lt; 48</code> לא</td><td>48</td></tr>
-                <tr><td><code>1, 1</code></td><td>40</td><td><code>40 &lt; 48</code> כן</td><td>40</td></tr>
-                <tr><td><code>1, 2</code></td><td>70</td><td><code>70 &lt; 40</code> לא</td><td>40</td></tr>
+            <details><summary><span>הקוד של הפעולה המבוקשת (במחלקה <code>Trains</code>)</span></summary><div class="step-body">
+              <p>גם כאן מחפשים מינימום, הפעם במערך הרכבות. בכל סיבוב מבקשים מהרכבת את הקרון הקטן ביותר שלה, ומשווים אותו לקטן ביותר שמצאנו עד עכשיו.</p>
+<pre class="code"><code>// הפעולה המבוקשת - נכתבת במחלקה Trains
+public Wagon getSmallestWagon() {
+    Wagon smallest = this.trains[0].getSmallestInTrain();
+
+    for (int i = 1; i &lt; N; i++) {
+        Wagon current = this.trains[i].getSmallestInTrain();
+        if (current.getSeats() &lt; smallest.getSeats()) {
+            smallest = current;
+        }
+    }
+    return smallest;
+}</code></pre>
+              <p class="note-box"><strong>שימו לב:</strong> את התוצאה של פעולת העזר שומרים במשתנה <code>current</code>, כדי לא להפעיל אותה פעמיים על אותה רכבת.</p>
+            </div></details>
+            <details><summary>בודקים את הפתרון על דוגמה</summary><div class="step-body">
+              <p>לשם הדוגמה ניקח רק 3 רכבות. קודם רואים מה פעולת העזר מחזירה עבור כל רכבת:</p>
+              <div class="tbl"><table><thead><tr><th>הרכבת</th><th>המושבים בקרונות</th><th>הקרון שפעולת העזר מחזירה</th></tr></thead><tbody>
+                <tr><td><code>trains[0]</code></td><td>60, 48</td><td>קרון עם 48 מושבים</td></tr>
+                <tr><td><code>trains[1]</code></td><td>52, 40, 70</td><td>קרון עם 40 מושבים</td></tr>
+                <tr><td><code>trains[2]</code></td><td>55, 45</td><td>קרון עם 45 מושבים</td></tr>
               </tbody></table></div>
-              <p>הפעולה מחזירה את הקרון שבתא <code>1</code> של <code>trains[1]</code>, שיש בו 40 מושבים.</p>
+              <p>עכשיו עוקבים אחר הפעולה המבוקשת. בהתחלה <code>smallest</code> הוא הקרון של <code>trains[0]</code>, עם 48 מושבים.</p>
+              <div class="tbl"><table><thead><tr><th>i</th><th>המושבים ב-<code>current</code></th><th>התנאי</th><th>המושבים ב-<code>smallest</code></th></tr></thead><tbody>
+                <tr><td><code>1</code></td><td>40</td><td><code>40 &lt; 48</code> כן</td><td>40</td></tr>
+                <tr><td><code>2</code></td><td>45</td><td><code>45 &lt; 40</code> לא</td><td>40</td></tr>
+              </tbody></table></div>
+              <p>הפעולה מחזירה את הקרון עם 40 המושבים, מהרכבת <code>trains[1]</code>.</p>
             </div></details>
           </div>
           </div>
@@ -1373,14 +1387,15 @@ public Wagon getSmallestWagon() {
           <div class="solution" id="sol-t1e" hidden>
           <p class="sol-title">פתרון שלב אחר שלב</p>
           <div class="steps">
-            <details><summary>כמה קרונות נבדקים בסך הכול?</summary><div class="step-body">
-              <p>הלולאה החיצונית רצה 20 פעמים, פעם לכל רכבת. בכל פעם הלולאה הפנימית עוברת על הקרונות של הרכבת, ובמקרה הגרוע הרכבת מלאה ויש בה <code>N</code> קרונות. בסך הכול: עד <code>20 * N</code> בדיקות.</p>
-              <p class="lead">בסעיף הזה <code>N</code> הוא מספר הקרונות המקסימלי ברכבת (<code>Train.N</code>).</p>
+            <details><summary>חלק ראשון: מהי סיבוכיות זמן הריצה של פעולת העזר?</summary><div class="step-body">
+              <p>פעולת העזר <code>getSmallestInTrain</code> עוברת בלולאה אחת על הקרונות של רכבת בודדת. בכל סיבוב היא מבצעת מספר קבוע של פעולות: השוואה, ולפעמים גם השמה.</p>
+              <p class="answer">בהנחה ש-<code>n</code> מייצג את מספר הקרונות ברכבת, הלולאה רצה <code>n - 1</code> פעמים, ולכן סיבוכיות זמן הריצה של פעולת העזר היא <code>O(n)</code>.</p>
+              <p class="lead">שימו לב: בסעיף ג האות <code>n</code> ייצגה את מספר הרכבות, וכאן היא מייצגת את מספר הקרונות ברכבת. אם מספר הקרונות שונה מרכבת לרכבת, <code>n</code> הוא המספר הגדול ביותר.</p>
             </div></details>
-            <details><summary>אז מהי הסיבוכיות?</summary><div class="step-body">
-              <p class="answer">המספר 20 הוא קבוע, ובסיבוכיות מתעלמים מכפל בקבוע. לכן הסיבוכיות היא <code>O(N)</code>, כלומר ליניארית במספר הקרונות ברכבת.</p>
-              <p class="note-box"><strong>טעות נפוצה:</strong> לכתוב <code>O(N<sup>2</sup>)</code> רק כי יש לולאה בתוך לולאה. כאן רק הלולאה הפנימית תלויה ב-<code>N</code>.</p>
-              <p class="lead">בקוד קבענו ל-<code>N</code> את הערך 100 רק לשם הדוגמה. בניתוח הסיבוכיות מתייחסים ל-<code>N</code> כגודל הקלט, כמו בנוסח השאלה.</p>
+            <details><summary>חלק שני: מהי סיבוכיות זמן הריצה של הפעולה המבוקשת?</summary><div class="step-body">
+              <p>הפעולה <code>getSmallestWagon</code> מפעילה את פעולת העזר פעם אחת על כל רכבת. יש 20 רכבות, ולכן יש <strong>20 הפעלות</strong>, וכל אחת מהן היא <code>O(n)</code>.</p>
+              <p class="answer">בסך הכול <code>20 * O(n)</code>. מאחר ומספר הרכבות קבוע (20), ובסיבוכיות מתעלמים מכפל בקבוע, סיבוכיות זמן הריצה של הפעולה המבוקשת היא <code>O(n)</code>.</p>
+              <p class="note-box"><strong>טעות נפוצה:</strong> לראות בפעולה לולאה אחת של 20 סיבובים ולכתוב <code>O(1)</code>. כשיש בתוך הלולאה הפעלה של פעולה אחרת, חייבים להביא בחשבון גם את הסיבוכיות שלה.</p>
             </div></details>
           </div>
           </div>
@@ -1772,7 +1787,7 @@ public class SupportCenter {
   /* Code highlighting */
   function hlCode(t) {
     return t.replace(/"([^"\n]*[\u0590-\u05FF][^"\n]*)"/g, '"<bdi dir="rtl">$1</bdi>"').replace(/\b(import|public|private|static|final|class|boolean|int|double|char|void|new|this|while|for|if|else|return|true|false|null)\b/g, '<span class="k">$1</span>')
-      .replace(/\b(check|countMatches|isSortedDigits|sumSpecial|isSymmetric|isAlternatingParity|sort|createArtistMix|isSameCar|areSameCars|main|buildComboTrack|canCombineWith|calcDailyAverage|isHighPollutionAlert|getDailyWaitAverage|isBonusEligible|getShortestTrain|getSmallestWagon|getWagons|getSeats|getIndex)\b(?=\()/g, '<span class="f">$1</span>')
+      .replace(/\b(check|countMatches|isSortedDigits|sumSpecial|isSymmetric|isAlternatingParity|sort|createArtistMix|isSameCar|areSameCars|main|buildComboTrack|canCombineWith|calcDailyAverage|isHighPollutionAlert|getDailyWaitAverage|isBonusEligible|getShortestTrain|getSmallestWagon|getWagons|getSeats|getIndex|getSmallestInTrain)\b(?=\()/g, '<span class="f">$1</span>')
       .replace(/\b(\d+)\b/g, '<span class="n">$1</span>');
   }
   document.querySelectorAll("pre.code code").forEach(function (c) {
