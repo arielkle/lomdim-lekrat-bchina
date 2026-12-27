@@ -1675,6 +1675,354 @@ public int getMaxSpeedDifference() {
           </div>
         </div>
       </article>
+
+      <article class="ex">
+        <div class="ex-head"><span class="chip">שאלה מספר 3 - מכללת החופש ללמוד</span></div>
+        <p>במכללת "החופש ללמוד" החליטו למחשב את המידע אודות הפקולטות והסטודנטים במכללה. לצורך כך אפיינה המכללה מספר מחלקות:</p>
+              <ul class="notes">
+                <li>מחלקת <strong>קורס</strong> (<code>Course</code>) המאופיינת על ידי: שם המרצה, שם הקורס, מספר סידורי של הקורס, כמות מקסימלית של סטודנטים בקורס, כמות נוכחית של סטודנטים בקורס.</li>
+                <li>מחלקת <strong>סטודנט</strong> (<code>Student</code>) המאופיינת על ידי: שם הסטודנט, תעודת זהות, מערך המכיל <code>N</code> קורסים שהסטודנט לומד.</li>
+                <li>מחלקת <strong>פקולטה</strong> (<code>Faculty</code>) המאופיינת על ידי: שם הפקולטה, מספרה הסידורי ומערך המכיל <code>N</code> סטודנטים הלומדים בה.</li>
+                <li>מחלקת <strong>מכללה</strong> (<code>College</code>) המאופיינת על ידי: <code>N</code> פקולטות.</li>
+              </ul>
+        <p class="lead">הניחו כי כל הפעולות המאחזרות והקובעות, הפעולה <code>toString</code> והפעולות הבונות קיימות בכל המחלקות. כמו כן, הניחו כי כל סטודנט לומד בפקולטה אחת בלבד.</p>
+        <p class="how">בכל סעיף הפתרון מחולק לשלבים. נסו לענות על השאלה שבכותרת השלב, ורק אז לחצו עליה כדי לפתוח את ההסבר.</p>
+
+        <div class="part plain">
+          <div class="part-q"><span class="badge">א</span><div><p>עבור כל אחת מהמחלקות הנ"ל כתבו את כותרת המחלקה ואת תכונותיה.</p></div></div>
+          <button class="reveal" type="button" aria-expanded="false" aria-controls="sol-t3a">הצג פתרון</button>
+          <div class="solution" id="sol-t3a" hidden>
+          <p class="sol-title">פתרון שלב אחר שלב</p>
+          <div class="steps">
+            <details><summary>באיזה סדר נכתוב את המחלקות?</summary><div class="step-body">
+              <p>מתחילים מהמחלקה הפשוטה ביותר, וכל מחלקה נבנית מהמחלקה שלפניה:</p>
+              <ol class="notes">
+                <li><code>Course</code>: <strong>קורס</strong>, עם תכונות פשוטות בלבד.</li>
+                <li><code>Student</code>: <strong>סטודנט</strong>, עם מערך של קורסים.</li>
+                <li><code>Faculty</code>: <strong>פקולטה</strong>, עם מערך של סטודנטים.</li>
+                <li><code>College</code>: <strong>מכללה</strong>, עם מערך של פקולטות.</li>
+              </ol>
+            </div></details>
+            <details><summary>המחלקה קורס: אילו תכונות יש לה ומה הטיפוס שלהן?</summary><div class="step-body">
+              <p>שם המרצה ושם הקורס הם מחרוזות. המספר הסידורי ושתי הכמויות הם מספרים שלמים.</p>
+<pre class="code"><code>public class Course {
+    private String lecturerName;    // שם המרצה
+    private String courseName;      // שם הקורס
+    private int courseNumber;       // מספר סידורי של הקורס
+    private int maxStudents;        // כמות מקסימלית של סטודנטים
+    private int currentStudents;    // כמות נוכחית של סטודנטים
+}</code></pre>
+            </div></details>
+            <details><summary>המחלקה סטודנט: איך שומרים את הקורסים שהסטודנט לומד?</summary><div class="step-body">
+              <p>הקורסים הם <strong>מערך כתכונה</strong>. את גודל המערך שומרים בקבוע סטטי <code>N</code>, ונניח שהוא <code>100</code>. לא כל סטודנט לומד את מספר הקורסים המקסימלי, ולכן מוסיפים את התכונה <code>index</code>.</p>
+<pre class="code"><code>public class Student {
+    public static final int N = 100;    // מספר הקורסים המקסימלי
+
+    private String studentName;         // שם הסטודנט
+    private String id;                  // תעודת זהות
+    private Course[] courses;           // מערך הקורסים, בגודל N
+    private int index;                  // המקום הפנוי הבא = מספר הקורסים
+}</code></pre>
+              <p class="note-box"><strong>שימו לב:</strong> תעודת זהות היא <code>String</code> ולא <code>int</code>, כי היא יכולה להתחיל בספרה 0, ובמספר שלם ה-0 הזה היה נעלם.</p>
+            </div></details>
+            <details><summary>המחלקה פקולטה: אילו תכונות יש לה?</summary><div class="step-body">
+              <p>שם, מספר סידורי ומערך של סטודנטים, באותו מבנה: קבוע <code>N</code>, מערך ו-<code>index</code>.</p>
+<pre class="code"><code>public class Faculty {
+    public static final int N = 100;    // מספר הסטודנטים המקסימלי
+
+    private String facultyName;         // שם הפקולטה
+    private int facultyNumber;          // מספר סידורי של הפקולטה
+    private Student[] students;         // מערך הסטודנטים, בגודל N
+    private int index;                  // המקום הפנוי הבא = מספר הסטודנטים
+}</code></pre>
+            </div></details>
+            <details><summary>המחלקה מכללה: אילו תכונות יש לה?</summary><div class="step-body">
+              <p>למכללה יש רק מערך של פקולטות.</p>
+<pre class="code"><code>public class College {
+    public static final int N = 100;    // מספר הפקולטות המקסימלי
+
+    private Faculty[] faculties;        // מערך הפקולטות, בגודל N
+    private int index;                  // המקום הפנוי הבא = מספר הפקולטות
+}</code></pre>
+            </div></details>
+            <details><summary>איך כל המחלקות מתחברות? (ציור)</summary><div class="step-body">
+              <p>קוראים את הציור מלמעלה למטה: במכללה יש פקולטות, בכל פקולטה יש סטודנטים, ולכל סטודנט יש קורסים. לכן כדי להגיע מהמכללה אל קורס עוברים דרך <strong>שלושה מערכים</strong>.</p>
+              <div class="mem" role="img" aria-label="עצם College מכיל מערך faculties. תא 0 מפנה לעצם Faculty שיש לו מערך students. תא 0 בו מפנה לעצם Student שיש לו מערך courses. תא 0 בו מפנה לעצם Course.">
+                <div class="obj"><b>College</b><span>index = 2</span><span>faculties</span><div class="arr"><div class="on"><b>&bull;</b><small>0</small></div><div><b>&bull;</b><small>1</small></div><div class="nil"><b>null</b><small>2</small></div><div><b>...</b><small>&nbsp;</small></div><div class="nil"><b>null</b><small>99</small></div></div></div>
+                <div class="down"><code>faculties[0]</code></div>
+                <div class="obj"><b>Faculty</b><span>facultyName</span><span>facultyNumber</span><span>index = 2</span><span>students</span><div class="arr"><div class="on"><b>&bull;</b><small>0</small></div><div><b>&bull;</b><small>1</small></div><div class="nil"><b>null</b><small>2</small></div><div><b>...</b><small>&nbsp;</small></div><div class="nil"><b>null</b><small>99</small></div></div></div>
+                <div class="down"><code>students[0]</code></div>
+                <div class="obj"><b>Student</b><span>studentName</span><span>id</span><span>index = 2</span><span>courses</span><div class="arr"><div class="on"><b>&bull;</b><small>0</small></div><div><b>&bull;</b><small>1</small></div><div class="nil"><b>null</b><small>2</small></div><div><b>...</b><small>&nbsp;</small></div><div class="nil"><b>null</b><small>99</small></div></div></div>
+                <div class="down"><code>courses[0]</code></div>
+                <div class="obj"><b>Course</b><span>lecturerName</span><span>courseName</span><span>courseNumber</span><span>maxStudents</span><span>currentStudents</span></div>
+              </div>
+            </div></details>
+          </div>
+          </div>
+        </div>
+
+        <div class="part plain">
+          <div class="part-q"><span class="badge">ב</span><div><p>ממשו פעולה המקבלת כפרמטר קורס, ומדפיסה את רשימת כל הסטודנטים במכללה שאינם לומדים את הקורס שהתקבל כפרמטר.</p></div></div>
+          <button class="reveal" type="button" aria-expanded="false" aria-controls="sol-t3b">הצג פתרון</button>
+          <div class="solution" id="sol-t3b" hidden>
+          <p class="sol-title">פתרון שלב אחר שלב</p>
+          <div class="steps">
+            <details><summary>איך מפרקים את הבעיה?</summary><div class="step-body">
+              <p>בכל מחלקה כותבים פעולה שמטפלת רק במערך שלה, ומפעילה את הפעולה של המחלקה שמתחתיה:</p>
+              <ol class="notes">
+                <li><strong>פעולת עזר</strong> במחלקה <code>Student</code>: האם <strong>הסטודנט הזה</strong> לומד את הקורס?</li>
+                <li><strong>פעולת עזר</strong> במחלקה <code>Faculty</code>: מדפיסה את הסטודנטים <strong>בפקולטה אחת</strong> שאינם לומדים את הקורס.</li>
+                <li><strong>הפעולה המבוקשת</strong> במחלקה <code>College</code>: מפעילה את הפעולה של <code>Faculty</code> על <strong>כל הפקולטות</strong>.</li>
+              </ol>
+            </div></details>
+            <details><summary>איך יודעים ששני קורסים הם אותו קורס?</summary><div class="step-body">
+              <p>משווים את <strong>המספר הסידורי</strong>, כי הוא מזהה את הקורס באופן ייחודי. שם הקורס לא מתאים, כי יכולים להיות שני קורסים עם אותו שם.</p>
+              <p class="note-box"><strong>שימו לב:</strong> המספר הסידורי הוא <code>int</code>, ולכן משווים אותו עם <code>==</code>. את העצמים עצמם לא משווים עם <code>==</code>, כי כך בודקים אם מדובר באותו עצם בזיכרון, ולא אם מדובר באותו קורס.</p>
+            </div></details>
+            <details><summary><span>הקוד של פעולת העזר במחלקה <code>Student</code></span></summary><div class="step-body">
+              <p>עוברים על הקורסים של הסטודנט. אם נמצא הקורס, מחזירים מיד <code>true</code>. אם הלולאה הסתיימה בלי למצוא, מחזירים <code>false</code>.</p>
+<pre class="code"><code>// פעולת עזר - נכתבת במחלקה Student
+// מחזירה true אם הסטודנט לומד את הקורס, ואחרת false
+public boolean isStudyingCourse(Course course) {
+    for (int i = 0; i &lt; this.index; i++) {
+        if (this.courses[i].getCourseNumber() == course.getCourseNumber()) {
+            return true;
+        }
+    }
+    return false;
+}</code></pre>
+            </div></details>
+            <details><summary><span>הקוד של פעולת העזר במחלקה <code>Faculty</code></span></summary><div class="step-body">
+              <p>עוברים על הסטודנטים בפקולטה, ומדפיסים את מי ש<strong>אינו</strong> לומד את הקורס. לכן מוסיפים <code>!</code> לפני הפעלת פעולת העזר.</p>
+<pre class="code"><code>// פעולת עזר - נכתבת במחלקה Faculty
+// מדפיסה את הסטודנטים בפקולטה שאינם לומדים את הקורס
+public void printFacultyStudentsNotInCourse(Course course) {
+    for (int i = 0; i &lt; this.index; i++) {
+        if (!this.students[i].isStudyingCourse(course)) {
+            System.out.println(this.students[i]);
+        }
+    }
+}</code></pre>
+              <p class="note-box"><strong>שימו לב:</strong> כשמדפיסים עצם, הפעולה <code>toString</code> שלו מופעלת אוטומטית. בשאלה נתון שהיא קיימת.</p>
+            </div></details>
+            <details><summary><span>הקוד של הפעולה המבוקשת במחלקה <code>College</code></span></summary><div class="step-body">
+<pre class="code"><code>// הפעולה המבוקשת - נכתבת במחלקה College
+public void printStudentsNotInCourse(Course course) {
+    for (int i = 0; i &lt; this.index; i++) {
+        this.faculties[i].printFacultyStudentsNotInCourse(course);
+    }
+}</code></pre>
+            </div></details>
+            <details><summary>בודקים את הפתרון על דוגמה</summary><div class="step-body">
+              <p>לשם הדוגמה ניקח 2 פקולטות, ונפעיל את הפעולה עם הקורס שמספרו <code>101</code>:</p>
+              <div class="tbl"><table><thead><tr><th>הסטודנט</th><th>הפקולטה</th><th>מספרי הקורסים</th><th><code>isStudyingCourse</code></th><th>האם מודפס?</th></tr></thead><tbody>
+                <tr><td>נועה</td><td>מדעי המחשב</td><td>101, 102</td><td><code>true</code></td><td>לא</td></tr>
+                <tr><td>איתי</td><td>מדעי המחשב</td><td>103</td><td><code>false</code></td><td>כן</td></tr>
+                <tr><td>מאיה</td><td>מתמטיקה</td><td>101</td><td><code>true</code></td><td>לא</td></tr>
+                <tr><td>רון</td><td>מתמטיקה</td><td>102, 104</td><td><code>false</code></td><td>כן</td></tr>
+              </tbody></table></div>
+              <p>מודפסים הפרטים של איתי ושל רון.</p>
+            </div></details>
+          </div>
+          </div>
+        </div>
+
+        <div class="part plain">
+          <div class="part-q"><span class="badge">ג</span><div><p>מהי סיבוכיות זמן הריצה של הפעולה שכתבתם בסעיף ב?</p></div></div>
+          <button class="reveal" type="button" aria-expanded="false" aria-controls="sol-t3c">הצג פתרון</button>
+          <div class="solution" id="sol-t3c" hidden>
+          <p class="sol-title">פתרון שלב אחר שלב</p>
+          <div class="steps">
+            <details><summary><span>חלק ראשון: מהי סיבוכיות פעולת העזר במחלקה <code>Student</code>?</span></summary><div class="step-body">
+              <p><strong>ראשית כל נחשב את סיבוכיות זמן הריצה של פעולת העזר <code>isStudyingCourse</code>,</strong> כי שאר הפעולות מתבססות עליה.</p>
+              <p>הפעולה עוברת בלולאה אחת על הקורסים של סטודנט אחד. במקרה הגרוע לא נמצאה התאמה, והלולאה עוברת על כל הקורסים.</p>
+              <p class="answer">בהנחה ש-<code>n</code> מייצג את גודל המערך בכל אחת מהמחלקות, הלולאה רצה לכל היותר <code>n</code> פעמים, ולכן סיבוכיות זמן הריצה של פעולת העזר היא <code>O(n)</code>.</p>
+              <p class="lead">בשאלה כתוב <code>N</code> בכל המערכים, ולכן משתמשים באות אחת לכולם. הערך 100 בקוד הוא רק לשם הדוגמה, ובניתוח הסיבוכיות מתייחסים ל-<code>n</code> כגודל הקלט.</p>
+            </div></details>
+            <details><summary><span>חלק שני: מהי סיבוכיות פעולת העזר במחלקה <code>Faculty</code>?</span></summary><div class="step-body">
+              <p><strong>כעת נשתמש בתוצאה של החלק הראשון</strong> כדי לחשב את סיבוכיות זמן הריצה של <code>printFacultyStudentsNotInCourse</code>.</p>
+              <p class="answer">הפעולה עוברת על <code>n</code> סטודנטים לכל היותר, ועבור כל סטודנט מזמנת את הפעולה <code>isStudyingCourse</code>, שהסיבוכיות שלה <code>O(n)</code>. לכן הסיבוכיות היא <code>n * O(n)</code>, כלומר <code>O(n<sup>2</sup>)</code>.</p>
+            </div></details>
+            <details><summary>חלק שלישי: מהי סיבוכיות הפעולה המבוקשת?</summary><div class="step-body">
+              <p><strong>לבסוף נשתמש בתוצאה של החלק השני</strong> כדי לחשב את סיבוכיות זמן הריצה של הפעולה המבוקשת <code>printStudentsNotInCourse</code>.</p>
+              <p class="answer">בהנחה ש-<code>n</code> מייצג את גודל המערך בכל אחת מהמחלקות, ומאחר והפעולה <code>printStudentsNotInCourse</code> מזמנת <code>n</code> פעמים את הפעולה <code>printFacultyStudentsNotInCourse</code>, שהסיבוכיות שלה <code>O(n<sup>2</sup>)</code>, סיבוכיות זמן הריצה של הפעולה המבוקשת היא <code>O(n<sup>3</sup>)</code>.</p>
+              <p class="note-box"><strong>טעות נפוצה:</strong> לראות בפעולה לולאה אחת ולכתוב <code>O(n)</code>. כשיש בתוך הלולאה הפעלה של פעולה אחרת, חייבים להביא בחשבון גם את הסיבוכיות שלה.</p>
+            </div></details>
+          </div>
+          </div>
+        </div>
+
+        <div class="part plain">
+          <div class="part-q"><span class="badge">ד</span><div><p>ממשו פעולה המקבלת שם של מרצה ומדפיסה את שמות כל הפקולטות שבהן הוא מלמד.</p></div></div>
+          <button class="reveal" type="button" aria-expanded="false" aria-controls="sol-t3d">הצג פתרון</button>
+          <div class="solution" id="sol-t3d" hidden>
+          <p class="sol-title">פתרון שלב אחר שלב</p>
+          <div class="steps">
+            <details><summary>איך יודעים שמרצה מלמד בפקולטה?</summary><div class="step-body">
+              <p>למחלקה <code>Faculty</code> אין מערך של מרצים. שם המרצה נמצא רק במחלקה <code>Course</code>, ולקורסים מגיעים דרך הסטודנטים. לכן:</p>
+              <p><strong>מרצה מלמד בפקולטה אם יש בה לפחות סטודנט אחד שלומד קורס שלו.</strong></p>
+              <p>מפרקים את הבעיה לשלוש פעולות:</p>
+              <ol class="notes">
+                <li><strong>פעולת עזר</strong> במחלקה <code>Student</code>: האם <strong>הסטודנט הזה</strong> לומד אצל המרצה?</li>
+                <li><strong>פעולת עזר</strong> במחלקה <code>Faculty</code>: האם המרצה מלמד <strong>בפקולטה הזאת</strong>?</li>
+                <li><strong>הפעולה המבוקשת</strong> במחלקה <code>College</code>: מדפיסה את שמות <strong>כל הפקולטות</strong> שבהן התשובה היא <code>true</code>.</li>
+              </ol>
+            </div></details>
+            <details><summary><span>הקוד של פעולת העזר במחלקה <code>Student</code></span></summary><div class="step-body">
+<pre class="code"><code>// פעולת עזר - נכתבת במחלקה Student
+// מחזירה true אם הסטודנט לומד לפחות קורס אחד אצל המרצה
+public boolean isStudentOfLecturer(String lecturerName) {
+    for (int i = 0; i &lt; this.index; i++) {
+        if (this.courses[i].getLecturerName().equals(lecturerName)) {
+            return true;
+        }
+    }
+    return false;
+}</code></pre>
+              <p class="note-box"><strong>שימו לב:</strong> שם המרצה הוא <code>String</code>, ולכן משווים עם <code>equals</code> ולא עם <code>==</code>.</p>
+            </div></details>
+            <details><summary><span>הקוד של פעולת העזר במחלקה <code>Faculty</code></span></summary><div class="step-body">
+              <p>מספיק למצוא סטודנט אחד שלומד אצל המרצה, ולכן מחזירים <code>true</code> מיד כשמוצאים אותו.</p>
+<pre class="code"><code>// פעולת עזר - נכתבת במחלקה Faculty
+// מחזירה true אם המרצה מלמד בפקולטה, ואחרת false
+public boolean isLecturerInFaculty(String lecturerName) {
+    for (int i = 0; i &lt; this.index; i++) {
+        if (this.students[i].isStudentOfLecturer(lecturerName)) {
+            return true;
+        }
+    }
+    return false;
+}</code></pre>
+            </div></details>
+            <details><summary><span>הקוד של הפעולה המבוקשת במחלקה <code>College</code></span></summary><div class="step-body">
+<pre class="code"><code>// הפעולה המבוקשת - נכתבת במחלקה College
+public void printFacultiesOfLecturer(String lecturerName) {
+    for (int i = 0; i &lt; this.index; i++) {
+        if (this.faculties[i].isLecturerInFaculty(lecturerName)) {
+            System.out.println(this.faculties[i].getFacultyName());
+        }
+    }
+}</code></pre>
+              <p class="note-box"><strong>שימו לב:</strong> כל פקולטה מודפסת פעם אחת לכל היותר, גם אם הרבה סטודנטים בה לומדים אצל המרצה, כי פעולת העזר עונה רק כן או לא.</p>
+            </div></details>
+            <details><summary>בודקים את הפתרון על דוגמה</summary><div class="step-body">
+              <p>נחפש את הפקולטות שבהן מלמד המרצה "כהן":</p>
+              <div class="tbl"><table><thead><tr><th>הפקולטה</th><th>המרצים של הסטודנטים</th><th><code>isLecturerInFaculty</code></th><th>מה מודפס</th></tr></thead><tbody>
+                <tr><td>מדעי המחשב</td><td>נועה: כהן, לוי<br>איתי: לוי</td><td><code>true</code></td><td>מדעי המחשב</td></tr>
+                <tr><td>מתמטיקה</td><td>מאיה: לוי<br>רון: פרץ</td><td><code>false</code></td><td>לא מודפס דבר</td></tr>
+                <tr><td>פיזיקה</td><td>דנה: כהן, כהן<br>יואב: כהן</td><td><code>true</code></td><td>פיזיקה</td></tr>
+              </tbody></table></div>
+            </div></details>
+          </div>
+          </div>
+        </div>
+
+        <div class="part plain">
+          <div class="part-q"><span class="badge">ה</span><div><p>מהי סיבוכיות זמן הריצה של הפעולה שכתבתם בסעיף ד?</p></div></div>
+          <button class="reveal" type="button" aria-expanded="false" aria-controls="sol-t3e">הצג פתרון</button>
+          <div class="solution" id="sol-t3e" hidden>
+          <p class="sol-title">פתרון שלב אחר שלב</p>
+          <div class="steps">
+            <details><summary><span>חלק ראשון: מהי סיבוכיות פעולת העזר במחלקה <code>Student</code>?</span></summary><div class="step-body">
+              <p><strong>ראשית כל נחשב את סיבוכיות זמן הריצה של פעולת העזר <code>isStudentOfLecturer</code>,</strong> כי שאר הפעולות מתבססות עליה.</p>
+              <p>הפעולה עוברת בלולאה אחת על הקורסים של סטודנט אחד. במקרה הגרוע לא נמצאה התאמה, והלולאה עוברת על כל הקורסים.</p>
+              <p class="answer">בהנחה ש-<code>n</code> מייצג את גודל המערך בכל אחת מהמחלקות, הלולאה רצה לכל היותר <code>n</code> פעמים, ולכן סיבוכיות זמן הריצה של פעולת העזר היא <code>O(n)</code>.</p>
+            </div></details>
+            <details><summary><span>חלק שני: מהי סיבוכיות פעולת העזר במחלקה <code>Faculty</code>?</span></summary><div class="step-body">
+              <p><strong>כעת נשתמש בתוצאה של החלק הראשון</strong> כדי לחשב את סיבוכיות זמן הריצה של <code>isLecturerInFaculty</code>.</p>
+              <p class="answer">הפעולה עוברת על <code>n</code> סטודנטים לכל היותר, ועבור כל סטודנט מזמנת את הפעולה <code>isStudentOfLecturer</code>, שהסיבוכיות שלה <code>O(n)</code>. לכן הסיבוכיות היא <code>n * O(n)</code>, כלומר <code>O(n<sup>2</sup>)</code>.</p>
+            </div></details>
+            <details><summary>חלק שלישי: מהי סיבוכיות הפעולה המבוקשת?</summary><div class="step-body">
+              <p><strong>לבסוף נשתמש בתוצאה של החלק השני</strong> כדי לחשב את סיבוכיות זמן הריצה של הפעולה המבוקשת <code>printFacultiesOfLecturer</code>.</p>
+              <p class="answer">בהנחה ש-<code>n</code> מייצג את גודל המערך בכל אחת מהמחלקות, ומאחר והפעולה <code>printFacultiesOfLecturer</code> מזמנת <code>n</code> פעמים את הפעולה <code>isLecturerInFaculty</code>, שהסיבוכיות שלה <code>O(n<sup>2</sup>)</code>, סיבוכיות זמן הריצה של הפעולה המבוקשת היא <code>O(n<sup>3</sup>)</code>.</p>
+            </div></details>
+          </div>
+          </div>
+        </div>
+
+        <div class="part plain">
+          <div class="part-q"><span class="badge">ו</span><div><p>ממשו פעולה המקבלת שם של מרצה ומחזירה את כמות הסטודנטים הכוללת שהוא מלמד.</p></div></div>
+          <button class="reveal" type="button" aria-expanded="false" aria-controls="sol-t3f">הצג פתרון</button>
+          <div class="solution" id="sol-t3f" hidden>
+          <p class="sol-title">פתרון שלב אחר שלב</p>
+          <div class="steps">
+            <details><summary>באיזו פעולת עזר שכבר כתבנו אפשר להשתמש?</summary><div class="step-body">
+              <p>בסעיף ד כתבנו במחלקה <code>Student</code> את הפעולה <code>isStudentOfLecturer</code>, שבודקת אם סטודנט לומד אצל המרצה. משתמשים בה שוב, ומוסיפים שתי פעולות:</p>
+              <ol class="notes">
+                <li><strong>פעולת עזר</strong> במחלקה <code>Faculty</code>: סופרת את הסטודנטים של המרצה <strong>בפקולטה אחת</strong>.</li>
+                <li><strong>הפעולה המבוקשת</strong> במחלקה <code>College</code>: מסכמת את התוצאות של <strong>כל הפקולטות</strong>.</li>
+              </ol>
+            </div></details>
+            <details><summary><span>למה לא לסכם את <code>currentStudents</code> של הקורסים?</span></summary><div class="step-body">
+              <p>יש לכך שתי סיבות:</p>
+              <ul class="notes">
+                <li>לקורסים מגיעים דרך הסטודנטים, ולכן כל קורס יופיע פעם אחת אצל כל סטודנט שלומד אותו, והכמות שלו תיספר שוב ושוב.</li>
+                <li>סטודנט שלומד שני קורסים אצל אותו מרצה הוא עדיין <strong>סטודנט אחד</strong>, וצריך לספור אותו פעם אחת.</li>
+              </ul>
+              <p>לכן סופרים <strong>סטודנטים</strong> ולא קורסים.</p>
+            </div></details>
+            <details><summary><span>הקוד של פעולת העזר במחלקה <code>Faculty</code></span></summary><div class="step-body">
+<pre class="code"><code>// פעולת עזר - נכתבת במחלקה Faculty
+// מחזירה את מספר הסטודנטים בפקולטה שלומדים אצל המרצה
+public int countStudentsOfLecturerInFaculty(String lecturerName) {
+    int count = 0;
+
+    for (int i = 0; i &lt; this.index; i++) {
+        if (this.students[i].isStudentOfLecturer(lecturerName)) {
+            count++;
+        }
+    }
+    return count;
+}</code></pre>
+              <p class="note-box"><strong>שימו לב:</strong> מונה וסכום מאתחלים ב-<code>0</code>, בשונה מ-<code>max</code> ו-<code>min</code>, שאותם מאתחלים בנתון הראשון.</p>
+            </div></details>
+            <details><summary><span>הקוד של הפעולה המבוקשת במחלקה <code>College</code></span></summary><div class="step-body">
+<pre class="code"><code>// הפעולה המבוקשת - נכתבת במחלקה College
+public int countStudentsOfLecturer(String lecturerName) {
+    int sum = 0;
+
+    for (int i = 0; i &lt; this.index; i++) {
+        sum += this.faculties[i].countStudentsOfLecturerInFaculty(lecturerName);
+    }
+    return sum;
+}</code></pre>
+            </div></details>
+            <details><summary>בודקים את הפתרון על דוגמה</summary><div class="step-body">
+              <p>נשתמש בנתונים של סעיף ד, ונספור את הסטודנטים של המרצה "כהן":</p>
+              <div class="tbl"><table><thead><tr><th>i</th><th>הפקולטה</th><th>הסטודנטים של כהן</th><th>פעולת העזר מחזירה</th><th><code>sum</code> אחרי הסיבוב</th></tr></thead><tbody>
+                <tr><td><code>0</code></td><td>מדעי המחשב</td><td>נועה</td><td>1</td><td>1</td></tr>
+                <tr><td><code>1</code></td><td>מתמטיקה</td><td>אין</td><td>0</td><td>1</td></tr>
+                <tr><td><code>2</code></td><td>פיזיקה</td><td>דנה, יואב</td><td>2</td><td>3</td></tr>
+              </tbody></table></div>
+              <p>הפעולה מחזירה <code>3</code>. דנה לומדת שני קורסים אצל כהן, אבל נספרה פעם אחת בלבד.</p>
+            </div></details>
+          </div>
+          </div>
+        </div>
+
+        <div class="part plain">
+          <div class="part-q"><span class="badge">ז</span><div><p>מהי סיבוכיות זמן הריצה של הפעולה שכתבתם בסעיף ו?</p></div></div>
+          <button class="reveal" type="button" aria-expanded="false" aria-controls="sol-t3g">הצג פתרון</button>
+          <div class="solution" id="sol-t3g" hidden>
+          <p class="sol-title">פתרון שלב אחר שלב</p>
+          <div class="steps">
+            <details><summary><span>חלק ראשון: מהי סיבוכיות פעולת העזר במחלקה <code>Student</code>?</span></summary><div class="step-body">
+              <p><strong>ראשית כל נחשב את סיבוכיות זמן הריצה של פעולת העזר <code>isStudentOfLecturer</code>,</strong> כי שאר הפעולות מתבססות עליה.</p>
+              <p>הפעולה עוברת בלולאה אחת על הקורסים של סטודנט אחד. במקרה הגרוע לא נמצאה התאמה, והלולאה עוברת על כל הקורסים.</p>
+              <p class="answer">בהנחה ש-<code>n</code> מייצג את גודל המערך בכל אחת מהמחלקות, הלולאה רצה לכל היותר <code>n</code> פעמים, ולכן סיבוכיות זמן הריצה של פעולת העזר היא <code>O(n)</code>.</p>
+            </div></details>
+            <details><summary><span>חלק שני: מהי סיבוכיות פעולת העזר במחלקה <code>Faculty</code>?</span></summary><div class="step-body">
+              <p><strong>כעת נשתמש בתוצאה של החלק הראשון</strong> כדי לחשב את סיבוכיות זמן הריצה של <code>countStudentsOfLecturerInFaculty</code>.</p>
+              <p class="answer">הפעולה עוברת על <code>n</code> סטודנטים לכל היותר, ועבור כל סטודנט מזמנת את הפעולה <code>isStudentOfLecturer</code>, שהסיבוכיות שלה <code>O(n)</code>. לכן הסיבוכיות היא <code>n * O(n)</code>, כלומר <code>O(n<sup>2</sup>)</code>.</p>
+            </div></details>
+            <details><summary>חלק שלישי: מהי סיבוכיות הפעולה המבוקשת?</summary><div class="step-body">
+              <p><strong>לבסוף נשתמש בתוצאה של החלק השני</strong> כדי לחשב את סיבוכיות זמן הריצה של הפעולה המבוקשת <code>countStudentsOfLecturer</code>.</p>
+              <p class="answer">בהנחה ש-<code>n</code> מייצג את גודל המערך בכל אחת מהמחלקות, ומאחר והפעולה <code>countStudentsOfLecturer</code> מזמנת <code>n</code> פעמים את הפעולה <code>countStudentsOfLecturerInFaculty</code>, שהסיבוכיות שלה <code>O(n<sup>2</sup>)</code>, סיבוכיות זמן הריצה של הפעולה המבוקשת היא <code>O(n<sup>3</sup>)</code>.</p>
+            </div></details>
+          </div>
+          </div>
+        </div>
+      </article>
     </div>
   </div>
 </div>
@@ -2064,7 +2412,7 @@ public class SupportCenter {
   /* Code highlighting */
   function hlCode(t) {
     return t.replace(/"([^"\n]*[\u0590-\u05FF][^"\n]*)"/g, '"<bdi dir="rtl">$1</bdi>"').replace(/\b(import|public|private|static|final|class|boolean|int|double|char|void|new|this|while|for|if|else|return|true|false|null)\b/g, '<span class="k">$1</span>')
-      .replace(/\b(check|countMatches|isSortedDigits|sumSpecial|isSymmetric|isAlternatingParity|sort|createArtistMix|isSameCar|areSameCars|main|buildComboTrack|canCombineWith|calcDailyAverage|isHighPollutionAlert|getDailyWaitAverage|isBonusEligible|getShortestTrain|getSmallestWagon|getWagons|getSeats|getIndex|getSmallestWagonInTrain|isVehicleInTrap|printVehicleRoads|getMaxSpeedDifference|getMaxSpeedDifferenceInTrap|getVehicleNumber|getRoadNumber|getSpeed)\b(?=\()/g, '<span class="f">$1</span>')
+      .replace(/\b(check|countMatches|isSortedDigits|sumSpecial|isSymmetric|isAlternatingParity|sort|createArtistMix|isSameCar|areSameCars|main|buildComboTrack|canCombineWith|calcDailyAverage|isHighPollutionAlert|getDailyWaitAverage|isBonusEligible|getShortestTrain|getSmallestWagon|getWagons|getSeats|getIndex|getSmallestWagonInTrain|isVehicleInTrap|printVehicleRoads|getMaxSpeedDifference|getMaxSpeedDifferenceInTrap|getVehicleNumber|getRoadNumber|getSpeed|isStudyingCourse|printFacultyStudentsNotInCourse|printStudentsNotInCourse|isStudentOfLecturer|isLecturerInFaculty|printFacultiesOfLecturer|countStudentsOfLecturerInFaculty|countStudentsOfLecturer|getCourseNumber|getLecturerName|getFacultyName)\b(?=\()/g, '<span class="f">$1</span>')
       .replace(/\b(\d+)\b/g, '<span class="n">$1</span>');
   }
   document.querySelectorAll("pre.code code").forEach(function (c) {
