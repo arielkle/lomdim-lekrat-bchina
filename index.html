@@ -274,6 +274,7 @@ pre.code .n { color: #ffb86b; }
         <li><button type="button" aria-current="page" data-page="home">דף הבית</button></li>
         <li><button type="button" data-page="רקורסיה">רקורסיה</button></li>
         <li><button type="button" data-page="עצמים ומחלקות">עצמים ומחלקות</button></li>
+        <li><button type="button" data-page="עצמים ומחלקות - מערך כתכונה">עצמים ומחלקות - מערך כתכונה</button></li>
         <li><button type="button" data-page="מערך חד-ממדי">מערך חד-ממדי</button></li>
       </ul>
     </nav>
@@ -307,6 +308,12 @@ pre.code .n { color: #ffb86b; }
         <span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="6" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="15" y="13" width="6" height="8" rx="1.5"/></svg></span>
         <h3>עצמים ומחלקות</h3>
         <p>הגדרת מחלקות, יצירת עצמים, תכונות ושיטות.</p>
+        <span class="go">יוצאים לדרך ←</span>
+      </button>
+      <button class="card" type="button" data-page="עצמים ומחלקות - מערך כתכונה" style="--c:#a44dff">
+        <span class="ico"><svg viewBox="0 0 24 24"><rect x="2.5" y="3" width="19" height="18" rx="2"/><path d="M2.5 8.5h19"/><rect x="6" y="12" width="12" height="5" rx=".8"/><path d="M10 12v5M14 12v5"/></svg></span>
+        <h3>עצמים ומחלקות - מערך כתכונה</h3>
+        <p>מחלקה שאחת התכונות שלה היא מערך: בנייה, סריקה ועדכון.</p>
         <span class="go">יוצאים לדרך ←</span>
       </button>
       <button class="card" type="button" data-page="מערך חד-ממדי" style="--c:#3f6bff">
@@ -1107,6 +1114,25 @@ public boolean canCombineWith(AdventureTrack other, int maxTotalMinutes) {
 </div>
 
 
+<div id="view-class-array" class="view" hidden>
+  <div class="wrap">
+    <button class="crumb" type="button" data-page="home">← חזרה לדף הבית</button>
+    <div class="page-head">
+      <h2>עצמים ומחלקות - מערך כתכונה</h2>
+      <p>שאלות על מחלקה שאחת התכונות שלה היא מערך. פותרים כל סעיף צעד אחר צעד, ופותחים את הפתרון רק כשרוצים לבדוק.</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="סוגי תרגילים">
+      <button class="tab" role="tab" id="tab-clsarr" aria-selected="true" aria-controls="panel-clsarr" type="button">שאלות מבחן</button>
+    </div>
+
+    <div id="panel-clsarr" role="tabpanel" aria-labelledby="tab-clsarr">
+      <p class="soon">השאלות יתווספו כאן בקרוב.</p>
+    </div>
+  </div>
+</div>
+
+
 <div id="view-arrays" class="view" hidden>
   <div class="wrap">
     <button class="crumb" type="button" data-page="home">← חזרה לדף הבית</button>
@@ -1457,29 +1483,31 @@ public class SupportCenter {
   }
   var lastView = null;
 
-  /* Routing by hash: #home, #recursion */
-  var home = document.getElementById("view-home"), rec = document.getElementById("view-recursion"), cls = document.getElementById("view-classes"), arr = document.getElementById("view-arrays");
-  var routes = { "home": "home", "recursion": "רקורסיה" };
+  /* Routing by hash: "#<key>" opens the view; page is the data-page name used by menu and cards */
+  var routes = {
+    "home": { page: "home", view: "view-home" },
+    "recursion": { page: "רקורסיה", view: "view-recursion" },
+    "classes": { page: "עצמים ומחלקות", view: "view-classes" },
+    "class-array": { page: "עצמים ומחלקות - מערך כתכונה", view: "view-class-array" },
+    "arrays": { page: "מערך חד-ממדי", view: "view-arrays" }
+  };
   function route() {
-    var h = location.hash.slice(1), isRec = h === "recursion", isCls = h === "classes", isArr = h === "arrays";
-    home.hidden = isRec || isCls || isArr; rec.hidden = !isRec; cls.hidden = !isCls; arr.hidden = !isArr;
-    var cv = isRec ? rec : isCls ? cls : isArr ? arr : home;
+    var h = location.hash.slice(1), known = routes.hasOwnProperty(h), cur = known ? routes[h] : routes.home;
+    Object.keys(routes).forEach(function (k) { document.getElementById(routes[k].view).hidden = routes[k] !== cur; });
+    var cv = document.getElementById(cur.view);
     if (cv !== lastView) { lastView = cv; enter(cv); }
-    var cur = isRec ? "רקורסיה" : isCls ? "עצמים ומחלקות" : isArr ? "מערך חד-ממדי" : "home";
     document.querySelectorAll(".menu button").forEach(function (b) {
-      if (b.getAttribute("data-page") === cur) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+      if (b.getAttribute("data-page") === cur.page) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
     });
-    if (isRec || isCls || isArr || h === "home" || h === "") window.scrollTo(0, 0);
+    if (known || h === "") window.scrollTo(0, 0);
   }
   window.addEventListener("hashchange", route);
   document.querySelectorAll("[data-page]").forEach(function (el) {
     el.addEventListener("click", function () {
       var p = el.getAttribute("data-page");
       menu.classList.remove("open"); burger.setAttribute("aria-expanded", "false");
-      if (p === "home") { if (location.hash === "#home") route(); else location.hash = "home"; }
-      else if (p === "רקורסיה") { location.hash = "recursion"; }
-      else if (p === "עצמים ומחלקות") { location.hash = "classes"; }
-      else if (p === "מערך חד-ממדי") { location.hash = "arrays"; }
+      var key = Object.keys(routes).filter(function (k) { return routes[k].page === p; })[0];
+      if (key) { if (location.hash === "#" + key) route(); else location.hash = key; }
       else say("הדף \"" + p + "\" עוד בדרך. נבנה אותו בשלב הבא!");
     });
   });
@@ -1626,6 +1654,7 @@ public class SupportCenter {
   initNav("panel-write");
   initNav("panel-use");
   initNav("panel-def");
+  initNav("panel-clsarr");
   initNav("panel-arr");
 
   /* Scroll reveal */
