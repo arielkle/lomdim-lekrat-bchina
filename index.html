@@ -1329,13 +1329,13 @@ public Train getShortestTrain() {
                 <li><strong>מה מחזירים?</strong> קרון, ולכן הטיפוס המוחזר הוא <code>Wagon</code>.</li>
                 <li><strong>מה מקבלים?</strong> כלום. הקרונות כבר נמצאים בתוך העצם.</li>
               </ul>
-<pre class="code"><code>public Wagon getSmallestInTrain()</code></pre>
+<pre class="code"><code>public Wagon getSmallestWagonInTrain()</code></pre>
             </div></details>
             <details><summary><span>הקוד של פעולת העזר (במחלקה <code>Train</code>)</span></summary><div class="step-body">
               <p>זהו חיפוש מינימום במערך הקרונות. מתחילים מהקרון הראשון, ומניחים שבכל רכבת יש לפחות קרון אחד.</p>
 <pre class="code"><code>// פעולת עזר - נכתבת במחלקה Train
 // מחזירה את הקרון בעל מספר המושבים הקטן ביותר ברכבת
-public Wagon getSmallestInTrain() {
+public Wagon getSmallestWagonInTrain() {
     Wagon smallest = this.wagons[0];
 
     for (int i = 1; i &lt; this.index; i++) {
@@ -1351,10 +1351,10 @@ public Wagon getSmallestInTrain() {
               <p>גם כאן מחפשים מינימום, הפעם במערך הרכבות. בכל סיבוב מבקשים מהרכבת את הקרון הקטן ביותר שלה, ומשווים אותו לקטן ביותר שמצאנו עד עכשיו.</p>
 <pre class="code"><code>// הפעולה המבוקשת - נכתבת במחלקה Trains
 public Wagon getSmallestWagon() {
-    Wagon smallest = this.trains[0].getSmallestInTrain();
+    Wagon smallest = this.trains[0].getSmallestWagonInTrain();
 
     for (int i = 1; i &lt; N; i++) {
-        Wagon current = this.trains[i].getSmallestInTrain();
+        Wagon current = this.trains[i].getSmallestWagonInTrain();
         if (current.getSeats() &lt; smallest.getSeats()) {
             smallest = current;
         }
@@ -1388,13 +1388,12 @@ public Wagon getSmallestWagon() {
           <p class="sol-title">פתרון שלב אחר שלב</p>
           <div class="steps">
             <details><summary>חלק ראשון: מהי סיבוכיות זמן הריצה של פעולת העזר?</summary><div class="step-body">
-              <p>פעולת העזר <code>getSmallestInTrain</code> עוברת בלולאה אחת על הקרונות של רכבת בודדת. בכל סיבוב היא מבצעת מספר קבוע של פעולות: השוואה, ולפעמים גם השמה.</p>
+              <p>פעולת העזר <code>getSmallestWagonInTrain</code> עוברת בלולאה אחת על הקרונות של רכבת בודדת. בכל סיבוב היא מבצעת מספר קבוע של פעולות: השוואה, ולפעמים גם השמה.</p>
               <p class="answer">בהנחה ש-<code>n</code> מייצג את מספר הקרונות ברכבת, הלולאה רצה <code>n - 1</code> פעמים, ולכן סיבוכיות זמן הריצה של פעולת העזר היא <code>O(n)</code>.</p>
               <p class="lead">שימו לב: בסעיף ג האות <code>n</code> ייצגה את מספר הרכבות, וכאן היא מייצגת את מספר הקרונות ברכבת. אם מספר הקרונות שונה מרכבת לרכבת, <code>n</code> הוא המספר הגדול ביותר.</p>
             </div></details>
             <details><summary>חלק שני: מהי סיבוכיות זמן הריצה של הפעולה המבוקשת?</summary><div class="step-body">
-              <p>הפעולה <code>getSmallestWagon</code> מפעילה את פעולת העזר פעם אחת על כל רכבת. יש 20 רכבות, ולכן יש <strong>20 הפעלות</strong>, וכל אחת מהן היא <code>O(n)</code>.</p>
-              <p class="answer">בסך הכול <code>20 * O(n)</code>. מאחר ומספר הרכבות קבוע (20), ובסיבוכיות מתעלמים מכפל בקבוע, סיבוכיות זמן הריצה של הפעולה המבוקשת היא <code>O(n)</code>.</p>
+              <p class="answer">בהנחה ש-<code>n</code> מייצג את מספר הקרונות ברכבת, וידוע שמספר הרכבות הוא 20, ומאחר והפעולה <code>getSmallestWagon</code> מזמנת את הפעולה <code>getSmallestWagonInTrain</code>, שהסיבוכיות שלה <code>O(n)</code>, 20 פעמים בדיוק, סיבוכיות זמן הריצה של הפעולה המבוקשת היא <code>O(n)</code>.</p>
               <p class="note-box"><strong>טעות נפוצה:</strong> לראות בפעולה לולאה אחת של 20 סיבובים ולכתוב <code>O(1)</code>. כשיש בתוך הלולאה הפעלה של פעולה אחרת, חייבים להביא בחשבון גם את הסיבוכיות שלה.</p>
             </div></details>
           </div>
@@ -1787,7 +1786,7 @@ public class SupportCenter {
   /* Code highlighting */
   function hlCode(t) {
     return t.replace(/"([^"\n]*[\u0590-\u05FF][^"\n]*)"/g, '"<bdi dir="rtl">$1</bdi>"').replace(/\b(import|public|private|static|final|class|boolean|int|double|char|void|new|this|while|for|if|else|return|true|false|null)\b/g, '<span class="k">$1</span>')
-      .replace(/\b(check|countMatches|isSortedDigits|sumSpecial|isSymmetric|isAlternatingParity|sort|createArtistMix|isSameCar|areSameCars|main|buildComboTrack|canCombineWith|calcDailyAverage|isHighPollutionAlert|getDailyWaitAverage|isBonusEligible|getShortestTrain|getSmallestWagon|getWagons|getSeats|getIndex|getSmallestInTrain)\b(?=\()/g, '<span class="f">$1</span>')
+      .replace(/\b(check|countMatches|isSortedDigits|sumSpecial|isSymmetric|isAlternatingParity|sort|createArtistMix|isSameCar|areSameCars|main|buildComboTrack|canCombineWith|calcDailyAverage|isHighPollutionAlert|getDailyWaitAverage|isBonusEligible|getShortestTrain|getSmallestWagon|getWagons|getSeats|getIndex|getSmallestWagonInTrain)\b(?=\()/g, '<span class="f">$1</span>')
       .replace(/\b(\d+)\b/g, '<span class="n">$1</span>');
   }
   document.querySelectorAll("pre.code code").forEach(function (c) {
