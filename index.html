@@ -1303,8 +1303,8 @@ public Train getShortestTrain() {
               <p>לא. הפעולה לא עוברת על הקרונות, אלא רק קוראת את <code>index</code> של כל רכבת, וזו פעולה אחת גם אם ברכבת יש 5 קרונות וגם אם יש 100.</p>
             </div></details>
             <details><summary>אז מהי הסיבוכיות?</summary><div class="step-body">
-              <p class="answer">מספר הרכבות קבוע (20) ומספר הקרונות לא משפיע, ולכן הסיבוכיות היא <code>O(1)</code>, כלומר זמן קבוע.</p>
-              <p class="note-box"><strong>ואם מספר הרכבות לא היה קבוע?</strong> עבור <code>K</code> רכבות הלולאה הייתה רצה <code>K - 1</code> פעמים, והסיבוכיות הייתה <code>O(K)</code>.</p>
+              <p class="answer">בהנחה ש-<code>n</code> מייצג את מספר הרכבות, ומאחר ואנו יודעים שהוא מייצג מספר קבוע של 20 רכבות, סיבוכיות זמן הריצה של הפעולה היא <code>O(1)</code>.</p>
+              <p class="note-box"><strong>ואם מספר הרכבות לא היה קבוע?</strong> עבור <code>n</code> רכבות הלולאה הייתה רצה <code>n - 1</code> פעמים, והסיבוכיות הייתה <code>O(n)</code>.</p>
             </div></details>
           </div>
           </div>
@@ -1379,7 +1379,7 @@ public Wagon getSmallestWagon() {
             </div></details>
             <details><summary>אז מהי הסיבוכיות?</summary><div class="step-body">
               <p class="answer">המספר 20 הוא קבוע, ובסיבוכיות מתעלמים מכפל בקבוע. לכן הסיבוכיות היא <code>O(N)</code>, כלומר ליניארית במספר הקרונות ברכבת.</p>
-              <p class="note-box"><strong>טעות נפוצה:</strong> לכתוב <code>O(N<sup>2</sup>)</code> רק כי יש לולאה בתוך לולאה. כאן רק הלולאה הפנימית תלויה ב-<code>N</code>. אם מספר הרכבות היה משתנה <code>K</code>, הסיבוכיות הייתה <code>O(K * N)</code>.</p>
+              <p class="note-box"><strong>טעות נפוצה:</strong> לכתוב <code>O(N<sup>2</sup>)</code> רק כי יש לולאה בתוך לולאה. כאן רק הלולאה הפנימית תלויה ב-<code>N</code>.</p>
               <p class="lead">בקוד קבענו ל-<code>N</code> את הערך 100 רק לשם הדוגמה. בניתוח הסיבוכיות מתייחסים ל-<code>N</code> כגודל הקלט, כמו בנוסח השאלה.</p>
             </div></details>
           </div>
